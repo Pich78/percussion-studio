@@ -1,5 +1,5 @@
 {
-  "version": "02d8357461dc0a6ab36d9645f5fabcbc624df600d6dd6559aac7f1757e4d2e1d",
+  "version": "8ef1a1c9fc7532ed0310a2c1bd0384bf5bad49ab7c266e55cd11b56ea434b5e5",
   "assets": [
     {
       "path": "data/assets/icons/bass.svg",
@@ -518,8 +518,8 @@
     },
     {
       "path": "desktop.html",
-      "hash": "aef5e60b7b0e789ca858977206ffc0ed8fdd2ea78722720a5843706ce88f0881",
-      "size": 4794
+      "hash": "771eb0a13677a471d1cfe507e0002bf76b556b9a5cadf7e7dd4f8fb13f2ea7ec",
+      "size": 4887
     },
     {
       "path": "docs/user-guide-desktop-en.md",
@@ -533,13 +533,13 @@
     },
     {
       "path": "docs/user-guide-mobile-en.md",
-      "hash": "63e8ac9bf0ff33892c88ebd896ed1a883532c922576e15201fcce94ccad04662",
-      "size": 12226
+      "hash": "5ce289b56b14f759e22f5af349dbef61766848638915e5f976308450fea885ab",
+      "size": 12517
     },
     {
       "path": "docs/user-guide-mobile-it.md",
-      "hash": "076bc864a09e1ca45fcb7dee210bd348e652fe63a3c54b21975b14eaab7b5618",
-      "size": 13414
+      "hash": "1bc6b13460e75230118e030897e54174a93b1b846354919addebe6bc62d8e84e",
+      "size": 13761
     },
     {
       "path": "favicon.svg",
@@ -548,13 +548,18 @@
     },
     {
       "path": "icons/icon-192.png",
-      "hash": "4a9d2649098daec41d23276d86c7dd1f3f1df2330639c56708ec7d03346d11be",
-      "size": 1139
+      "hash": "ef89c804e1e9fb27a2ea681056329e455b5b78da455b5fb71bd79b45fe5094fa",
+      "size": 58190
+    },
+    {
+      "path": "icons/percussion-studio-180.png",
+      "hash": "ff3fc089e37d4c009ac3b9cb0afbad06454ac902a641f5c001d4bb965f713ab1",
+      "size": 51585
     },
     {
       "path": "index.html",
-      "hash": "646ede4ed2932dbe9fa6cea40843c50901a3e1747d3b4b36e21117c96f144c79",
-      "size": 1362
+      "hash": "8596fe47ff02f0004de54a3aac28d0c1912a6f6229840f442d563f8189b02c7b",
+      "size": 1455
     },
     {
       "path": "js/actions.js",
@@ -1063,8 +1068,8 @@
     },
     {
       "path": "mobile.html",
-      "hash": "0aba24eb853fe3a43d1e12efa692cfd95b0443c5d28f25aba4a7b64ee458990b",
-      "size": 7430
+      "hash": "bb87b41f50c252bec01caab56e3e2f638f95ffed997adf7bd112ac5450a85073",
+      "size": 7459
     }
   ]
 }

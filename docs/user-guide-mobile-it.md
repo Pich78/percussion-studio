@@ -31,6 +31,8 @@ Percussion Studio Mobile è ottimizzato per **ascolto e pratica**. Condivide lo 
 3. **Schermo intero** (opzionale ma consigliato): usa la PWA "Aggiungi alla schermata Home" su iPhone, o il full-screen del browser.
 4. Il ritmo predefinito viene caricato automaticamente (vedi [Configurazione Ritmo Predefinito](../requirements/default-rhythm.md) per l'override tramite `?rhythm=`).
 
+L'icona della schermata Home rappresenta la varietà di strumenti a percussione dell'app. Dopo la pubblicazione di un aggiornamento con la nuova icona, se l'iPhone mostra ancora quella precedente, rimuovi il collegamento esistente, apri il sito in Chrome e scegli **Condividi → Aggiungi alla schermata Home → Aggiungi** per crearlo di nuovo.
+
 ---
 
 ## Panoramica Dual Mode

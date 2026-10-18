@@ -65,6 +65,7 @@ third-party picker dependency.
 | Constraint | Details | Source |
 |-----------|---------|--------|
 | **PWA mode** | App runs as a PWA on iOS via `apple-mobile-web-app-capable: yes`. Test in standalone mode on real iPhone. E2E tests approximate standalone via a full-screen viewport + CDP safe-area injection (`Emulation.setSafeAreaInsetsOverride`). | `mobile.html:132-135`, `AGENTS.md:8`, `docs/testing.md` |
+| **Home Screen icon** | All HTML entry points declare the opaque 180×180 Apple touch icon `icons/percussion-studio-180.png`. Keep the 192×192 compatibility export `icons/icon-192.png` consistent with the source artwork `docs/images/percussion-studio-icon.png`. | `index.html`, `desktop.html`, `mobile.html` |
 | **Safe areas** | Use `env(safe-area-inset-*)` CSS functions for iPhone notch/home indicator. Example: `pb-[calc(env(safe-area-inset-bottom,0px)+1rem)]`. | `AGENTS.md:80-82` |
 | **Gesture prevention** | Add `touch-action: none` to interactive elements (sliders, drag handles) to prevent iOS scroll/zoom/pull-to-refresh. | `AGENTS.md:87-97` |
 | **Tap delay** | Use `touch-action: manipulation` on buttons and `[data-action]` elements to remove 300ms tap delay. | `mobile.html:88-92` |

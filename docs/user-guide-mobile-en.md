@@ -31,6 +31,8 @@ Percussion Studio Mobile is optimized for **playback and practice**. It shares t
 3. **Full screen** (optional but recommended): use the PWA "Add to Home Screen" on iPhone, or browser full-screen.
 4. The default rhythm loads automatically (see [Default Rhythm Configuration](../requirements/default-rhythm.md) for the `?rhythm=` override).
 
+The Home Screen icon represents the app's range of percussion instruments. Once an update with the new icon is deployed, if your iPhone still shows the old icon, remove the existing shortcut, open the site in Chrome, then choose **Share → Add to Home Screen → Add** to create it again.
+
 ---
 
 ## Dual Mode Overview
