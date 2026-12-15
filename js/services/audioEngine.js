@@ -233,6 +233,7 @@ class AudioEngine {
      * @param {string} stroke - The stroke letter (e.g. 'O', 'S')
      * @param {number} time - Absolute AudioContext time to play (use getCurrentTime() for "now")
      * @param {string} dynamic - Dynamic character (Ghost: g, Soft: s, Normal: -, Loud: l, Accent: a)
+     * @returns {AudioBufferSourceNode|undefined} Scheduled sample, if any.
      */
     playStroke(instrumentSymbol, stroke, time = 0, dynamic = DynamicType.Normal) {
         this.init();
@@ -301,6 +302,7 @@ class AudioEngine {
         noteGain.connect(instrumentGain);
 
         source.start(playTime);
+        return source;
     }
 
     /**

@@ -48,9 +48,9 @@ Wooden instruments (clave, catà/guagua, palitos) produce dry, sharp, short soun
 | Symbol | SVG | Shape | Sound | Reading |
 |---|---|---|---|---|
 | **Clave** | `clave.svg` | Vertical bar + leaning slash `\|` + `\` | Clave stick — dry, sharp, no sustain | Two sticks: one stable (vertical = the resting clave), one in motion (slash = the striking stick). Maximally angular, no curves. |
-| *(Future)* **Catà left** | `cata_left.svg` | Up triangle `▲` | Left stroke — sharp, wood, directional | Angular = dry; orientation encodes left hand |
-| *(Future)* **Catà right** | `cata_right.svg` | Down triangle `▼` | Right stroke — sharp, wood, directional | Angular = dry; orientation encodes right hand |
-| *(Future)* **Catà flam** | `cata_flam.svg` | Diamond `◆` | Flam — both strokes combined | Geometric superposition: `▲ + ▼ = ◆`, same logic as mordito = `○ + ✕` |
+| **Catá left** | `cata_left.svg` | Up triangle `▲` | Left stroke — sharp, wood, directional | Angular = dry; orientation encodes left hand |
+| **Catá right** | `cata_right.svg` | Down triangle `▼` | Right stroke — sharp, wood, directional | Angular = dry; orientation encodes right hand |
+| **Catá flam** | `cata_flam.svg` | Diamond `◆` | Flam with a grace note just before the main stroke | Geometric superposition: `▲ + ▼ = ◆`, same logic as mordito = `○ + ✕` |
 
 The clave symbol uses **asymmetric crossing lines** — the vertical bar is slightly longer than the slash, and the slash crosses above center. This asymmetry is what separates it from a symmetric X (which is the slap symbol). The wood-family color (`#D9A066`) reinforces the material.
 
@@ -161,24 +161,27 @@ A symbol represents a **sound category** (e.g., "open tone"), not a specific sam
 | Stroke | Letter | SVG File | Shape | Color | Family | Instruments |
 |---|---|---|---|---|---|---|
 | Rest | ` ` | `rest.svg` | Rounded rectangle | `currentColor` | UI | All |
-| Open | `O` | `open.svg` | Hollow circle `○` | Blue `#60A5FA` | Circle (bouba) | Iya, Itotele, Okonkolo |
+| Open | `O` | `open.svg` | Hollow circle `○` | Blue `#60A5FA` | Circle (bouba) | Iya, Itotele, Okonkolo, Quinto, Conga, Tumbadora |
 | Presionado | `P` | `presionado.svg` | Circle + hatching | Green `#22C55E` | Circle (bouba) | Itotele |
-| Slap | `S` | `slap.svg` | X cross `✕` | Yellow `#FACC15` | Angular (kiki) | Iya, Itotele, Okonkolo |
+| Slap | `S` | `slap.svg` | X cross `✕` | Yellow `#FACC15` | Angular (kiki) | Iya, Itotele, Okonkolo, Quinto, Conga, Tumbadora |
 | Mordito | `R` | `mordito.svg` | Circle + X `○✕` | Fuchsia `#D946EF` | Composite | Iya, Itotele, Okonkolo |
 | Half Mordito | `H` | `half_mordito.svg` | Circle + hatching + X | Cyan `#06B6D4` | Composite | Iya, Itotele |
-| Bass | `B` | `bass.svg` | Circle + solid core `◎` | Red `#DC2626` | Circle (bouba) | *(Reserved: congas)* |
-| Dedo | `D` | `dedo.svg` | Small filled dot `●` | Gray `#E5E5E5` | Circle (bouba) | *(Reserved: congas, bongos)* |
-| Muff | `M` | `muff.svg` | Circle + bar | Orange `#F97316` | Circle (bouba) | Iya |
+| Bass | `B` | `bass.svg` | Circle + solid core `◎` | Red `#DC2626` | Circle (bouba) | Conga, Tumbadora |
+| Dedo | `D` | `dedo.svg` | Small filled dot `●` | Gray `#E5E5E5` | Circle (bouba) | Conga, Tumbadora |
+| Muff | `M` | `muff.svg` | Circle + bar | Orange `#F97316` | Circle (bouba) | Iya, Conga, Tumbadora |
 | Clave | `C` | `clave.svg` | Vertical + slash `\|+\` | Wood `#D9A066` | Angular (kiki) | Clave |
+| Catá left | `L` | `cata_left.svg` | Up triangle | Wood `#D9A066` | Angular | Catá |
+| Catá right | `T` | `cata_right.svg` | Down triangle | Wood `#D9A066` | Angular | Catá |
+| Catá flam | `F` | `cata_flam.svg` | Diamond | Wood `#D9A066` | Angular | Catá |
+| Guataca | `G` | `guataca.svg` | Hollow blade | Mint `#99F6E4` | Metal | Guataca |
+| Short guataca | `K` | `guataca_short.svg` | Bar across blade | Mint `#99F6E4` | Metal | Guataca |
+| Shake | `A` | `shake.svg` | Five beads | Lavender `#C4B5FD` | Rattle | Chekeré |
 | Not Allowed | — | `not_allowed.svg` | Circle + slash `∅` | Red `#EF4444` | UI | *(cursor only)* |
 
 ### Reserved Shapes (Future Instruments)
 
 | Shape | Intended Use | Rationale |
 |---|---|---|
-| Up triangle `▲` | Catà left stroke | Angular = wood/kiki; orientation = hand |
-| Down triangle `▼` | Catà right stroke | Angular = wood/kiki; orientation = hand |
-| Diamond `◆` | Catà flam | Superposition: `▲ + ▼ = ◆` |
 | Trapezoid `▱` | Campana (cowbell) | Silhouette of a cowbell; hollow = metal sustain |
 
 ---

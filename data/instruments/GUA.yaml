@@ -1,0 +1,10 @@
+name: "Guataca"
+symbol: "GUA"
+description: "Struck metal blade carrying the seven-stroke timeline."
+sounds:
+  - letter: "G"
+    name: "guataca"
+    description: "Ringing strike"
+  - letter: "K"
+    name: "guataca_short"
+    description: "Short strike"

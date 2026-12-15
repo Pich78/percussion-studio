@@ -82,6 +82,8 @@ La griglia è in **sola lettura** — l'editing è una funzione desktop. Ogni mi
 
 Durante la riproduzione lo **step corrente è evidenziato** e la griglia **scorre automaticamente** per mantenere visibile la testina.
 
+Tutte le tracce attive mantengono i propri colori. I simboli più piccoli e tenui indicano colpi leggeri o fantasma. Una traccia silenziata ha la riga attenuata e il nome barrato.
+
 ---
 
 ## Orizzontale: La Barra Chips
@@ -181,6 +183,15 @@ Tocca il **nome del ritmo** nell'intestazione (barra superiore in orizzontale o 
 2. Tocca **Batà** per aprire il Batà Explorer con ricerca e filtri.
 3. La freccia **←** appare solo quando il browser è stato aperto dal menu e vi ritorna — nel Batà Explorer torna all'elenco delle cartelle. **✕** / **Cancel** chiude il browser alla schermata principale.
 
+In **Rumba → Columbia** entrambi gli studi di ballo sono a **78 BPM**. Ogni battuta contiene un ciclo di catá e dura due battiti di metronomo. Il conteggio iniziale facoltativo di quattro battiti corrisponde a due battute.
+
+- **Columbia Para Bailar** usa **12 celle**. Ognuna delle otto frasi del quinto dura due battute e si ripete quattro volte. Ascolta le coppie di colpi aperti della conga sui passi 3–4 e 9–10 e le risposte della tumbadora sui passi 5–6 e 11–12. I puntini su entrambi i tamburi indicano tocchi leggeri delle dita.
+- **Columbia Para Bailar 2** usa **24 celle** per i colpi più rapidi del quinto nel tutorial. Il metronomo cade su 1 e 13. Silenzia la guataca per ascoltare le cinque parti del video. I nomi delle sezioni indicano i tempi nel video. Durante la riproduzione, i colpi rapidi vengono programmati in anticipo per mantenere gli strumenti sincronizzati al cambio di sezione.
+
+Imposta una sezione su **∞** per ripetere una frase o silenzia il quinto per ballare sul solo accompagnamento. Nelle griglie con più di 16 celle, le celle si restringono fino a una dimensione minima per adattarsi allo spazio disponibile.
+
+Apri **Rumba → Columbia** e scegli **Taita Columbin**, **Columbia A Shalogun** o **Soy Rumbata**. I tempi nei nomi delle sezioni si riferiscono alla registrazione. In Taíta e Soy Rumbatá il rombo indica un flam del catá sui passi 1 e 10. In Shalogún puoi isolare la guataca nel mixer per sentire gli accenti più deboli. In Soy Rumbatá isola la Conga alta per sentire i colpi aperti sui passi 9 e 10. Parti dalla sezione 14 per esercitarti sull’accelerazione che inizia a 4:25.
+
 ---
 
 ## Vista Griglia Classica
@@ -232,7 +243,7 @@ La Dual Mode è la vista predefinita e consigliata.
 
 Il pulsante **Cnt** (orizzontale) / **Count** (verticale) abilita un count-in prima dell'avvio:
 
-- Battiti: 4 (tempo 4/4) o 6 (tempo 6/8 o 12/8), in base al tempo della sezione attiva.
+- Battiti: 6 per tre celle a battito, altrimenti 4.
 - Visivo: il pulsante mostra il battito corrente e pulsa.
 - Audio: suoni click prima dell'avvio del ritmo (tono più acuto sul battito 1).
 

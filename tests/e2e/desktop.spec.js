@@ -273,3 +273,255 @@ test('toggling BPM override updates the timeline tempo badge immediately', async
         expect(after.global).toBe(before.global - 1);
     }
 });
+
+for (const [rhythm, kit] of [
+    ['taita_columbin', ['CAT', 'CHE', 'CLV', 'CON', 'GUA', 'QTO', 'TUM']],
+    ['columbia_a_shalogun', ['CAT', 'CHE', 'CON', 'GUA', 'QTO', 'TUM']],
+    ['soy_rumbata', ['ALT', 'CAT', 'CHE', 'CON', 'GUA', 'QTO', 'TUM']],
+    ['columbia_para_bailar', ['CAT', 'CHE', 'CON', 'GUA', 'QTO', 'TUM']],
+    ['columbia_para_bailar_2', ['CAT', 'CLV', 'CON', 'GUA', 'QTO', 'TUM']],
+]) {
+    test(`${rhythm} resolves every scored stroke to a decoded one-shot`, async ({ page }) => {
+        await page.goto(`/desktop.html?rhythm=Rumba/Columbia/${rhythm}`);
+        await expect(page.locator('#grid-container')).toBeVisible();
+
+        const score = await page.evaluate(async () => {
+            const { state } = await import('/js/store.js');
+            const { audioEngine } = await import('/js/services/audioEngine.js');
+            const missing = new Set();
+            const measures = state.toque.sections.flatMap(section => section.measures);
+            const instruments = new Set();
+            for (const measure of measures) {
+                for (const { instrument, strokes } of measure.tracks) {
+                    for (const stroke of strokes) {
+                        if (stroke === ' ') continue;
+                        instruments.add(instrument);
+                        if (!audioEngine.buffers[instrument]?.[stroke]?.length) {
+                            missing.add(`${instrument}.${stroke}`);
+                        }
+                    }
+                }
+            }
+            return { instruments: [...instruments].sort(), missing: [...missing] };
+        });
+        expect(score.instruments).toEqual(kit);
+        expect(score.missing).toEqual([]);
+    });
+}
+
+test('Columbia para bailar keeps the backing fixed across eight repeating quinto phrases', async ({ page }) => {
+    await page.goto('/desktop.html?rhythm=Rumba/Columbia/columbia_para_bailar');
+    await expect(page.locator('#grid-container')).toBeVisible();
+
+    const study = await page.evaluate(async () => {
+        const { state } = await import('/js/store.js');
+        const { globalBpm, sections } = state.toque;
+        return {
+            globalBpm,
+            phrases: sections.map(({ repetitions, steps, subdivision, measures }) => ({
+                repetitions, steps, subdivision,
+                measures: measures.map(({ tracks }) => ({
+                    lead: tracks.find(t => t.instrument === 'QTO').strokes.join(''),
+                    backing: tracks.filter(t => t.instrument !== 'QTO')
+                        .map(({ instrument, strokes, dynamics }) => [instrument, strokes, dynamics]),
+                })),
+            })),
+        };
+    });
+    expect(study.globalBpm).toBe(78);
+    expect(study.phrases).toHaveLength(8);
+    const backing = study.phrases[0].measures[0].backing;
+    const strokes = Object.fromEntries(backing.map(
+        ([symbol, notes]) => [symbol, notes.join('').replaceAll(' ', '-')]
+    ));
+    expect(strokes.CON).toBe('BDOODSBDOODS');
+    expect(strokes.TUM).toBe('BDSBOOBDSBOO');
+    expect(strokes.CAT).toBe('F-TL-TLT-F--');
+    const phrases = new Set();
+    for (const phrase of study.phrases) {
+        expect(phrase).toMatchObject({ repetitions: 4, steps: 12, subdivision: 6 });
+        expect(phrase.measures).toHaveLength(2);
+        for (const measure of phrase.measures) expect(measure.backing).toEqual(backing);
+        phrases.add(phrase.measures.map(m => m.lead).join('|'));
+    }
+    expect(phrases.size).toBe(8);
+    await expect(page.locator('[title="Meter"]').first()).toHaveText('6/8 (12)');
+    await expect(page.locator('[data-action="update-meter"]').first()).toHaveValue('12-6');
+});
+
+test('Columbia para bailar 2 preserves the tutorial quinto between the guataca steps', async ({ page }) => {
+    await page.goto('/desktop.html?rhythm=Rumba/Columbia/columbia_para_bailar_2');
+    await expect(page.locator('#grid-container')).toBeVisible();
+    const score = await page.evaluate(async () => {
+        const { state } = await import('/js/store.js');
+        const { sections, globalBpm } = state.toque;
+        const measures = sections.flatMap(s => s.measures);
+        const patterns = symbol => measures.map(m => m.tracks.find(t => t.instrument === symbol).strokes);
+        const quinto = patterns('QTO').flat();
+        const unique = symbol => [...new Set(patterns(symbol).map(row => row.join('').replaceAll(' ', '-')))];
+        return {
+            globalBpm,
+            measures: measures.length,
+            meters: [...new Set(sections.map(s => [s.steps, s.subdivision].join('-')))],
+            seconds: sections.reduce((sum, s) => sum + s.measures.length * s.repetitions *
+                s.steps * 60 / (s.subdivision * globalBpm), 0),
+            guataca: unique('GUA'), clave: unique('CLV'), cata: unique('CAT'),
+            strokes: quinto.filter(c => c !== ' ').length,
+            betweenSteps: quinto.filter((c, i) => i % 2 && c !== ' ').length,
+        };
+    });
+    expect(score.globalBpm).toBe(78);
+    expect(score.measures).toBe(25);
+    expect(score.meters).toEqual(['24-12']);
+    expect(score.seconds).toBeCloseTo(38.46);
+    expect(score.clave).toEqual(['C---C-----C---C---C-----']);
+    expect(score.cata).toEqual(['F---T-L---T-L-T---F-----']);
+    expect(score.guataca).toEqual(['G---G---K-G---G---G---K-']);
+    expect(score.strokes).toBe(209);
+    expect(score.betweenSteps).toBe(72);
+    await expect(page.locator('[title="Meter"]').first()).toHaveText('6/8 (24)');
+    await expect(page.locator('[data-action="update-meter"]').first()).toHaveValue('24-12');
+    await expect(page.locator('[data-step-marker="23"]').first()).toBeInViewport({ ratio: 1 });
+});
+
+test('Columbia para bailar 2 keeps all six tracks bright when the selected stroke is incompatible', async ({ page }) => {
+    await page.goto('/desktop.html?rhythm=Rumba/Columbia/columbia_para_bailar_2');
+    await expect(page.locator('#grid-container')).toBeVisible();
+
+    const cells = page.locator('[data-role="tubs-cell"][data-measure-index="0"][data-step-index="0"]');
+    const cata = cells.nth(3);
+    await expect(cata).toHaveClass(/stroke-invalid/);
+    await expect(cata).toHaveAttribute('title', 'Stroke not allowed for this instrument');
+    expect(await cells.evaluateAll(items => items.map(cell => getComputedStyle(cell).opacity)))
+        .toEqual(Array(6).fill('1'));
+
+    const mute = page.locator('[data-action="toggle-mute"][data-track-index="3"]').first();
+    await mute.click();
+    await expect(mute).toHaveClass(/line-through/);
+    const row = page.locator('.measure-container .group').filter({
+        has: page.locator('[data-action="toggle-mute"][data-track-index="3"]'),
+    }).first();
+    await expect(row).toHaveCSS('opacity', '0.5');
+});
+
+test('Columbia para bailar 2 advances the playhead without triggering a full style scan per hit', async ({ page }) => {
+    await page.goto('/desktop.html?rhythm=Rumba/Columbia/columbia_para_bailar_2');
+    await expect(page.locator('#grid-container')).toBeVisible();
+
+    await page.evaluate(async () => {
+        window.study = {
+            state: (await import('/js/store.js')).state,
+            eventBus: (await import('/js/services/eventBus.js')).eventBus,
+        };
+    });
+    const result = await page.evaluate(() => {
+        const { state, eventBus } = window.study;
+        const step = n => eventBus.emit('transport', {
+            phase: 'playing', step: n, measure: 0, rep: 1,
+            sectionId: state.activeSectionId, effectiveRepetitions: 1,
+        });
+        step(0);
+        const left = () => document.querySelector('.playhead-indicator').getBoundingClientRect().left;
+        const before = left();
+        // These are the mutations watched by the bundled Tailwind runtime.
+        const observer = new MutationObserver(() => {});
+        observer.observe(document.documentElement, {
+            subtree: true, childList: true, attributes: true, attributeFilter: ['class'],
+        });
+        step(1);
+        step(2);
+        const mutations = observer.takeRecords().length;
+        observer.disconnect();
+        return { advanced: left() > before, mutations };
+    });
+    expect(result.advanced).toBe(true);
+    expect(result.mutations).toBe(0);
+});
+
+test('Columbia para bailar 2 queues all six voices across the opening redraw and cancels future hits', async ({ page }) => {
+    await page.goto('/desktop.html?rhythm=Rumba/Columbia/columbia_para_bailar');
+    await expect(page.locator('#grid-container')).toBeVisible();
+    await page.evaluate(async () => {
+        const { loadRhythm } = await import('/js/actions/rhythmActions.js');
+        await loadRhythm('Rumba/Columbia/columbia_para_bailar_2');
+        window.audioTest = {
+            engine: (await import('/js/services/audioEngine.js')).audioEngine,
+            transport: await import('/js/services/sequencer.js'),
+        };
+    });
+    const result = await page.evaluate(() => {
+        const { engine, transport } = window.audioTest;
+        const instruments = new Map();
+        for (const [instrument, buffers] of Object.entries(engine.buffers)) {
+            for (const buffer of Object.values(buffers)) instruments.set(buffer, instrument);
+        }
+        const notes = [];
+        const proto = AudioBufferSourceNode.prototype;
+        const { start, stop } = proto;
+        proto.start = function (time) {
+            notes.push({ source: this, time, instrument: instruments.get(this.buffer) });
+            return start.call(this, time);
+        };
+        proto.stop = function (...args) {
+            notes.find(n => n.source === this).cancelled = true;
+            return stop.apply(this, args);
+        };
+        try {
+            // No timer can fire during this synchronous call. The grid rebuild
+            // may occupy the main thread through the conga entrance on cell 5.
+            transport.togglePlay();
+            transport.stopPlayback();
+            const entrance = notes.find(n => n.instrument === 'CON');
+            return {
+                voices: [...new Set(notes.map(n => n.instrument))].sort(),
+                delay: entrance?.time - notes[0].time,
+                cancelled: entrance?.cancelled,
+            };
+        } finally {
+            Object.assign(proto, { start, stop });
+        }
+    });
+    expect(result.voices).toEqual(['CAT', 'CLV', 'CON', 'GUA', 'QTO', 'TUM']);
+    expect(result.delay).toBeCloseTo(4 * 60 / (78 * 12), 4);
+    expect(result.cancelled).toBe(true);
+});
+
+test('Soy Rumbatá separates the high open pairs from the tumbadora and quinto', async ({ page }) => {
+    await page.goto('/desktop.html?rhythm=Rumba/Columbia/soy_rumbata');
+    await expect(page.locator('#grid-container')).toBeVisible();
+
+    const parts = await page.evaluate(async () => {
+        const { state } = await import('/js/store.js');
+        const measures = state.toque.sections.flatMap(section => section.measures);
+        const part = (measure, symbol) => measure.tracks.find(track => track.instrument === symbol)
+            ?.strokes.join('').replaceAll(' ', '-');
+        return {
+            entry: part(measures[1], 'ALT'),
+            low: part(measures[2], 'TUM'),
+            double: part(measures[152], 'ALT'),
+            lead: [...new Set(measures.map(m => part(m, 'QTO')).join('').replaceAll('-', ''))].sort(),
+        };
+    });
+    expect(parts).toEqual({
+        entry: '--------OO--',
+        low: 'O---B-B-----',
+        double: '--OO----OO--',
+        lead: ['O', 'S'],
+    });
+});
+
+test('Taíta repeats the catá figure with one flam cell each on steps 1 and 10', async ({ page }) => {
+    await page.goto('/desktop.html?rhythm=Rumba/Columbia/taita_columbin');
+    await expect(page.locator('#grid-container')).toBeVisible();
+
+    const figures = await page.evaluate(async () => {
+        const { state } = await import('/js/store.js');
+        const measures = state.toque.sections.flatMap(section => section.measures);
+        const patterns = measures.slice(2, -1).map(measure =>
+            measure.tracks.find(track => track.instrument === 'CAT').strokes.join('').replaceAll(' ', '-')
+        );
+        return [...new Set(patterns)];
+    });
+    expect(figures).toEqual(['F-TL-TLT-F--']);
+    await expect(page.locator('#grid-container img[src*="/cata_flam.svg"]').first()).toBeVisible();
+});

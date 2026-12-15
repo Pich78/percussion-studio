@@ -102,6 +102,15 @@ Clicca l'icona **☰** in alto a sinistra per accedere a:
 4. Clicca sul nome di un ritmo per caricarlo.
 5. **File Locali**: clicca **Carica da PC** per aprire un file `.yaml` dal tuo computer.
 
+In **Rumba → Columbia** entrambi gli studi di ballo sono a **78 BPM**. Ogni battuta contiene un ciclo di catá e dura due battiti di metronomo. Il conteggio iniziale facoltativo di quattro battiti corrisponde a due battute.
+
+- **Columbia Para Bailar** usa **12 celle**. Ognuna delle otto frasi del quinto dura due battute e si ripete quattro volte. Ascolta le coppie di colpi aperti della conga sui passi 3–4 e 9–10 e le risposte della tumbadora sui passi 5–6 e 11–12. I puntini su entrambi i tamburi indicano tocchi leggeri delle dita.
+- **Columbia Para Bailar 2** usa **24 celle** per i colpi più rapidi del quinto nel tutorial. Il metronomo cade su 1 e 13. Silenzia la guataca per ascoltare le cinque parti del video. I nomi delle sezioni indicano i tempi nel video. Durante la riproduzione, i colpi rapidi vengono programmati in anticipo per mantenere gli strumenti sincronizzati al cambio di sezione.
+
+Imposta una sezione su **∞** per ripetere una frase o silenzia il quinto per ballare sul solo accompagnamento. Nelle griglie con più di 16 celle, le celle si restringono fino a una dimensione minima per adattarsi allo spazio disponibile.
+
+Apri **Rumba → Columbia** e scegli **Taita Columbin**, **Columbia A Shalogun** o **Soy Rumbata**. I tempi nei nomi delle sezioni si riferiscono alla registrazione. In Taíta e Soy Rumbatá il rombo indica un flam del catá sui passi 1 e 10. In Shalogún puoi isolare la guataca nel mixer per sentire gli accenti più deboli. In Soy Rumbatá isola la Conga alta per sentire i colpi aperti sui passi 9 e 10. Parti dalla sezione 14 per esercitarti sull’accelerazione che inizia a 4:25.
+
 ### Batà Explorer
 
 I toques Batà hanno un browser dedicato con ricerca e filtri:
@@ -160,7 +169,7 @@ La barra delle impostazioni sta in cima alla griglia e configura la sezione atti
 | Impostazione | Descrizione |
 |--------------|-------------|
 | **Nome** | Nome della sezione (campo di testo modificabile) |
-| **Metro** | Preset: 4/4 (4), 4/4 (8), 4/4 (16), 6/8 (6), 6/8 (12), 6/8 (24) — oppure **Custom** con input Step (1-64) |
+| **Metro** | Preset: 4/4 (4), 4/4 (8), 4/4 (16), 6/8 (6), 6/8 (12), 6/8 (24) e 6/8 a due battiti con 12 o 24 celle — oppure **Custom** con input Step (1-64) |
 | **Play Mode** | Tendina: **Repetitions**, **Play Forever**, **Play Once** |
 | **Repeats** | Quante volte suona la sezione (1-99, solo in modalità Repetitions) |
 | **Casuale (🎲)** | Attiva le ripetizioni casuali — ogni ciclo la sezione suona un numero casuale di volte tra 1 e il valore impostato |
@@ -213,7 +222,7 @@ I controlli di editing (÷, ⊞, 📦, 🗑) appaiono solo a riproduzione ferma.
 - **Celle attive**: mostrano l'icona/lettera del colpo con colore.
 - **Step corrente**: evidenziato durante la riproduzione.
 - **Tracce mute**: attenuate con nome barrato.
-- **Colpi non validi**: un colpo che non esiste per lo strumento sotto il cursore viene indicato nella cella.
+- Se lo strumento non supporta il colpo selezionato, il cursore e il suggerimento lo segnalano al passaggio del mouse. La traccia mantiene i suoi colori.
 
 ### Dinamiche
 
@@ -333,7 +342,7 @@ Il pulsante **Count** nell'intestazione abilita un count-in prima dell'avvio.
 | Impostazione | Descrizione |
 |--------------|-------------|
 | **Attiva/Disattiva** | Clicca il pulsante per abilitare/disabilitare |
-| **Battiti** | 4 (per 4/4) o 6 (per 6/8 o 12/8), in base al tempo della sezione attiva |
+| **Battiti** | 6 per tre celle a battito, altrimenti 4 |
 | **Visivo** | Il pulsante mostra il battito corrente e pulsa durante il count-in |
 | **Audio** | Suoni click (tono più acuto sul battito 1) |
 

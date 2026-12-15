@@ -15,15 +15,6 @@ import { state, playback } from '../store.js';
  * Creates a unified visual bar spanning all track rows.
  */
 export const updateVisualStep = (step, measureIndex = 0) => {
-    // Remove previous playhead indicators
-    document.querySelectorAll('.playhead-indicator').forEach(el => el.remove());
-
-    // Reset step marker styling
-    document.querySelectorAll('[data-step-marker]').forEach(el => {
-        el.classList.remove('text-cyan-400', 'font-bold', 'scale-110');
-        el.classList.add('text-gray-500');
-    });
-
     // Get the measure container
     const measureContainer = document.querySelector(`.measure-container[data-measure-index="${measureIndex}"]`);
     if (!measureContainer) return;
@@ -60,24 +51,26 @@ export const updateVisualStep = (step, measureIndex = 0) => {
     const topOffset = firstContainerRect.top - measureRect.top;
     const totalHeight = (lastContainerRect.bottom - firstContainerRect.top);
 
-    // Create unified playhead bar
-    const playhead = document.createElement('div');
-    playhead.className = 'playhead-indicator absolute pointer-events-none z-30';
+    // The bundled Tailwind runtime scans every class on any child-list or
+    // class mutation. Keep the playhead mounted and only move it on each tick.
+    let playhead = document.querySelector('.playhead-indicator');
+    if (!playhead) {
+        playhead = document.createElement('div');
+        playhead.className = 'playhead-indicator absolute pointer-events-none z-30';
+        playhead.innerHTML = '<div class="w-full h-full bg-white/25 ring-2 ring-inset ring-white rounded-sm shadow-[0_0_15px_rgba(255,255,255,0.6)]"></div>';
+    }
+    if (playhead.parentElement !== measureContainer) {
+        measureContainer.style.position = 'relative';
+        measureContainer.appendChild(playhead);
+    }
     playhead.style.left = `${targetRect.left - measureRect.left}px`;
     playhead.style.top = `${topOffset}px`;
     playhead.style.width = `${targetRect.width}px`;
     playhead.style.height = `${totalHeight}px`;
-    playhead.innerHTML = '<div class="w-full h-full bg-white/25 ring-2 ring-inset ring-white rounded-sm shadow-[0_0_15px_rgba(255,255,255,0.6)]"></div>';
 
-    measureContainer.style.position = 'relative';
-    measureContainer.appendChild(playhead);
-
-    // Highlight the step marker in the ruler
-    const marker = document.querySelector(`[data-step-marker="${step}"][data-measure-index="${measureIndex}"]`);
-    if (marker) {
-        marker.classList.remove('text-gray-500');
-        marker.classList.add('text-cyan-400', 'font-bold', 'scale-110');
-    }
+    // Move the highlight without rewriting every ruler label on the page.
+    document.querySelector('[data-step-marker][data-current]')?.removeAttribute('data-current');
+    measureContainer.querySelector(`[data-step-marker="${step}"]`)?.setAttribute('data-current', 'true');
     autoScrollGrid(step);
 };
 

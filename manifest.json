@@ -1,5 +1,47 @@
 {
   "instruments": {
+    "ALT": {
+      "name": "conga alta",
+      "definition": "data/instruments/ALT.yaml",
+      "path": "data/sounds/conga alta/",
+      "packs": {
+        "rumbata": {
+          "O": "ALT.open.rumbata.wav"
+        }
+      }
+    },
+    "CAT": {
+      "name": "cata",
+      "definition": "data/instruments/CAT.yaml",
+      "path": "data/sounds/cata/",
+      "packs": {
+        "columbin": {
+          "F": "CAT.cata_flam.columbin.wav",
+          "L": "CAT.cata_left.columbin.wav",
+          "T": "CAT.cata_right.columbin.wav"
+        },
+        "rumbata": {
+          "F": "CAT.cata_flam.rumbata.wav",
+          "L": "CAT.cata_left.rumbata.wav",
+          "T": "CAT.cata_right.rumbata.wav"
+        },
+        "shalogun": {
+          "F": "CAT.cata_flam.shalogun.wav",
+          "L": "CAT.cata_left.shalogun.wav",
+          "T": "CAT.cata_right.shalogun.wav"
+        }
+      }
+    },
+    "CHE": {
+      "name": "chekere",
+      "definition": "data/instruments/CHE.yaml",
+      "path": "data/sounds/chekere/",
+      "packs": {
+        "columbin": {
+          "A": "CHE.shake.columbin.wav"
+        }
+      }
+    },
     "CLV": {
       "name": "clave",
       "definition": "data/instruments/CLV.yaml",
@@ -28,6 +70,44 @@
         },
         "sg.traditional": {
           "C": "CLV.clave.sg.traditional.wav"
+        }
+      }
+    },
+    "CON": {
+      "name": "conga",
+      "definition": "data/instruments/CON.yaml",
+      "path": "data/sounds/conga/",
+      "packs": {
+        "columbin": {
+          "B": "CON.bass.columbin.wav",
+          "D": "CON.dedo.columbin.wav",
+          "M": "CON.muff.columbin.wav",
+          "O": "CON.open.columbin.wav",
+          "S": "CON.slap.columbin.wav"
+        },
+        "shalogun": {
+          "M": "CON.muff.shalogun.wav",
+          "O": "CON.open.shalogun.wav",
+          "S": "CON.slap.shalogun.wav"
+        }
+      }
+    },
+    "GUA": {
+      "name": "guataca",
+      "definition": "data/instruments/GUA.yaml",
+      "path": "data/sounds/guataca/",
+      "packs": {
+        "columbin": {
+          "G": "GUA.guataca.columbin.wav",
+          "K": "GUA.guataca_short.columbin.wav"
+        },
+        "rumbata": {
+          "G": "GUA.guataca.rumbata.wav",
+          "K": "GUA.guataca_short.rumbata.wav"
+        },
+        "shalogun": {
+          "G": "GUA.guataca.shalogun.wav",
+          "K": "GUA.guataca_short.shalogun.wav"
         }
       }
     },
@@ -96,45 +176,84 @@
           "S": "oko.slap.basic.wav"
         }
       }
+    },
+    "QTO": {
+      "name": "quinto",
+      "definition": "data/instruments/QTO.yaml",
+      "path": "data/sounds/quinto/",
+      "packs": {
+        "columbin": {
+          "O": "QTO.open.columbin.wav",
+          "S": "QTO.slap.columbin.wav"
+        },
+        "shalogun": {
+          "O": "QTO.open.shalogun.wav",
+          "S": "QTO.slap.shalogun.wav"
+        }
+      }
+    },
+    "TUM": {
+      "name": "tumbadora",
+      "definition": "data/instruments/TUM.yaml",
+      "path": "data/sounds/tumbadora/",
+      "packs": {
+        "columbin": {
+          "B": "TUM.bass.columbin.wav",
+          "D": "TUM.dedo.columbin.wav",
+          "M": "TUM.muff.columbin.wav",
+          "O": "TUM.open.columbin.wav",
+          "S": "TUM.slap.columbin.wav"
+        },
+        "shalogun": {
+          "B": "TUM.bass.shalogun.wav",
+          "M": "TUM.muff.shalogun.wav",
+          "O": "TUM.open.shalogun.wav"
+        }
+      }
     }
   },
   "rhythms": {
-    "tests/test_dynamics_2": "data/rhythms/tests/test_dynamics_2.yaml",
-    "tests/test_dynamics": "data/rhythms/tests/test_dynamics.yaml",
-    "tests/24_steps": "data/rhythms/tests/24_steps.yaml",
-    "Clave/6_8_columbia_clave": "data/rhythms/Clave/6_8_columbia_clave.yaml",
-    "Clave/2-3_son_clave": "data/rhythms/Clave/2-3_son_clave.yaml",
-    "Clave/2-3_guaguanco_clave": "data/rhythms/Clave/2-3_guaguanco_clave.yaml",
-    "Clave/3-2_guaguanco_clave": "data/rhythms/Clave/3-2_guaguanco_clave.yaml",
-    "Clave/3-2_son_clave": "data/rhythms/Clave/3-2_son_clave.yaml",
-    "Bat\u00e0/Eni So/eni_so": "data/rhythms/Bat\u00e0/Eni So/eni_so.yaml",
-    "Bat\u00e0/Alumbanche/alumbanche_llamada_y_base": "data/rhythms/Bat\u00e0/Alumbanche/alumbanche_llamada_y_base.yaml",
-    "Bat\u00e0/Alumbanche/alumbanche_base": "data/rhythms/Bat\u00e0/Alumbanche/alumbanche_base.yaml",
-    "Bat\u00e0/Dad\u00e0/dada_y_primera_conversacion": "data/rhythms/Bat\u00e0/Dad\u00e0/dada_y_primera_conversacion.yaml",
-    "Bat\u00e0/Dad\u00e0/dada_base": "data/rhythms/Bat\u00e0/Dad\u00e0/dada_base.yaml",
     "Bat\u00e0/Agguere/agguere_1_-_base": "data/rhythms/Bat\u00e0/Agguere/agguere_1_-_base.yaml",
-    "Bat\u00e0/Iyesa/iyesa": "data/rhythms/Bat\u00e0/Iyesa/iyesa.yaml",
+    "Bat\u00e0/Alumbanche/alumbanche_base": "data/rhythms/Bat\u00e0/Alumbanche/alumbanche_base.yaml",
+    "Bat\u00e0/Alumbanche/alumbanche_llamada_y_base": "data/rhythms/Bat\u00e0/Alumbanche/alumbanche_llamada_y_base.yaml",
+    "Bat\u00e0/Chachalokafun/chachalokafun_-_llamada_y_base": "data/rhythms/Bat\u00e0/Chachalokafun/chachalokafun_-_llamada_y_base.yaml",
+    "Bat\u00e0/Cierre de Yakota/cierre_de_yakota": "data/rhythms/Bat\u00e0/Cierre de Yakota/cierre_de_yakota.yaml",
+    "Bat\u00e0/Dad\u00e0/dada_base": "data/rhythms/Bat\u00e0/Dad\u00e0/dada_base.yaml",
+    "Bat\u00e0/Dad\u00e0/dada_y_primera_conversacion": "data/rhythms/Bat\u00e0/Dad\u00e0/dada_y_primera_conversacion.yaml",
+    "Bat\u00e0/Eni So/eni_so": "data/rhythms/Bat\u00e0/Eni So/eni_so.yaml",
     "Bat\u00e0/Ewi Bami/ewi_bami": "data/rhythms/Bat\u00e0/Ewi Bami/ewi_bami.yaml",
-    "Bat\u00e0/Olokun/olokun_-_llamada_y_base": "data/rhythms/Bat\u00e0/Olokun/olokun_-_llamada_y_base.yaml",
-    "Bat\u00e0/Olokun/olokun_-_llamada_-_base_-_3_conversacion": "data/rhythms/Bat\u00e0/Olokun/olokun_-_llamada_-_base_-_3_conversacion.yaml",
-    "Bat\u00e0/Olokun/olokun_-_llamada_-_base_-_2_conversacion": "data/rhythms/Bat\u00e0/Olokun/olokun_-_llamada_-_base_-_2_conversacion.yaml",
-    "Bat\u00e0/Olokun/olokun_-_base": "data/rhythms/Bat\u00e0/Olokun/olokun_-_base.yaml",
-    "Bat\u00e0/Olokun/olokun_-_llamada_-_base_-_1_conversacion": "data/rhythms/Bat\u00e0/Olokun/olokun_-_llamada_-_base_-_1_conversacion.yaml",
+    "Bat\u00e0/Iyama/iyam\u00e0_-_base": "data/rhythms/Bat\u00e0/Iyama/iyam\u00e0_-_base.yaml",
     "Bat\u00e0/Iyama/iyam\u00e0_-_llamada_y_base": "data/rhythms/Bat\u00e0/Iyama/iyam\u00e0_-_llamada_y_base.yaml",
     "Bat\u00e0/Iyama/iyam\u00e0_-_llamada_y_base_-_variante": "data/rhythms/Bat\u00e0/Iyama/iyam\u00e0_-_llamada_y_base_-_variante.yaml",
-    "Bat\u00e0/Iyama/iyam\u00e0_-_base": "data/rhythms/Bat\u00e0/Iyama/iyam\u00e0_-_base.yaml",
-    "Bat\u00e0/Chachalokafun/chachalokafun_-_llamada_y_base": "data/rhythms/Bat\u00e0/Chachalokafun/chachalokafun_-_llamada_y_base.yaml",
-    "Bat\u00e0/Los Guerreros/los_guerreros_-_llamada_y_base": "data/rhythms/Bat\u00e0/Los Guerreros/los_guerreros_-_llamada_y_base.yaml",
-    "Bat\u00e0/Los Guerreros/los_guerreros_-_base": "data/rhythms/Bat\u00e0/Los Guerreros/los_guerreros_-_base.yaml",
-    "Bat\u00e0/Wemilere (Vuelta de Yakota)/wemilere_(vuelta_de_yakota)": "data/rhythms/Bat\u00e0/Wemilere (Vuelta de Yakota)/wemilere_(vuelta_de_yakota).yaml",
-    "Bat\u00e0/Latopa/latopa_base": "data/rhythms/Bat\u00e0/Latopa/latopa_base.yaml",
+    "Bat\u00e0/Iyesa/iyesa": "data/rhythms/Bat\u00e0/Iyesa/iyesa.yaml",
     "Bat\u00e0/Latopa/latopa_2_part_base": "data/rhythms/Bat\u00e0/Latopa/latopa_2_part_base.yaml",
     "Bat\u00e0/Latopa/latopa_3": "data/rhythms/Bat\u00e0/Latopa/latopa_3.yaml",
-    "Bat\u00e0/Yakota/yakota_-_llamada_y_base": "data/rhythms/Bat\u00e0/Yakota/yakota_-_llamada_y_base.yaml",
-    "Bat\u00e0/Yakota/yakota_-_base": "data/rhythms/Bat\u00e0/Yakota/yakota_-_base.yaml",
-    "Bat\u00e0/Cierre de Yakota/cierre_de_yakota": "data/rhythms/Bat\u00e0/Cierre de Yakota/cierre_de_yakota.yaml",
+    "Bat\u00e0/Latopa/latopa_base": "data/rhythms/Bat\u00e0/Latopa/latopa_base.yaml",
+    "Bat\u00e0/Los Guerreros/los_guerreros_-_base": "data/rhythms/Bat\u00e0/Los Guerreros/los_guerreros_-_base.yaml",
+    "Bat\u00e0/Los Guerreros/los_guerreros_-_llamada_y_base": "data/rhythms/Bat\u00e0/Los Guerreros/los_guerreros_-_llamada_y_base.yaml",
+    "Bat\u00e0/Oggun - Rezo/oggun_-_rezo_-_base": "data/rhythms/Bat\u00e0/Oggun - Rezo/oggun_-_rezo_-_base.yaml",
     "Bat\u00e0/Oggun - Rezo/oggun_-_rezo_-_llamada_y_base": "data/rhythms/Bat\u00e0/Oggun - Rezo/oggun_-_rezo_-_llamada_y_base.yaml",
-    "Bat\u00e0/Oggun - Rezo/oggun_-_rezo_-_base": "data/rhythms/Bat\u00e0/Oggun - Rezo/oggun_-_rezo_-_base.yaml"
+    "Bat\u00e0/Olokun/olokun_-_base": "data/rhythms/Bat\u00e0/Olokun/olokun_-_base.yaml",
+    "Bat\u00e0/Olokun/olokun_-_llamada_-_base_-_1_conversacion": "data/rhythms/Bat\u00e0/Olokun/olokun_-_llamada_-_base_-_1_conversacion.yaml",
+    "Bat\u00e0/Olokun/olokun_-_llamada_-_base_-_2_conversacion": "data/rhythms/Bat\u00e0/Olokun/olokun_-_llamada_-_base_-_2_conversacion.yaml",
+    "Bat\u00e0/Olokun/olokun_-_llamada_-_base_-_3_conversacion": "data/rhythms/Bat\u00e0/Olokun/olokun_-_llamada_-_base_-_3_conversacion.yaml",
+    "Bat\u00e0/Olokun/olokun_-_llamada_y_base": "data/rhythms/Bat\u00e0/Olokun/olokun_-_llamada_y_base.yaml",
+    "Bat\u00e0/Wemilere (Vuelta de Yakota)/wemilere_(vuelta_de_yakota)": "data/rhythms/Bat\u00e0/Wemilere (Vuelta de Yakota)/wemilere_(vuelta_de_yakota).yaml",
+    "Bat\u00e0/Yakota/yakota_-_base": "data/rhythms/Bat\u00e0/Yakota/yakota_-_base.yaml",
+    "Bat\u00e0/Yakota/yakota_-_llamada_y_base": "data/rhythms/Bat\u00e0/Yakota/yakota_-_llamada_y_base.yaml",
+    "Clave/2-3_guaguanco_clave": "data/rhythms/Clave/2-3_guaguanco_clave.yaml",
+    "Clave/2-3_son_clave": "data/rhythms/Clave/2-3_son_clave.yaml",
+    "Clave/3-2_guaguanco_clave": "data/rhythms/Clave/3-2_guaguanco_clave.yaml",
+    "Clave/3-2_son_clave": "data/rhythms/Clave/3-2_son_clave.yaml",
+    "Clave/6_8_columbia_clave": "data/rhythms/Clave/6_8_columbia_clave.yaml",
+    "tests/24_steps": "data/rhythms/tests/24_steps.yaml",
+    "tests/test_dynamics": "data/rhythms/tests/test_dynamics.yaml",
+    "tests/test_dynamics_2": "data/rhythms/tests/test_dynamics_2.yaml",
+    "Rumba/Columbia/taita_columbin": "data/rhythms/Rumba/Columbia/taita_columbin.yaml",
+    "Rumba/Columbia/columbia_a_shalogun": "data/rhythms/Rumba/Columbia/columbia_a_shalogun.yaml",
+    "Rumba/Columbia/soy_rumbata": "data/rhythms/Rumba/Columbia/soy_rumbata.yaml",
+    "Rumba/Columbia/columbia_para_bailar": "data/rhythms/Rumba/Columbia/columbia_para_bailar.yaml",
+    "Rumba/Columbia/columbia_para_bailar_2": "data/rhythms/Rumba/Columbia/columbia_para_bailar_2.yaml"
   },
   "default_rhythm": "Bat\u00e0/Yakota/yakota_-_base"
 }

@@ -7,11 +7,13 @@ export const InstrumentName = Object.freeze({
     // Rumba / Generic
     Quinto: 'Quinto',
     Conga: 'Conga',
+    CongaAlta: 'Conga alta',
     Tumbadora: 'Tumbadora',
 
     // Small Percussion
     Clave: 'Clave',
     Cata: 'Cata', // Guagua
+    Guataca: 'Guataca',
     Campana: 'Campana',
 
     // Shakers

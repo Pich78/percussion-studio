@@ -16,6 +16,8 @@ Percussion Studio is a browser-based application for creating, editing, and play
 - 📱 **Optimized Mobile View** for playback and practice
 - 🎼 **Multiple instruments** (Batá drums, congas, and more)
 - 🪘 **Batá Rhythm Support** with dedicated organization
+- Rumba Columbia studies with tempo maps for [Taíta Columbín](docs/taita-columbin.md), [Columbia a Shalogún](docs/columbia-a-shalogun.md) and [Soy Rumbatá](docs/soy-rumbata.md)
+- [Columbia para bailar](docs/columbia-para-bailar.md) with eight repeating quinto phrases and [Columbia para bailar 2](docs/columbia-para-bailar-2.md) with the tutorial ensemble and added guataca, both at 78 BPM
 - 🔊 **Sound pack system** for different audio samples
 - 📊 **Multi-measure sections** with repeats and tempo control
 - 🎵 **Count-in** with customizable settings (4/4, 6/8)
@@ -77,20 +79,17 @@ Instruments define the abstract capabilities of a percussion instrument type (e.
 ```yaml
 name: "Conga"
 symbol: "CON"
-description: "A tall, narrow, single-headed drum from Cuba"
+description: "Middle drum of the Columbia ensemble."
 sounds:
   - letter: "O"
     name: "open"
     description: "Open tone"
   - letter: "S"
     name: "slap"
-    description: "Slap"
-  - letter: "B"
-    name: "bass"
-    description: "Bass"
-  - letter: "D"
-    name: "dedo"
-    description: "Finger stroke"
+    description: "Sharp slap"
+  - letter: "M"
+    name: "muff"
+    description: "Stopped tone"
 ```
 
 > Full step-by-step guide: [docs/adding-instruments.md](docs/adding-instruments.md)
@@ -104,10 +103,9 @@ Sound packs are **convention-driven**: just drop WAV files in the instrument's s
 **Example:** `data/sounds/conga/`
 
 ```
-con.open.studio.wav
-con.slap.studio.wav
-con.bass.studio.wav
-con.open.studio.live.wav
+CON.open.columbin.wav
+CON.slap.columbin.wav
+CON.muff.columbin.wav
 ```
 
 ### 3. Creating a Rhythm
@@ -116,7 +114,7 @@ Rhythms define complete compositions with multiple instruments and patterns.
 
 **Location:** `data/rhythms/{RHYTHM_NAME}.yaml`
 
-**Example:** `data/rhythms/basic_conga_pattern.yaml`
+**Example** using two instruments from [Taíta Columbín](data/rhythms/Rumba/Columbia/taita_columbin.yaml)
 
 ```yaml
 name: "Basic Conga Pattern"
@@ -125,11 +123,11 @@ global_bpm: 120
 sound_kit:
   conga_1:
     instrument: "CON"
-    pack: "studio"
-  
-  conga_2:
-    instrument: "CON"
-    pack: "studio"
+    pack: "columbin"
+
+  tumba:
+    instrument: "TUM"
+    pack: "columbin"
 
 playback_flow:
   - name: "Main Pattern"
@@ -138,10 +136,10 @@ playback_flow:
     steps: 16
     measures:
       - pattern:
-          conga_1: "||O---|S---|O---|S---|"
-          conga_2: "||--B-|--B-|--B-|--B-|"
+          conga_1: "||O---|S---|O---|S---||"
+          tumba:   "||--B-|--B-|--B-|--B-||"
         dynamics:                              # Optional
-          conga_1: "||a---|----|l---|----|"
+          conga_1: "||a---|----|l---|----||"
 ```
 
 ### 4. Creating Batà Rhythms
@@ -192,9 +190,9 @@ Each measure can include an optional `dynamics` block that mirrors the `pattern`
 ```yaml
 measures:
   - pattern:
-      conga_1: "||O---|S---|O---|S---|"
+      conga_1: "||O---|S---|O---|S---||"
     dynamics:
-      conga_1: "||a---|----|l---|----|"
+      conga_1: "||a---|----|l---|----||"
       # Beat 1: Accent, Beat 3: Loud, rest: Normal
 ```
 

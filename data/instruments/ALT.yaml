@@ -1,0 +1,7 @@
+name: "Conga alta"
+symbol: "ALT"
+description: "Higher-pitched supporting conga in Soy Rumbatá."
+sounds:
+  - letter: "O"
+    name: "open"
+    description: "Open tone"

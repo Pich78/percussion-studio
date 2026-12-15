@@ -1,0 +1,7 @@
+name: "Chekere"
+symbol: "CHE"
+description: "Chekeré, a gourd with a beaded net."
+sounds:
+  - letter: "A"
+    name: "shake"
+    description: "Shaken accent"

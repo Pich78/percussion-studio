@@ -1,0 +1,10 @@
+name: "Quinto"
+symbol: "QTO"
+description: "High lead drum with improvised responses."
+sounds:
+  - letter: "O"
+    name: "open"
+    description: "Open tone"
+  - letter: "S"
+    name: "slap"
+    description: "Dry slap"

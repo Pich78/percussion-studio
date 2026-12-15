@@ -110,18 +110,14 @@ export const TubsGrid = ({
     ? 'flex flex-col gap-2 overflow-x-auto overflow-y-scroll pb-4 w-full h-full custom-scrollbar relative outline-none ring-0'
     : 'flex flex-col gap-4 overflow-x-auto overflow-y-auto pb-8 w-full custom-scrollbar relative bg-gray-900/20 p-4 rounded-xl border border-gray-800';
 
-  // Mobile containers use CSS scroll-snap for paged measure scrolling and
-  // declare --cell-size (pure CSS clamp — no JS measurements on rotation).
-  // Desktop leaves it unset and cells fall back to 40px.
-  const containerStyle = isMobile
-    ? `style="scroll-snap-type: y mandatory; -webkit-overflow-scrolling: touch; ${gridCellSizeStyle(section.steps)}"`
-    : '';
+  const snapStyle = isMobile ? 'scroll-snap-type: y mandatory; -webkit-overflow-scrolling: touch;' : '';
+  const containerStyle = gridCellSizeStyle(section.steps, isMobile);
 
   return `
         <div 
             id="tubs-scroll-container"
             class="${containerClasses}"
-            ${containerStyle}
+            style="${snapStyle} ${containerStyle}"
         >
             ${SectionSettings(section, globalBpm, readOnly)}
             ${measuresHtml}

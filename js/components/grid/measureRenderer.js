@@ -58,7 +58,7 @@ const renderMeasureHeader = (measure, measureIdx, section, readOnly) => {
                     <div 
                       data-step-marker="${i}" 
                       data-measure-index="${measureIdx}"
-                      class="text-center text-[10px] font-mono text-gray-500 flex-shrink-0 flex items-center justify-center"
+                      class="text-center text-[10px] font-mono text-gray-500 data-[current=true]:text-cyan-400 data-[current=true]:font-bold data-[current=true]:scale-110 flex-shrink-0 flex items-center justify-center"
                       style="width: var(--cell-size, 40px); height: calc(var(--cell-size, 40px) * 0.6);"
                     >
                       ${i + 1}

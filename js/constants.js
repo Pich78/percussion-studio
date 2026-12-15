@@ -19,6 +19,7 @@ export const INSTRUMENT_COLORS = {
 
     // Rumba / Generic
     'QTO': 'border-l-4 border-l-cyan-500', // Quinto
+    'ALT': 'border-l-4 border-l-violet-500', // Conga alta
     'CON': 'border-l-4 border-l-emerald-600', // Conga
     'TUM': 'border-l-4 border-l-indigo-600', // Tumbadora
 
@@ -26,6 +27,7 @@ export const INSTRUMENT_COLORS = {
     'CLV': 'border-l-4 border-l-[#d9a066]', // Clave
     'CAM': 'border-l-4 border-l-slate-400',   // Campana
     'CAT': 'border-l-4 border-l-orange-500', // Cata (Guagua)
+    'GUA': 'border-l-4 border-l-teal-200',   // Guataca
 
     // Shakers
     'CHE': 'border-l-4 border-l-stone-400',   // Chekere

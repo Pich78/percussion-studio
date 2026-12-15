@@ -61,6 +61,10 @@ Mute and Solo are mutually exclusive - a track cannot be both Muted and Soloed a
 
 ## UI Behavior
 
+The grid dims a muted track and strikes through its name. Selecting a stroke
+that an instrument does not support leaves the track at full brightness.
+Individual stroke icons still reflect their dynamics.
+
 - M button: Highlighted when track is Muted
 - S button: Highlighted when track is Soloed
 - Volume slider: Disabled when track is Muted (visual only - slider still accepts input)

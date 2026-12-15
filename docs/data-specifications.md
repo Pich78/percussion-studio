@@ -142,6 +142,16 @@ playback_flow:
           okonkolo_main: "||--T-|--T-|--T-|--T-||"
 ```
 
+`steps` counts cells per measure. `subdivision` counts cells per metronome
+beat. The measure duration in seconds is `steps × 60 / (subdivision × BPM)`.
+The two Columbia dance studies use **one catá cycle per measure** at 78 BPM.
+Both 6/8 presets below span two beats and use a four-click count-in.
+
+| Score | Steps | Subdivision | Click positions |
+|---|---|---|---|
+| Columbia para bailar | 12 | 6 | 1, 7 |
+| Columbia para bailar 2 | 24 | 12 | 1, 13 |
+
 ---
 
 ## 3. Pattern Syntax Rules

@@ -1,0 +1,13 @@
+name: "Cata"
+symbol: "CAT"
+description: "Catá or guagua, struck with two sticks."
+sounds:
+  - letter: "L"
+    name: "cata_left"
+    description: "Left stick"
+  - letter: "T"
+    name: "cata_right"
+    description: "Right stick"
+  - letter: "F"
+    name: "cata_flam"
+    description: "Flam with two closely spaced stick attacks"

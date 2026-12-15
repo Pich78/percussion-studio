@@ -86,7 +86,7 @@ eventBus.on('transport', (payload) => {
     updateVisualStep(payload.step, payload.measure);
     scrollToMeasure(payload.measure);
     const repEl = document.getElementById('header-rep-count');
-    if (repEl) repEl.textContent = payload.rep;
+    if (repEl && repEl.textContent !== String(payload.rep)) repEl.textContent = payload.rep;
   }
 });
 

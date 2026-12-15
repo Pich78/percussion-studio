@@ -92,6 +92,26 @@ events (see `updateVisualStep`, `updateBpmUi`, `updateVolumeUi`,
 `js/views/desktopEditorView.js`). A template that reads live playback state is
 a defect: its value silently freezes until the next unrelated render.
 
+### Fast grids and audio timing
+
+At 78 BPM with 12 cells per beat, each cell lasts about 64 ms. A section
+redraw can take longer than the normal 100 ms scheduling window. On Play
+the sequencer schedules audio before rendering. For cells shorter than
+100 ms it also queues decoded samples up to 450 ms ahead within the
+current measure. It never predicts a repeat, a measure transition or the
+next section. Emulated Batá strokes stay on the normal schedule.
+
+On each scheduler pass, matching sources are reused. The engine cancels
+unclaimed buffered sources after a tempo, score or mixer change. Pause and
+Stop clear the extra buffer. This leaves the transport position and the
+timing of visual updates on their usual schedule.
+
+Between measure boundaries the playhead moves in place. The ruler tracks
+the highlighted cell with `data-current`. Ordinary steps must not rewrite
+class lists or replace DOM children, including unchanged repetition text.
+Both operations trigger a document-wide scan by the bundled Tailwind
+runtime and can prevent Web Audio from receiving new strokes on time.
+
 ## 5. Case study: the Eni So wipe
 
 Before this contract existed, the scheduler did:

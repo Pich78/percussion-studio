@@ -4,6 +4,7 @@
   Extracted from tubsGrid.js for modularity.
 */
 
+import { getMeterPreset, METER_PRESETS } from '../../utils/gridUtils.js';
 import { LockClosedIcon } from '../../icons/lockClosedIcon.js';
 import { LockOpenIcon } from '../../icons/lockOpenIcon.js';
 import { ChartBarIcon } from '../../icons/chartBarIcon.js';
@@ -20,18 +21,8 @@ export const SectionSettings = (section, globalBpm, readOnly = false) => {
 
   const isCustomBpm = section.bpm !== undefined;
 
-  // Check if current meter matches a predefined option
-  const predefinedMeters = [
-    { steps: 4, subdivision: 4, label: '4/4 (4)' },
-    { steps: 8, subdivision: 4, label: '4/4 (8)' },
-    { steps: 16, subdivision: 4, label: '4/4 (16)' },
-    { steps: 6, subdivision: 3, label: '6/8 (6)' },
-    { steps: 12, subdivision: 3, label: '6/8 (12)' },
-    { steps: 24, subdivision: 3, label: '6/8 (24)' }
-  ];
-  const isCustom = section.isCustomOverride || !predefinedMeters.some(
-    m => m.steps === section.steps && m.subdivision === section.subdivision
-  );
+  const preset = section.isCustomOverride ? undefined : getMeterPreset(section);
+  const isCustom = !preset;
 
   // Play mode logic
   const currentPlayMode = section.playMode || 'loop';
@@ -61,12 +52,11 @@ export const SectionSettings = (section, globalBpm, readOnly = false) => {
           data-action="update-meter"
           class="bg-gray-900 border border-gray-700 text-xs rounded px-2 py-1 text-white h-[26px]"
          >
-           <option value="4-4" ${section.steps === 4 && section.subdivision === 4 ? 'selected' : ''}>4/4 (4)</option>
-           <option value="8-4" ${section.steps === 8 && section.subdivision === 4 ? 'selected' : ''}>4/4 (8)</option>
-           <option value="16-4" ${section.steps === 16 && section.subdivision === 4 ? 'selected' : ''}>4/4 (16)</option>
-           <option value="6-3" ${section.steps === 6 && section.subdivision === 3 ? 'selected' : ''}>6/8 (6)</option>
-           <option value="12-3" ${section.steps === 12 && section.subdivision === 3 ? 'selected' : ''}>6/8 (12)</option>
-           <option value="24-3" ${section.steps === 24 && section.subdivision === 3 ? 'selected' : ''}>6/8 (24)</option>
+           ${METER_PRESETS.map(option => {
+             const { steps, subdivision, meter } = option;
+             const beats = subdivision > 4 ? ` · ${steps / subdivision} beats` : '';
+             return `<option value="${steps}-${subdivision}" ${preset === option ? 'selected' : ''}>${meter} (${steps}${beats})</option>`;
+           }).join('')}
            <option value="custom" ${isCustom ? 'selected' : ''}>Custom</option>
          </select>
       </div>

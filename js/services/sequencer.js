@@ -84,36 +84,48 @@ const getCountInBeatDuration = (bpm, subdivision) => {
     return stepDuration * subdivision;
 };
 
+// A grid redraw can outlast the normal 100 ms scheduling window. For
+// fast subdivisions, give Web Audio extra lead time within one measure.
+// The transport and section-selection logic still run at the usual horizon.
+const AUDIO_LOOKAHEAD = 0.45;
+let bufferedSteps = new Map();
+
+const cancelBufferedNotes = () => {
+    for (const notes of bufferedSteps.values()) {
+        for (const { source } of notes.values()) source.stop();
+    }
+    bufferedSteps.clear();
+};
+
 /**
- * Schedule all sounds for the current step at the specified time
- * Handles per-track subdivision by mapping global step to track step
+ * Claim matching notes from the last pass so they never sound twice.
+ * Only notes beyond the regular transport window go into the next buffer.
+ * Unclaimed sources are cancelled after each pass (edits, mute, solo, BPM).
  */
-const scheduleStep = (section, measureIndex, stepIndex, time) => {
-    const measure = section.measures[measureIndex];
-    if (!measure) return;
+const scheduleStep = (measure, step, time, nextBuffer = null) => {
+    const pending = bufferedSteps.get(step);
+    const queued = nextBuffer && new Map();
 
-    const soloTrack = trackMixer.getSoloTrack();
-
-    measure.tracks.forEach((track, trackIdx) => {
-        // Check mute state using trackMixer
-        if (trackMixer.isTrackMuted(trackIdx, track)) return;
-
-        // If there's a solo track, only the soloed track plays
-        if (soloTrack !== undefined && soloTrack !== null && soloTrack !== trackIdx) return;
-
-        // Always use full resolution for playback
-        // The track.trackSteps property is now strictly visual
-        const trackStepIndex = stepIndex;
-        const isFirstStepOfTrackStep = true;
-
-        if (isFirstStepOfTrackStep && trackStepIndex < track.strokes.length) {
-            const stroke = track.strokes[trackStepIndex];
-            const dynamic = track.dynamics ? track.dynamics[trackStepIndex] : '-';
-            // Schedule at the EXACT time (not "now")
-            // Per-note gain is the dynamic multiplier only; instrument volume is on the gain node
-            audioEngine.playStroke(track.instrument, stroke, time, dynamic);
+    measure?.tracks.forEach((track, index) => {
+        if (trackMixer.isTrackEffectivelyMuted(index, track)) return;
+        const { instrument } = track;
+        const stroke = track.strokes[step];
+        if (!stroke || stroke === ' ') return;
+        const dynamic = track.dynamics?.[step] ?? '-';
+        const note = pending?.get(track);
+        if (note && note.time === time && note.stroke === stroke &&
+            note.instrument === instrument && note.dynamic === dynamic) {
+            pending.delete(track);
+            queued?.set(track, note);
+            return;
         }
+        // Batá emulation has no single cancellable source.
+        if (queued && !audioEngine.buffers[instrument]?.[stroke]) return;
+        const source = audioEngine.playStroke(instrument, stroke, time, dynamic);
+        if (queued && source) queued.set(track, { source, time, instrument, stroke, dynamic });
     });
+
+    if (queued?.size) nextBuffer.set(step, queued);
 };
 
 /**
@@ -358,17 +370,9 @@ const scheduler = () => {
 
     // Schedule all notes that fall within the look-ahead window
     while (playback.nextNoteTime < currentTime + SCHEDULE_AHEAD_TIME) {
-        // Schedule the current step
-        scheduleStep(
-            activeSec,
-            playback.currentMeasureIndex,
-            playback.currentStep,
-            playback.nextNoteTime
-        );
-
-        // Calculate step duration based on CURRENT BPM (allows real-time changes)
-        const stepsPerBeat = activeSec.subdivision || 4;
-        const stepDuration = getStepDuration(playback.currentPlayheadBpm, stepsPerBeat);
+        const measure = activeSec.measures[playback.currentMeasureIndex];
+        const stepDuration = getStepDuration(playback.currentPlayheadBpm, activeSec.subdivision || 4);
+        scheduleStep(measure, playback.currentStep, playback.nextNoteTime);
 
         // Queue visual update (will fire at approximately the right time)
         // We use setTimeout here because visual updates don't need sample accuracy.
@@ -406,7 +410,22 @@ const scheduler = () => {
         playback.nextNoteTime += stepDuration;
     }
 
-    // Schedule next check
+    // Do not predict repeats, transitions or random play modes.
+    const duration = getStepDuration(playback.currentPlayheadBpm, activeSec.subdivision || 4);
+    if (duration < SCHEDULE_AHEAD_TIME) {
+        const nextBuffer = new Map();
+        const measure = activeSec.measures[playback.currentMeasureIndex];
+        let time = playback.nextNoteTime;
+        for (let step = playback.currentStep; step < activeSec.steps && time < currentTime + AUDIO_LOOKAHEAD; step++) {
+            scheduleStep(measure, step, time, nextBuffer);
+            time += duration;
+        }
+        cancelBufferedNotes();
+        bufferedSteps = nextBuffer;
+    } else if (bufferedSteps.size) {
+        cancelBufferedNotes();
+    }
+
     playback.timeoutId = setTimeout(scheduler, LOOKAHEAD);
 };
 
@@ -414,6 +433,7 @@ const scheduler = () => {
  * Stop playback and reset state
  */
 export const stopPlayback = () => {
+    cancelBufferedNotes();
     clearTimeout(playback.timeoutId);
     playback.timeoutId = null;
     playback.currentStep = -1;
@@ -450,6 +470,7 @@ export const stopPlayback = () => {
 export const togglePlay = () => {
     if (state.isPlaying) {
         // Pause
+        cancelBufferedNotes();
         commit('setPlaying', { isPlaying: false });
         playback.isCountingIn = false;
         clearTimeout(playback.timeoutId);
@@ -536,8 +557,8 @@ export const togglePlay = () => {
         }
 
         playback.nextNoteTime = startTime;
-        eventBus.emit('render');
         scheduler();
+        eventBus.emit('render');
     }
 };
 

@@ -1,5 +1,10 @@
+/**
+ * js/components/timeline.js
+ *
+ * Render the rhythm timeline and section controls.
+ */
 
-
+import { getMeterPreset } from '../utils/gridUtils.js';
 import { PlusIcon as PlusIconSvg } from '../icons/plusIcon.js';
 import { TrashIcon as TrashIconSvg } from '../icons/trashIcon.js';
 import { DocumentDuplicateIcon as DuplicateIconSvg } from '../icons/documentDuplicateIcon.js';
@@ -155,7 +160,7 @@ export const Timeline = ({
             </span>
             
             <div class="flex items-center gap-1.5 flex-shrink-0 text-[10px] font-mono opacity-80">
-              <span title="Meter">${section.subdivision === 3 ? '6/8' : '4/4'} (${section.steps})</span>
+              <span title="Meter">${getMeterPreset(section)?.meter ?? (section.subdivision === 3 ? '6/8' : '4/4')} (${section.steps})</span>
               <div 
                 class="flex items-center px-1.5 py-0.5 rounded ml-1 ${isActive ? 'bg-cyan-900/40 text-cyan-200' : 'bg-gray-950/50 text-gray-400'}"
                 title="Play Mode"

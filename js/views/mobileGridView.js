@@ -25,7 +25,7 @@ export const mobileGridView = {
         updateVisualStep(step, measure);
         scrollToMeasure(measure);
         const repEl = document.getElementById('header-rep-count');
-        if (repEl) repEl.textContent = rep;
+        if (repEl && repEl.textContent !== String(rep)) repEl.textContent = rep;
         if (step === 0) {
             updateBpmUi();
             updateVolumeUi();

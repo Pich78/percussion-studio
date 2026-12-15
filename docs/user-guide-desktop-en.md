@@ -102,6 +102,15 @@ Click the **☰** icon in the top-left to access:
 4. Click a rhythm name to load it.
 5. **Local Files**: click **Load from PC** to open a `.yaml` file from your computer.
 
+Under **Rumba → Columbia**, both dance studies run at **78 BPM**. Each measure holds one catá cycle over two clicks. The optional four-click count-in gives you two measures.
+
+- **Columbia Para Bailar** uses **12 cells**. Each of eight two-measure quinto phrases repeats four times. Listen for the conga’s open pairs on 3–4 and 9–10 and the tumbadora’s answers on 5–6 and 11–12. Small dots on both drums mark light finger taps.
+- **Columbia Para Bailar 2** uses **24 cells** for the tutorial’s quicker quinto strokes. The clicks fall on 1 and 13. Mute Guataca to hear the five tutorial parts. The section names show the video times. Playback queues the fast strokes ahead of the grid redraw so the instruments stay together when the section changes.
+
+Set a section to **∞** to practise one phrase or mute Quinto to dance to the backing. Grids wider than 16 cells shrink to fit the available space down to a minimum cell size.
+
+Open **Rumba → Columbia** and choose **Taita Columbin**, **Columbia A Shalogun** or **Soy Rumbata**. Section names include times from the recording. In Taíta and Soy Rumbatá, the diamond marks a catá flam on steps 1 and 10. In Shalogún, solo the guataca in the mixer to hear the quieter accents. In Soy Rumbatá, solo Conga alta to hear the open strokes on steps 9 and 10. Start at section 14 to practise the acceleration from 4:25.
+
 ### Batà Explorer
 
 Batà toques have their own browser with search and filters:
@@ -160,7 +169,7 @@ The settings bar sits at the top of the grid and configures the active section:
 | Setting | Description |
 |---------|-------------|
 | **Name** | Section name (editable text field) |
-| **Meter** | Presets: 4/4 (4), 4/4 (8), 4/4 (16), 6/8 (6), 6/8 (12), 6/8 (24) — or **Custom** with a Steps input (1-64) |
+| **Meter** | Presets: 4/4 (4), 4/4 (8), 4/4 (16), 6/8 (6), 6/8 (12), 6/8 (24), and two-beat 6/8 with 12 or 24 cells — or **Custom** with a Steps input (1-64) |
 | **Play Mode** | Dropdown: **Repetitions**, **Play Forever**, **Play Once** |
 | **Repeats** | How many times the section plays (1-99, only in Repetitions mode) |
 | **Random (🎲)** | Toggle random repetitions — each cycle the section plays a random number of times between 1 and the set value |
@@ -213,7 +222,7 @@ The edit controls (÷, ⊞, 📦, 🗑) appear only while playback is stopped.
 - **Active cells**: show the stroke icon/letter with color.
 - **Current step**: highlighted during playback.
 - **Muted tracks**: dimmed with strikethrough name.
-- **Invalid strokes**: a stroke that doesn't exist for the hovered instrument is indicated in the cell.
+- If an instrument cannot play the selected stroke, the cursor and tooltip warn you on hover. The track keeps its usual colors.
 
 ### Dynamics
 
@@ -333,7 +342,7 @@ The **Count** button in the header enables a count-in before playback starts.
 | Setting | Description |
 |---------|-------------|
 | **Toggle** | Click the button to enable/disable |
-| **Beats** | 4 (for 4/4) or 6 (for 6/8 or 12/8 time), matching the active section's feel |
+| **Beats** | 6 for three cells per beat, otherwise 4 |
 | **Visual** | The button shows the current beat and pulses during count-in |
 | **Audio** | Click sounds (higher pitch on beat 1) |
 

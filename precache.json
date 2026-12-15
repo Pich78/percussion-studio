@@ -1,10 +1,25 @@
 {
-  "version": "8ef1a1c9fc7532ed0310a2c1bd0384bf5bad49ab7c266e55cd11b56ea434b5e5",
+  "version": "2391712f6f69073bf90a894ae9b5e7142cfb5ce213a13e0b86736f8b697ca693",
   "assets": [
     {
       "path": "data/assets/icons/bass.svg",
       "hash": "b1bea47ba0fd02032f775955ba0915795ec3f6ef34c2bace38b4905ff19daf31",
       "size": 278
+    },
+    {
+      "path": "data/assets/icons/cata_flam.svg",
+      "hash": "45f2a63aa84ceeab7fa9b537fdebcc9c8b73cd8b2a83787ee2ab555ff9dd0cd6",
+      "size": 121
+    },
+    {
+      "path": "data/assets/icons/cata_left.svg",
+      "hash": "396154c191fbd5d798e0df0c25e104456a2b4847307a64e02af3e99a79614548",
+      "size": 112
+    },
+    {
+      "path": "data/assets/icons/cata_right.svg",
+      "hash": "1eef670ebadb83b3e84fc3c4de742c18d0941f56a8febb1d5f8dd79ab69b7a2b",
+      "size": 112
     },
     {
       "path": "data/assets/icons/clave.svg",
@@ -15,6 +30,16 @@
       "path": "data/assets/icons/dedo.svg",
       "hash": "083c6c03cc320ab0b0cd50e49fd5ab455a61988c3a695a36bca185fad720a501",
       "size": 128
+    },
+    {
+      "path": "data/assets/icons/guataca.svg",
+      "hash": "b405fb35480f56b111330499b9c6c3845473b9b5aacee1278bf54dbb21a77d14",
+      "size": 180
+    },
+    {
+      "path": "data/assets/icons/guataca_short.svg",
+      "hash": "857f58c1d46393b574eec9e97078644abc787f528175f6228d17113d70a9993d",
+      "size": 189
     },
     {
       "path": "data/assets/icons/half_mordito.svg",
@@ -52,14 +77,44 @@
       "size": 225
     },
     {
+      "path": "data/assets/icons/shake.svg",
+      "hash": "2cd95cc927f9d84bebe00c008b4eefb089d6c5e2be0ce402b8426a8f423afd3c",
+      "size": 259
+    },
+    {
       "path": "data/assets/icons/slap.svg",
       "hash": "944fc8b19f0c79da670c035d82ed056224a17151b3c1139c15b8bcdecf936c13",
       "size": 171
     },
     {
+      "path": "data/instruments/ALT.yaml",
+      "hash": "83692392a88843a3085cb02a5cf37ef36e256a1845baa0ca4f65eb482cfa3779",
+      "size": 167
+    },
+    {
+      "path": "data/instruments/CAT.yaml",
+      "hash": "b274f2990f3ed66a0b8bf7ec241e78bf559f6d9f7e0c4b8255f761060e93bd0c",
+      "size": 329
+    },
+    {
+      "path": "data/instruments/CHE.yaml",
+      "hash": "ca3e36d3deaf1cea59e7dc3e9cec1d0380392bbc8b8b2ac3598ae508cd937c77",
+      "size": 157
+    },
+    {
       "path": "data/instruments/CLV.yaml",
       "hash": "9c38bde1f707303a95e43a92c064c3cea413548e46462598e842ffe24afad87f",
       "size": 185
+    },
+    {
+      "path": "data/instruments/CON.yaml",
+      "hash": "9e14efe3d02b5db70e60d3c0e7fd04dcb19affa4d1fa696d94f724b47e307efa",
+      "size": 416
+    },
+    {
+      "path": "data/instruments/GUA.yaml",
+      "hash": "e0bb95b9b363e5cd2524c6cc4102c0a9efacd96dd5248ba5dba0b299347ed009",
+      "size": 252
     },
     {
       "path": "data/instruments/ITO.yaml",
@@ -75,6 +130,16 @@
       "path": "data/instruments/OKO.yaml",
       "hash": "315a39815c5762bcbbc775dbb1fe3985e7a88b42f82af41afa05f7ed3d0a3dff",
       "size": 283
+    },
+    {
+      "path": "data/instruments/QTO.yaml",
+      "hash": "2ddf873cb60b9a2173fe68aa978348106fedf9cebadcb0f8f2fe925f60902a05",
+      "size": 217
+    },
+    {
+      "path": "data/instruments/TUM.yaml",
+      "hash": "48b52ff5e09c344fe87463946840b67d0d21872b51f2b55b798ef944fbd99c43",
+      "size": 424
     },
     {
       "path": "data/rhythms/Batà/Agguere/Agguere_metadata.yaml",
@@ -327,6 +392,31 @@
       "size": 260
     },
     {
+      "path": "data/rhythms/Rumba/Columbia/columbia_a_shalogun.yaml",
+      "hash": "8e4176ff3548d353f2dbed6436bfab720196e48be7b25c343dbc42aa2a9bae7f",
+      "size": 116853
+    },
+    {
+      "path": "data/rhythms/Rumba/Columbia/columbia_para_bailar.yaml",
+      "hash": "37471b10978bf04ff4a1192dff95992034637793ca1a695b48f416ffb6a2e0a4",
+      "size": 4376
+    },
+    {
+      "path": "data/rhythms/Rumba/Columbia/columbia_para_bailar_2.yaml",
+      "hash": "7ae896567a938a4b3a964fe3381dec5e08b1255a64738ca3650a44b91309df81",
+      "size": 9240
+    },
+    {
+      "path": "data/rhythms/Rumba/Columbia/soy_rumbata.yaml",
+      "hash": "a8ec5cf60c7e2d774a8f749766a02413266f7a8f2fc24194461809c02534f17a",
+      "size": 88967
+    },
+    {
+      "path": "data/rhythms/Rumba/Columbia/taita_columbin.yaml",
+      "hash": "75e1e27040bf1e5ae8245ab3eeb9f4c95a592a8515f6a01a543cd3c09ad962f5",
+      "size": 174458
+    },
+    {
       "path": "data/rhythms/tests/24_steps.yaml",
       "hash": "a421ece7c10f13f95f3ecfaed6c71e4a68ede2c7392e75e64aea9cfcdfb2b135",
       "size": 453
@@ -340,6 +430,56 @@
       "path": "data/rhythms/tests/test_dynamics_2.yaml",
       "hash": "bbdbd17921f66ee61bd6a071dd5b1a0ee145c8ee5b3e80bac88841ae9a7a7be4",
       "size": 418
+    },
+    {
+      "path": "data/sounds/cata/CAT.cata_flam.columbin.wav",
+      "hash": "ad6b20030c9659d3833318097a1a42947d4f22e146cce176e282dfe9aaa17035",
+      "size": 34740
+    },
+    {
+      "path": "data/sounds/cata/CAT.cata_flam.rumbata.wav",
+      "hash": "faadcecd5a194a0261d2881d1a7a9666aaba75c76d3dfdf535aa0a2cf112f62a",
+      "size": 49004
+    },
+    {
+      "path": "data/sounds/cata/CAT.cata_flam.shalogun.wav",
+      "hash": "9a3f72b3c407c6b0d67629caadeb771e573159f36c244290a926fb752d64c105",
+      "size": 48424
+    },
+    {
+      "path": "data/sounds/cata/CAT.cata_left.columbin.wav",
+      "hash": "690579a3e1fb118731bfe3f01a886f5f00cb77b4ad05cf95f5d938290ec5e544",
+      "size": 10486
+    },
+    {
+      "path": "data/sounds/cata/CAT.cata_left.rumbata.wav",
+      "hash": "23cebd367168d0469b3ef78f981a08f72b413796d264decb3746078521e2358c",
+      "size": 14778
+    },
+    {
+      "path": "data/sounds/cata/CAT.cata_left.shalogun.wav",
+      "hash": "4795ffcb3c18715ba1e857cccab53fe3310a8219426482da27c07201ad1db746",
+      "size": 29786
+    },
+    {
+      "path": "data/sounds/cata/CAT.cata_right.columbin.wav",
+      "hash": "8559f665d74027d5bf300d7f373e4aa2669e6e03803bf9bcce63262dd26cc3f2",
+      "size": 34742
+    },
+    {
+      "path": "data/sounds/cata/CAT.cata_right.rumbata.wav",
+      "hash": "f397b644cab1d87515a484ff181ca8403cfadf9a50774c0d496ac79e66c9acf4",
+      "size": 49008
+    },
+    {
+      "path": "data/sounds/cata/CAT.cata_right.shalogun.wav",
+      "hash": "f99b79bf7a1d06b3957e885cdc68e1804388f21f6e8465466a214d0107e21a49",
+      "size": 46520
+    },
+    {
+      "path": "data/sounds/chekere/CHE.shake.columbin.wav",
+      "hash": "37100fcd114ca278f5003abed3fef3432f562798ff4b6cad624512046d36ba07",
+      "size": 24998
     },
     {
       "path": "data/sounds/clave/CLV.clave.cp.columbia.wav",
@@ -380,6 +520,81 @@
       "path": "data/sounds/clave/CLV.clave.sg.traditional.wav",
       "hash": "506a7e729e607d68c16e33f9ff70523e2b2649013bb871ee8f633a07617e1cdc",
       "size": 65044
+    },
+    {
+      "path": "data/sounds/conga alta/ALT.open.rumbata.wav",
+      "hash": "6a0878f2d9341cb635c17cd673fc5ee0fd01b469a39e089f57b8948e78d6abd3",
+      "size": 74390
+    },
+    {
+      "path": "data/sounds/conga/CON.bass.columbin.wav",
+      "hash": "5efd50bea197f5700469073a3a5c80e9870ce3e8ce562acbae9629658ff7ccec",
+      "size": 13784
+    },
+    {
+      "path": "data/sounds/conga/CON.dedo.columbin.wav",
+      "hash": "da07c69030fb733b8cafe27edaec01af43560c373ff9fe506a7073078ae57646",
+      "size": 14156
+    },
+    {
+      "path": "data/sounds/conga/CON.muff.columbin.wav",
+      "hash": "fa74ab79213cbfd5044bd4b5415a42d1ee53a6d1d356da1047801fff6ef5e731",
+      "size": 14044
+    },
+    {
+      "path": "data/sounds/conga/CON.muff.shalogun.wav",
+      "hash": "b8d0c39cab46da5ce113efcbc244a8efa103ddf540b38461f55c0749eb50594f",
+      "size": 12084
+    },
+    {
+      "path": "data/sounds/conga/CON.open.columbin.wav",
+      "hash": "7b148730c03685d60d8b622bc18875ecc2cb794bf52e394a57105bfd7d57bbc2",
+      "size": 104648
+    },
+    {
+      "path": "data/sounds/conga/CON.open.shalogun.wav",
+      "hash": "a5248c33042ee721daa7f569962c5db440bf41db1f27f9deeca2a37c7bf301b0",
+      "size": 90004
+    },
+    {
+      "path": "data/sounds/conga/CON.slap.columbin.wav",
+      "hash": "a539dfaf3ea9e30b8a12a22a4f3bdceffe29f77da15c6bd185f382e12fd204b9",
+      "size": 88308
+    },
+    {
+      "path": "data/sounds/conga/CON.slap.shalogun.wav",
+      "hash": "8feb2a7071ce7b43c69214b4c04604e21d37e70e2b354f772587a03c5189e8f9",
+      "size": 110612
+    },
+    {
+      "path": "data/sounds/guataca/GUA.guataca.columbin.wav",
+      "hash": "73e2ecb81abdb2cfb910938f626f51b0a5f21fd5e016c31314a29a9f9ee18d29",
+      "size": 90888
+    },
+    {
+      "path": "data/sounds/guataca/GUA.guataca.rumbata.wav",
+      "hash": "435678a63701fb99ee634ee577151e2798f8f7526bfe893c57ad030e26a0e2ab",
+      "size": 82628
+    },
+    {
+      "path": "data/sounds/guataca/GUA.guataca.shalogun.wav",
+      "hash": "7ad9851cdc1c9b702bad6b788c56c9b0bc7b6a8c776c13e5f6edadb79573e964",
+      "size": 73900
+    },
+    {
+      "path": "data/sounds/guataca/GUA.guataca_short.columbin.wav",
+      "hash": "164ce101bb82bbdfa98e79f5f52dd14b33e94ef62b64328848c4c264a42c0f63",
+      "size": 18236
+    },
+    {
+      "path": "data/sounds/guataca/GUA.guataca_short.rumbata.wav",
+      "hash": "72f3c8d1ee3b35716f11a2994b0fd243b452c52f197e4898e51047c428300b2c",
+      "size": 16582
+    },
+    {
+      "path": "data/sounds/guataca/GUA.guataca_short.shalogun.wav",
+      "hash": "18960ef620de20c7999d6892daf2bdd5ef133ec9b18712250b2a0dbbe8f1aaef",
+      "size": 15640
     },
     {
       "path": "data/sounds/itotele/ito.mordito.cp.chaworo.wav",
@@ -517,29 +732,89 @@
       "size": 186100
     },
     {
+      "path": "data/sounds/quinto/QTO.open.columbin.wav",
+      "hash": "8b46522651f4cd659e03c18538a5c7be560fa4f5a3e4a69693a4073e0f866384",
+      "size": 80318
+    },
+    {
+      "path": "data/sounds/quinto/QTO.open.shalogun.wav",
+      "hash": "808198048c05fd89ae9e917c73b77dda55c2d11362cbd7c1614cfd5e25d3b40a",
+      "size": 88346
+    },
+    {
+      "path": "data/sounds/quinto/QTO.slap.columbin.wav",
+      "hash": "5a5bf01ddd5dd1adc71a1d8fed78a9c314ef8bed3f2fa084e291092077ee27eb",
+      "size": 84040
+    },
+    {
+      "path": "data/sounds/quinto/QTO.slap.shalogun.wav",
+      "hash": "2cf49391562b1e8c1defc2eb2ef459963677782f93d4c7365ac2a8eca59b1ab0",
+      "size": 88240
+    },
+    {
+      "path": "data/sounds/tumbadora/TUM.bass.columbin.wav",
+      "hash": "4dcafd2b5e8736513650a9f1f3eefaeb6dccb75e3b814f75e3cb931728970577",
+      "size": 12176
+    },
+    {
+      "path": "data/sounds/tumbadora/TUM.bass.shalogun.wav",
+      "hash": "45505dce2459de063b406f438f9f319a34844486b3d709d9f70aad7d3ae9dc47",
+      "size": 105380
+    },
+    {
+      "path": "data/sounds/tumbadora/TUM.dedo.columbin.wav",
+      "hash": "77f653bfe5d51a96b076b7cd7b794c46a27331d471be5d4eb3c9113b6d7d7eb5",
+      "size": 13716
+    },
+    {
+      "path": "data/sounds/tumbadora/TUM.muff.columbin.wav",
+      "hash": "aa9780b0f78e78283fe58c364ff039f7ce78b337c716709e540bbe733e397fc4",
+      "size": 14794
+    },
+    {
+      "path": "data/sounds/tumbadora/TUM.muff.shalogun.wav",
+      "hash": "9ee4dd60019616cec363441f275a255f4cea8dc6c7c9e33f09f2c48204accaee",
+      "size": 32990
+    },
+    {
+      "path": "data/sounds/tumbadora/TUM.open.columbin.wav",
+      "hash": "7ef6a2499be7825e0053bc8d03ad421b05141db1c1605dbdadc0f79ddcdf352c",
+      "size": 84426
+    },
+    {
+      "path": "data/sounds/tumbadora/TUM.open.shalogun.wav",
+      "hash": "eaf6c07b067df9579b430c7db9179b59f7833d9e9b4c27341e7ae4877a3abadf",
+      "size": 54400
+    },
+    {
+      "path": "data/sounds/tumbadora/TUM.slap.columbin.wav",
+      "hash": "195945743873a2fcbd1c24e3ba9decad660dc4b8dcdd3e99d49a10e828c20616",
+      "size": 22976
+    },
+    {
       "path": "desktop.html",
       "hash": "771eb0a13677a471d1cfe507e0002bf76b556b9a5cadf7e7dd4f8fb13f2ea7ec",
       "size": 4887
     },
     {
       "path": "docs/user-guide-desktop-en.md",
-      "hash": "119a4d5ec1ac8a7fa43b8f72419e5e051fd050ee24c83404e2c0b0d4fda7df1c",
-      "size": 15785
+      "hash": "780dcd0131dd617bfc1169ab98f950b6d28b9a019baa283b63e4a8973aae0934",
+      "size": 17196
     },
     {
       "path": "docs/user-guide-desktop-it.md",
-      "hash": "1491f374b36619126531fe641fc534995836610e50d097ad221222bdbdb8468a",
-      "size": 17260
+      "hash": "18c3fdda6201c0fccb184e39b63ec7a64ba8a42f1c0a846266597070cbc426de",
+      "size": 18958
     },
     {
       "path": "docs/user-guide-mobile-en.md",
-      "hash": "5ce289b56b14f759e22f5af349dbef61766848638915e5f976308450fea885ab",
-      "size": 12517
+      "hash": "678ac4d4d3caf9edbb58b643ea4cdfa6e6fb66694f9049c0a6b25d8a721cfdea",
+      "size": 14023
     },
     {
       "path": "docs/user-guide-mobile-it.md",
-      "hash": "1bc6b13460e75230118e030897e54174a93b1b846354919addebe6bc62d8e84e",
-      "size": 13761
+      "hash": "89a227e0495d748f34eda9de6dde5049fa1fb73d38712251d481034e6b5a2711",
+      "size": 15554
     },
     {
       "path": "favicon.svg",
@@ -628,13 +903,13 @@
     },
     {
       "path": "js/components/grid/measureRenderer.js",
-      "hash": "8a5be0fa4838f0f9e05fe79db2c07acd4288b0b1b76c5a2092a6ed77688a6ea7",
-      "size": 5364
+      "hash": "bd1bde71d22bfac40122315b2f77b48fa98c5714c4a399027001809f483cddde",
+      "size": 5458
     },
     {
       "path": "js/components/grid/sectionSettings.js",
-      "hash": "2b23986c40719c2e215e633a04e6e1ce4173c65a45a80bf43fb0ab34293372cf",
-      "size": 9877
+      "hash": "48896dc58dc1c78915e043160e60ddd519f505aa8f2a1808d3671d4b3b5328d2",
+      "size": 9135
     },
     {
       "path": "js/components/grid/trackRow.js",
@@ -668,18 +943,18 @@
     },
     {
       "path": "js/components/timeline.js",
-      "hash": "f565a79af320e5921b72a06dfd374d46b44094f7174a87ec9a5090c528993fc9",
-      "size": 9998
+      "hash": "42dcb2528b275025800f74f3723b98d8c4b89f00df753ce6ce21352bb2cd4717",
+      "size": 10181
     },
     {
       "path": "js/components/tubsCell.js",
-      "hash": "92a572629ec1ddba3fbd1174c1f1e0c61118cbc51bc4c8add8b2e4e706938674",
-      "size": 6605
+      "hash": "ed722fa210e4efc63436bfbfb3b4e94123b7ec155c774d5036b7a761c7bb51b4",
+      "size": 6651
     },
     {
       "path": "js/components/tubsGrid.js",
-      "hash": "45c6d3c0f718caac216b90743630148b03335a3cf098e155957fbee129fb8e93",
-      "size": 5658
+      "hash": "baba66a25b1b4d45db9ef736d73a50abdac08290b9553677eccc4bb888afcc14",
+      "size": 5480
     },
     {
       "path": "js/components/viewModeModal.js",
@@ -688,8 +963,8 @@
     },
     {
       "path": "js/constants.js",
-      "hash": "e37f78b5c9b74116470b02988c52aa01aa694a2c43dd69a0729d6a4e5fb6e0bc",
-      "size": 2568
+      "hash": "33ed3371da16973786ff84e8683af65ab72c0fd8245201e078c3987dd102dc75",
+      "size": 2683
     },
     {
       "path": "js/events.js",
@@ -868,8 +1143,8 @@
     },
     {
       "path": "js/services/audioEngine.js",
-      "hash": "4fd9111fd4914877847b3b84c3a2579525839501da9ea92043ae1c5e4568a859",
-      "size": 14105
+      "hash": "8f6847419142b3f0a1a71e76eb213e4da4b9380f551de271b23f0c84bb90a4ee",
+      "size": 14204
     },
     {
       "path": "js/services/bataEmulation.js",
@@ -888,8 +1163,8 @@
     },
     {
       "path": "js/services/sequencer.js",
-      "hash": "86ec945cdd6537a852af19af5ff0dda99af6b7ee9c6e93ff14e75c95e928c023",
-      "size": 21276
+      "hash": "2c2bcaf1fd2d2060327057904e119ddcc433ab0ab889feba9ae88de5f1fb501c",
+      "size": 22336
     },
     {
       "path": "js/services/trackMixer.js",
@@ -913,8 +1188,8 @@
     },
     {
       "path": "js/types.js",
-      "hash": "d4d4b8b38a479f2990c4fc23a3add2be9acb780cfa737d70581e1a07002db520",
-      "size": 934
+      "hash": "9afd78a513c222dae459c96665947898c5660bda84bba39b427190b0d9bcbdd6",
+      "size": 987
     },
     {
       "path": "js/ui/desktop/layout.js",
@@ -933,8 +1208,8 @@
     },
     {
       "path": "js/ui/mobile/dual-mode/dualModeMeasureRenderer.js",
-      "hash": "bf3d91ffc4cfc07229db05d0e432c2d2a41dff56241ea8f8139f184b0c169be0",
-      "size": 3632
+      "hash": "433733840e332cbf7f165f909526617a11f303180ef70c1aa4785da923c99f13",
+      "size": 3726
     },
     {
       "path": "js/ui/mobile/dual-mode/dualModeTrackRow.js",
@@ -983,8 +1258,8 @@
     },
     {
       "path": "js/ui/playheadUtils.js",
-      "hash": "4a5f068199334f383f3d11ec5dcee1cfb155186fc1ecd24f8336ef28caf1ff74",
-      "size": 12504
+      "hash": "d893aee6624fdfa7165dca710cf8f71b19cfd8cf1af0cae6ee0ba0085549e8c0",
+      "size": 12413
     },
     {
       "path": "js/ui/pointerDrag.js",
@@ -993,8 +1268,8 @@
     },
     {
       "path": "js/ui/renderer.js",
-      "hash": "9483c763cd7f434e8ed4c93eaa88b91264bf590f15a52e4108489cd039ac26de",
-      "size": 7750
+      "hash": "eb019c0d24d24d6f00b40bfa5809cd44b7b87d2a7f2254a365fa2ac48e163a61",
+      "size": 7795
     },
     {
       "path": "js/ui/sliderVisuals.js",
@@ -1003,8 +1278,8 @@
     },
     {
       "path": "js/utils/gridUtils.js",
-      "hash": "3c693cad67a51077901c064796de98e321dcc13035689e4a42389a794f1ac3c2",
-      "size": 6156
+      "hash": "415d943961ee7bb7b2e04c017e1b4992b266fa633667bcc3f1ac87414ceee125",
+      "size": 6760
     },
     {
       "path": "js/utils/patternParser.js",
@@ -1043,8 +1318,8 @@
     },
     {
       "path": "js/views/desktopEditorView.js",
-      "hash": "d6dcf137dbd877872188a457d4a29eb134a5ee753669b0d475b4945aa05d5341",
-      "size": 2248
+      "hash": "4768f6af460a7929b4a44f903a37e9c970997e1278a919f71f054ea760ef93cd",
+      "size": 2285
     },
     {
       "path": "js/views/mobileDualModeView.js",
@@ -1053,8 +1328,8 @@
     },
     {
       "path": "js/views/mobileGridView.js",
-      "hash": "617fc07d370712f40ab3d0d07e27f492e63e3836570fa5fdaf134609e294fd0e",
-      "size": 1086
+      "hash": "cda852230b3b28faa02a05007715021dd193db9291eaafd41e48fbd2acb34b1a",
+      "size": 1123
     },
     {
       "path": "js/views/viewManager.js",
@@ -1063,8 +1338,8 @@
     },
     {
       "path": "manifest.json",
-      "hash": "079d0d0da839ea963542e5ecad884cd3061567f3f0e5f0e80ed57607c44ecf99",
-      "size": 6332
+      "hash": "3b93c534106f74f39caf4441e2b516665a96bd671f1193f91f5db178cd34a977",
+      "size": 9898
     },
     {
       "path": "mobile.html",

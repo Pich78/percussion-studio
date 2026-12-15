@@ -24,6 +24,22 @@ test('landscape shows read-only grid and toggles play', async ({ page }) => {
     await expect(play).toHaveClass(/bg-indigo-600/);
 });
 
+test('Columbia para bailar 2 shows the entire 24-cell cycle in landscape', async ({ page }) => {
+    await page.goto('/mobile.html?rhythm=Rumba/Columbia/columbia_para_bailar_2');
+    await expect(page.locator('#dual-mode-landscape-header')).toBeVisible();
+    await expect(page.locator('[data-step-marker="23"]').first()).toBeInViewport({ ratio: 1 });
+});
+
+test('Columbia para bailar 2 keeps all six tracks bright during landscape playback', async ({ page }) => {
+    await page.goto('/mobile.html?rhythm=Rumba/Columbia/columbia_para_bailar_2');
+    await expect(page.locator('#dual-mode-landscape-header')).toBeVisible();
+    await page.locator('[data-action="toggle-play"]:visible').first().click();
+    await expect(page.locator('.playhead-indicator')).toBeVisible();
+    const cells = page.locator('[data-role="tubs-cell"][data-measure-index="0"][data-step-index="0"]');
+    expect(await cells.evaluateAll(items => items.map(cell => getComputedStyle(cell).opacity)))
+        .toEqual(Array(6).fill('1'));
+});
+
 test('landscape header rhythm name opens the browser in one step', async ({ page }) => {
     await page.goto('/mobile.html');
 

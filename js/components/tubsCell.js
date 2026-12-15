@@ -1,3 +1,9 @@
+/**
+ * js/components/tubsCell.js
+ *
+ * Render a grid cell with its stroke, dynamics and editing feedback.
+ */
+
 import { StrokeType } from '../types.js';
 import { getCellBackgroundClass, getGuideNumber, getGuideNumberSize } from '../utils/gridUtils.js';
 
@@ -66,9 +72,8 @@ export const TubsCell = ({
   // First cell gets left border too
   const borderLeft = stepIndex === 0 ? 'border-l border-gray-600' : '';
 
-  // Interaction states (only when not playing)
-  // Use stroke-invalid class for CSS-based cursor control (handled by dynamic style tag)
-  const invalidClass = !isValid ? 'opacity-50 stroke-invalid' : '';
+  // The selected stroke affects the editing cursor, not the scored cell's opacity.
+  const invalidClass = !isValid ? 'stroke-invalid' : '';
 
   // Hover class - more visible highlight when editing
   // If Snap is ON, individual cells should NOT light up (the group handles it)
