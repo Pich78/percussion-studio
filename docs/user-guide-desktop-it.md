@@ -102,10 +102,10 @@ Clicca l'icona **☰** in alto a sinistra per accedere a:
 4. Clicca sul nome di un ritmo per caricarlo.
 5. **File Locali**: clicca **Carica da PC** per aprire un file `.yaml` dal tuo computer.
 
-In **Rumba → Columbia** entrambi gli studi di ballo sono a **78 BPM**. Ogni battuta contiene un ciclo di catá e dura due battiti di metronomo. Il conteggio iniziale facoltativo di quattro battiti corrisponde a due battute.
+In **Rumba → Columbia** entrambi gli studi di ballo sono a **78 BPM**. Ogni battuta in 12/8 contiene un ciclo di catá e dura quattro battiti (circa 3,08 secondi). Il conteggio iniziale facoltativo di quattro battiti dura una battuta.
 
-- **Columbia Para Bailar** usa **12 celle**. Ognuna delle otto frasi del quinto dura due battute e si ripete quattro volte. Ascolta le coppie di colpi aperti della conga sui passi 3–4 e 9–10 e le risposte della tumbadora sui passi 5–6 e 11–12. I puntini su entrambi i tamburi indicano tocchi leggeri delle dita.
-- **Columbia Para Bailar 2** usa **24 celle** per i colpi più rapidi del quinto nel tutorial. Il metronomo cade su 1 e 13. Il chekeré suona sulla cella 1 con un colpo leggero di anticipo sulla 23. Silenzia chekeré e guataca per ascoltare le cinque parti del video. I nomi delle sezioni indicano i tempi nel video. Il lettore programma in anticipo i colpi rapidi anche tra battute e sezioni. Se lo schermo resta indietro, la testina passa direttamente allo step corrente per mantenere il ritmo della musica.
+- **Columbia Para Bailar** usa **12 celle** con pulsazioni su 1, 4, 7 e 10. Ognuna delle otto frasi del quinto dura due battute e si ripete quattro volte. Ascolta le coppie di colpi aperti della conga sui passi 3–4 e 9–10 e le risposte della tumbadora sui passi 5–6 e 11–12. I puntini su entrambi i tamburi indicano tocchi leggeri delle dita.
+- **Columbia Para Bailar 2** usa **24 celle** per i colpi più rapidi del quinto nel tutorial. Le pulsazioni cadono su 1, 7, 13 e 19. Il chekeré suona sulla cella 1 con un colpo leggero di anticipo sulla 23. Silenzia chekeré e guataca per ascoltare le cinque parti del video. I nomi delle sezioni indicano i tempi nel video. Il lettore programma in anticipo i colpi rapidi anche tra battute e sezioni. Se lo schermo resta indietro, la testina passa direttamente allo step corrente per mantenere il ritmo della musica.
 
 Imposta una sezione su **∞** per ripetere una frase o silenzia il quinto per ballare sul solo accompagnamento. Nelle griglie con più di 16 celle, le celle si restringono fino a una dimensione minima per adattarsi allo spazio disponibile.
 
@@ -169,7 +169,7 @@ La barra delle impostazioni sta in cima alla griglia e configura la sezione atti
 | Impostazione | Descrizione |
 |--------------|-------------|
 | **Nome** | Nome della sezione (campo di testo modificabile) |
-| **Metro** | Preset: 4/4 (4), 4/4 (8), 4/4 (16), 6/8 (6), 6/8 (12), 6/8 (24) e 6/8 a due battiti con 12 o 24 celle — oppure **Custom** con input Step (1-64) |
+| **Metro** | Preset: 4/4 (4), 4/4 (8), 4/4 (16), 6/8 (6), 6/8 (12), 6/8 (24) e 6/8 a due battiti o 12/8 a quattro battiti con 12 o 24 celle — oppure **Custom** con input Step (1-64) |
 | **Play Mode** | Tendina: **Repetitions**, **Play Forever**, **Play Once** |
 | **Repeats** | Quante volte suona la sezione (1-99, solo in modalità Repetitions) |
 | **Casuale (🎲)** | Attiva le ripetizioni casuali — ogni ciclo la sezione suona un numero casuale di volte tra 1 e il valore impostato |
@@ -342,7 +342,7 @@ Il pulsante **Count** nell'intestazione abilita un count-in prima dell'avvio.
 | Impostazione | Descrizione |
 |--------------|-------------|
 | **Attiva/Disattiva** | Clicca il pulsante per abilitare/disabilitare |
-| **Battiti** | 6 per tre celle a battito, altrimenti 4 |
+| **Battiti** | 4 in 12/8 e in 4/4, 6 in 6/8 con tre celle a battito, altrimenti 4 |
 | **Visivo** | Il pulsante mostra il battito corrente e pulsa durante il count-in |
 | **Audio** | Suoni click (tono più acuto sul battito 1) |
 

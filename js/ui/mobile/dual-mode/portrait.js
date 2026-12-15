@@ -1,3 +1,9 @@
+/**
+ * js/ui/mobile/dual-mode/portrait.js
+ * Render the dual-mode mobile portrait layout.
+ */
+
+import { getCountInBeats } from '../../../utils/gridUtils.js';
 import { state, playback } from '../../../store.js';
 import { trackMixer } from '../../../services/trackMixer.js';
 import { getMixVolume, isInstrumentMuted } from '../../../store/stateSelectors.js';
@@ -63,13 +69,10 @@ const renderPortraitInfoRow = (activeSection) => `
         </div>
     </div>`;
 
-const renderPortraitBpmRow = () => {
+const renderPortraitBpmRow = (activeSection) => {
     const bpm = playback.currentPlayheadBpm;
     const pct = ((bpm - 40) / 200) * 100;
-    const subdivision = state.activeSectionId 
-        ? (state.toque.sections.find(s => s.id === state.activeSectionId)?.subdivision || 4)
-        : 4;
-    const countInBeats = subdivision === 3 ? 6 : 4;
+    const countInBeats = getCountInBeats(activeSection);
     const isCountingIn = playback.isCountingIn;
 
     return `
@@ -260,7 +263,7 @@ export const renderPortrait = (activeSection) => {
         <!-- Scrollable content area -->
         <div class="flex-1 overflow-y-auto flex flex-col gap-4 py-4">
             ${renderPortraitInfoRow(activeSection)}
-            ${renderPortraitBpmRow()}
+            ${renderPortraitBpmRow(activeSection)}
             ${renderPortraitMixer(activeSection)}
             ${renderPortraitSectionBar(activeSection)}
             <!-- Spacer so content doesn't hide behind footer -->

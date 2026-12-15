@@ -5,6 +5,7 @@
 */
 
 import { StrokeType, DynamicType } from '../types.js';
+import { getMeterPreset } from './gridUtils.js';
 import { parsePatternString, parseDynamicsString } from './patternParser.js';
 
 /**
@@ -148,11 +149,13 @@ export const buildSectionFromFlow = (flow, trackConfig) => {
     // Use explicit subdivision if present, otherwise derive from steps
     const sub = flow.subdivision || ([6, 12, 24].includes(flow.steps) ? 3 : 4);
 
+    const preset = getMeterPreset({ steps: flow.steps, subdivision: sub, meter: flow.meter });
     return {
         id: crypto.randomUUID(),
         name: flow.name,
         steps: flow.steps,
         subdivision: sub,
+        meter: preset?.explicit ? preset.meter : undefined,
         repetitions: flow.repetitions,
         randomRepetitions: false,
         skip: false,

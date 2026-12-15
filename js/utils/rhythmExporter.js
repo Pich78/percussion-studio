@@ -103,6 +103,8 @@ export const exportRhythmToYAML = (state) => {
         yaml += `    steps: ${section.steps}\n`;
         yaml += `    subdivision: ${section.subdivision}\n`;
 
+        if (section.meter) yaml += `    meter: "${section.meter}"\n`;
+
         // Add optional BPM override
         if (section.bpm !== undefined) {
             yaml += `    bpm: ${section.bpm}\n`;

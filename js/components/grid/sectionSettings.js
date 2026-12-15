@@ -54,8 +54,9 @@ export const SectionSettings = (section, globalBpm, readOnly = false) => {
          >
            ${METER_PRESETS.map(option => {
              const { steps, subdivision, meter } = option;
+             const value = option.explicit ? `${steps}-${subdivision}-${meter}` : `${steps}-${subdivision}`;
              const beats = subdivision > 4 ? ` · ${steps / subdivision} beats` : '';
-             return `<option value="${steps}-${subdivision}" ${preset === option ? 'selected' : ''}>${meter} (${steps}${beats})</option>`;
+             return `<option value="${value}" ${preset === option ? 'selected' : ''}>${meter} (${steps}${beats})</option>`;
            }).join('')}
            <option value="custom" ${isCustom ? 'selected' : ''}>Custom</option>
          </select>

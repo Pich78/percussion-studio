@@ -183,10 +183,10 @@ Tap the **rhythm name** in the header (landscape top bar or portrait header) to 
 2. Tap **Batà** to open the Batà Explorer with search and filters.
 3. The **←** back arrow appears only when the browser was opened from the menu and returns to it — in the Batà Explorer it returns to the folder list. **✕** / **Cancel** closes the browser to the main screen.
 
-Under **Rumba → Columbia**, both dance studies run at **78 BPM**. Each measure holds one catá cycle over two clicks. The optional four-click count-in gives you two measures.
+Under **Rumba → Columbia**, both dance studies run at **78 BPM**. Each 12/8 measure holds one catá cycle over four beats (about 3.08 seconds). The optional four-click count-in lasts one measure.
 
-- **Columbia Para Bailar** uses **12 cells**. Each of eight two-measure quinto phrases repeats four times. Listen for the conga’s open pairs on 3–4 and 9–10 and the tumbadora’s answers on 5–6 and 11–12. Small dots on both drums mark light finger taps.
-- **Columbia Para Bailar 2** uses **24 cells** for the tutorial’s quicker quinto strokes. The clicks fall on 1 and 13. Chekere plays on cell 1 with a soft pickup on 23. Mute Chekere and Guataca to hear the five tutorial parts. The section names show the video times. The player queues fast strokes across measure and section changes. If the screen falls behind, the playhead jumps to the latest step so the music can keep its tempo.
+- **Columbia Para Bailar** uses **12 cells** with beats on 1, 4, 7 and 10. Each of eight two-measure quinto phrases repeats four times. Listen for the conga’s open pairs on 3–4 and 9–10 and the tumbadora’s answers on 5–6 and 11–12. Small dots on both drums mark light finger taps.
+- **Columbia Para Bailar 2** uses **24 cells** for the tutorial’s quicker quinto strokes. The beats fall on 1, 7, 13 and 19. Chekere plays on cell 1 with a soft pickup on 23. Mute Chekere and Guataca to hear the five tutorial parts. The section names show the video times. The player queues fast strokes across measure and section changes. If the screen falls behind, the playhead jumps to the latest step so the music can keep its tempo.
 
 Set a section to **∞** to practise one phrase or mute Quinto to dance to the backing. Grids wider than 16 cells shrink to fit the available space down to a minimum cell size.
 
@@ -243,7 +243,7 @@ Dual Mode is the default and recommended view.
 
 The **Cnt** (landscape) / **Count** (portrait) button enables a count-in before playback:
 
-- Beats: 6 for three cells per beat, otherwise 4.
+- Beats: 4 in 12/8 and 4/4, 6 in 6/8 with three cells per beat, otherwise 4.
 - Visual: the button shows the current beat and pulses.
 - Audio: click sounds before the rhythm starts (higher pitch on beat 1).
 

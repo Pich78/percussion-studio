@@ -1,5 +1,10 @@
+/**
+ * js/ui/mobile/dual-mode/landscape.js
+ * Render the dual-mode mobile landscape layout.
+ */
+
 import { state, playback } from '../../../store.js';
-import { gridCellSizeStyle } from '../../../utils/gridUtils.js';
+import { getCountInBeats, gridCellSizeStyle } from '../../../utils/gridUtils.js';
 import { DualModeMeasureRenderer } from './dualModeMeasureRenderer.js';
 import { SectionSettings } from '../../../components/grid/sectionSettings.js';
 import { RhythmSwitcherButton } from '../../../components/rhythmSwitcherButton.js';
@@ -127,6 +132,7 @@ const renderLandscapeTopBar = (activeSection) => {
 };
 
 const renderLandscapeBottomBar = (activeSection) => {
+    const countInBeats = getCountInBeats(activeSection);
     const activePopover = state.uiState.dualModePopover || null;
     const canEditSection = !state.isPlaying;
     const sections = state.toque.sections;
@@ -191,8 +197,8 @@ const renderLandscapeBottomBar = (activeSection) => {
             title="Toggle count-in">
             <span class="text-[10px] font-bold uppercase">Cnt</span>
             <span class="font-mono text-xs font-bold" data-role="countin-value"
-                  data-countin-idle="${activeSection?.subdivision === 3 ? 6 : 4}"
-                  data-blank-disabled="true">${state.countInEnabled ? (playback.isCountingIn ? playback.countInStep : (activeSection?.subdivision === 3 ? 6 : 4)) : ''}</span>
+                  data-countin-idle="${countInBeats}"
+                  data-blank-disabled="true">${state.countInEnabled ? (playback.isCountingIn ? playback.countInStep : countInBeats) : ''}</span>
         </button>
 
         <!-- Play / Stop group (right) -->

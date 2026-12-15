@@ -40,6 +40,7 @@ export const handleUpdateMeter = (target) => {
     if (target.value === 'custom') {
         section.steps = 16;
         section.subdivision = 4;
+        delete section.meter;
         section.isCustomOverride = true;
 
         // Reset all track overrides
@@ -51,9 +52,10 @@ export const handleUpdateMeter = (target) => {
         return;
     }
 
-    const [steps, subdivision] = target.value.split('-').map(Number);
-    section.steps = steps;
-    section.subdivision = subdivision;
+    const [steps, subdivision, meter] = target.value.split('-');
+    section.steps = Number(steps);
+    section.subdivision = Number(subdivision);
+    section.meter = meter;
     section.isCustomOverride = false;
 
     // Reset all track overrides

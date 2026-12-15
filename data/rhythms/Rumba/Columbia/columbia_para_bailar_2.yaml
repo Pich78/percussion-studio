@@ -1,6 +1,6 @@
 # RUMBA COLUMBIA - Tutorial · https://www.youtube.com/watch?v=VaDR2UJ0FHM
 # Complete ensemble from 0:07.4 to 0:45.9. See docs/columbia-para-bailar-2.md.
-# One 12-step cycle per measure. Each click spans two groups of six cells.
+# One 12-step cycle per measure. Four beats of six cells make one clave cycle.
 # Two cells per step preserve the faster quinto responses.
 name: "Columbia para bailar 2"
 global_bpm: 78
@@ -17,7 +17,7 @@ sound_kit:
 playback_flow:
   - name: "01 · 0:07.4 Entrada"
     repetitions: 1
-    subdivision: 12
+    subdivision: 6
     steps: 24
     measures:
       - pattern:  # 01 · 0:07.4
@@ -49,7 +49,7 @@ playback_flow:
 
   - name: "02 · 0:10.5 Respuesta"
     repetitions: 1
-    subdivision: 12
+    subdivision: 6
     steps: 24
     measures:
       - pattern:  # 03 · 0:10.5
@@ -79,7 +79,7 @@ playback_flow:
 
   - name: "03 · 0:15.1 Llamada"
     repetitions: 1
-    subdivision: 12
+    subdivision: 6
     steps: 24
     measures:
       - pattern:  # 06 · 0:15.1
@@ -101,7 +101,7 @@ playback_flow:
 
   - name: "04 · 0:18.2 Contratiempo"
     repetitions: 1
-    subdivision: 12
+    subdivision: 6
     steps: 24
     measures:
       - pattern:  # 08 · 0:18.2
@@ -131,7 +131,7 @@ playback_flow:
 
   - name: "05 · 0:22.8 Dobles"
     repetitions: 1
-    subdivision: 12
+    subdivision: 6
     steps: 24
     measures:
       - pattern:  # 11 · 0:22.8
@@ -161,7 +161,7 @@ playback_flow:
 
   - name: "06 · 0:27.4 Pausa"
     repetitions: 1
-    subdivision: 12
+    subdivision: 6
     steps: 24
     measures:
       - pattern:  # 14 · 0:27.4
@@ -191,7 +191,7 @@ playback_flow:
 
   - name: "07 · 0:32.0 Redobles"
     repetitions: 1
-    subdivision: 12
+    subdivision: 6
     steps: 24
     measures:
       - pattern:  # 17 · 0:32.0
@@ -229,7 +229,7 @@ playback_flow:
 
   - name: "08 · 0:38.2 Subida"
     repetitions: 1
-    subdivision: 12
+    subdivision: 6
     steps: 24
     measures:
       - pattern:  # 21 · 0:38.2
@@ -259,7 +259,7 @@ playback_flow:
 
   - name: "09 · 0:42.8 Cierre"
     repetitions: 1
-    subdivision: 12
+    subdivision: 6
     steps: 24
     measures:
       - pattern:  # 24 · 0:42.8

@@ -3,6 +3,7 @@
  * Compose the classic mobile grid layout.
  */
 
+import { getCountInBeats } from '../../../utils/gridUtils.js';
 import { state, playback } from '../../../store.js';
 import { getActiveSection } from '../../../store/stateSelectors.js';
 import { Timeline } from '../../../components/timeline.js';
@@ -114,8 +115,7 @@ const renderHeader = (activeSection) => {
               </div>
             </div>
             ${(() => {
-      const subdivision = activeSection?.subdivision || 4;
-      const countInBeats = subdivision === 3 ? 6 : 4;
+      const countInBeats = getCountInBeats(activeSection);
       const isCountingIn = playback.isCountingIn;
       const countInStep = playback.countInStep;
 

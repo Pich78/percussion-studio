@@ -2,13 +2,13 @@
 
 Choose **Rumba → Columbia → Columbia Para Bailar** to open the
 [dance study](../data/rhythms/Rumba/Columbia/columbia_para_bailar.yaml).
-At 78 BPM the eight sections take **1 minute 38.46 seconds** and loop.
+At 78 BPM the eight sections take **3 minutes 16.92 seconds** and loop.
 The first section comes back immediately after the eighth.
 
 ## Practise with the quinto
 
-Each 12-cell measure holds one catá cycle. The metronome clicks on steps
-**1 and 7**. Feel four dance pulses on 1, 4, 7 and 10. Count the
+Each 12-cell measure holds one catá cycle. Count four beats on steps
+**1, 4, 7 and 10**. The optional count-in lasts one measure. Count the
 two measures together as **1 2 3 4 · 5 6 7 8**. Each phrase repeats four
 times. Try listening on the first pass, matching the accents on the
 second, answering them on the third and finding the next entrance on the
@@ -18,13 +18,13 @@ against the backing. The BPM control changes the pace of the entire study.
 | Section | Start at 78 BPM | Dance cue |
 |---|---|---|
 | 01 · Matanzas | 0:00 | Mark steps 2, 6 and 9 in each measure. The open–slap–open melody reverses on the second measure. |
-| 02 · Cinco golpes | 0:12.3 | Keep those three accents and listen for the lighter strokes on 4 and 11. |
-| 03 · Dobles | 0:24.6 | Catch the quick double at the beginning, then the one across steps 9 and 10. |
-| 04 · Bonkó | 0:36.9 | Follow three open tones into the slap on 9. Listen for the extra slap in the answer. |
-| 05 · Pregunta y respuesta | 0:49.2 | Answer the opening call during the rest. The same three strokes return in the second half of measure 2. |
-| 06 · Contratiempo | 1:01.5 | Keep the main pulse in your feet while the quinto enters one subdivision after each beat. |
-| 07 · Tres contra dos | 1:13.8 | Fit three evenly spaced attacks over two pulses. The second measure leaves out the last attack. |
-| 08 · Llamada y vuelta | 1:26.2 | Follow the fast opening pairs, then leave the fourth pulse of the answer clear for the return. |
+| 02 · Cinco golpes | 0:24.6 | Keep those three accents and listen for the lighter strokes on 4 and 11. |
+| 03 · Dobles | 0:49.2 | Catch the quick double at the beginning, then the one across steps 9 and 10. |
+| 04 · Bonkó | 1:13.8 | Follow three open tones into the slap on 9. Listen for the extra slap in the answer. |
+| 05 · Pregunta y respuesta | 1:38.5 | Answer the opening call during the rest. The same three strokes return in the second half of measure 2. |
+| 06 · Contratiempo | 2:03.1 | Keep the main pulse in your feet while the quinto enters one subdivision after each beat. |
+| 07 · Tres contra dos | 2:27.7 | Fit three evenly spaced attacks over two pulses. The second measure leaves out the last attack. |
+| 08 · Llamada y vuelta | 2:52.3 | Follow the fast opening pairs, then leave the fourth pulse of the answer clear for the return. |
 
 ## The repeating accompaniment
 

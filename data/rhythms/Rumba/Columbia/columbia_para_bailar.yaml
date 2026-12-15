@@ -1,6 +1,6 @@
 # Dance study in eight two-measure phrases. See docs/columbia-para-bailar.md
 # for sources, dance cues and the distinction between examples and variations.
-# O = open, S = slap, B = bass, D = finger tap. Two groups of three steps per click, one catá cycle per measure.
+# O = open, S = slap, B = bass, D = finger tap. Four beats of three cells make one catá cycle.
 name: "Columbia para bailar"
 global_bpm: 78
 
@@ -16,7 +16,8 @@ playback_flow:
   # The two YAML anchors keep the five supporting parts identical throughout.
   - name: "01 · Matanzas"
     repetitions: 4
-    subdivision: 6
+    meter: "12/8"
+    subdivision: 3
     steps: 12
     measures:
       - pattern:
@@ -45,7 +46,8 @@ playback_flow:
 
   - name: "02 · Cinco golpes"
     repetitions: 4
-    subdivision: 6
+    meter: "12/8"
+    subdivision: 3
     steps: 12
     measures:
       - pattern:
@@ -63,7 +65,8 @@ playback_flow:
 
   - name: "03 · Dobles"
     repetitions: 4
-    subdivision: 6
+    meter: "12/8"
+    subdivision: 3
     steps: 12
     measures:
       - pattern:
@@ -81,7 +84,8 @@ playback_flow:
 
   - name: "04 · Bonkó"
     repetitions: 4
-    subdivision: 6
+    meter: "12/8"
+    subdivision: 3
     steps: 12
     measures:
       - pattern:
@@ -99,7 +103,8 @@ playback_flow:
 
   - name: "05 · Pregunta y respuesta"
     repetitions: 4
-    subdivision: 6
+    meter: "12/8"
+    subdivision: 3
     steps: 12
     measures:
       - pattern:
@@ -117,7 +122,8 @@ playback_flow:
 
   - name: "06 · Contratiempo"
     repetitions: 4
-    subdivision: 6
+    meter: "12/8"
+    subdivision: 3
     steps: 12
     measures:
       - pattern:
@@ -135,7 +141,8 @@ playback_flow:
 
   - name: "07 · Tres contra dos"
     repetitions: 4
-    subdivision: 6
+    meter: "12/8"
+    subdivision: 3
     steps: 12
     measures:
       - pattern:
@@ -153,7 +160,8 @@ playback_flow:
 
   - name: "08 · Llamada y vuelta"
     repetitions: 4
-    subdivision: 6
+    meter: "12/8"
+    subdivision: 3
     steps: 12
     measures:
       - pattern:

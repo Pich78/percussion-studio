@@ -144,15 +144,20 @@ playback_flow:
 
 `steps` counts cells per measure. `subdivision` counts cells per metronome
 beat. The measure duration in seconds is `steps × 60 / (subdivision × BPM)`.
-The two Columbia dance studies use **one catá cycle per measure** at 78 BPM.
-Both 6/8 presets below span two beats. The three full recordings use a
-12/8 preset with four groups of six cells and retain their section tempos.
-All three presets use a four-click count-in.
+All five Columbia studies below use four beats per measure in 12/8.
+Both dance studies play **one catá cycle per measure** at 78 BPM, or
+about 3.08 seconds per cycle. The full recordings retain their section tempos.
 
-| Score | Steps | Subdivision | Click positions |
+For 12 steps with three cells per beat, set `meter: "12/8"` in each
+section to show four groups of three and count in four beats. Omitting
+`meter` on this grid preserves the existing 6/8 grouping and six-click
+count-in. For 24 steps with six cells per beat the preset is already 12/8.
+The meter label does not change the duration formula.
+
+| Score | Steps | Subdivision | Beat positions |
 |---|---|---|---|
-| Columbia para bailar | 12 | 6 | 1, 7 |
-| Columbia para bailar 2 | 24 | 12 | 1, 13 |
+| Columbia para bailar | 12 | 3 | 1, 4, 7, 10 |
+| Columbia para bailar 2 | 24 | 6 | 1, 7, 13, 19 |
 | Taíta Columbín, Soy Rumbatá, Columbia a Shalogún | 24 | 6 | 1, 7, 13, 19 |
 
 ---

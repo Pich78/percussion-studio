@@ -16,11 +16,17 @@ export const METER_PRESETS = Object.freeze([
   { steps: 24, subdivision: 3, meter: '6/8' },
   { steps: 12, subdivision: 6, meter: '6/8' },
   { steps: 24, subdivision: 12, meter: '6/8' },
+  { steps: 12, subdivision: 3, meter: '12/8', groups: 4, explicit: true },
   { steps: 24, subdivision: 6, meter: '12/8', groups: 4 }
 ]);
 
-export const getMeterPreset = ({ steps, subdivision }) =>
-  METER_PRESETS.find(p => p.steps === steps && p.subdivision === subdivision);
+// 12 cells at three cells per beat also occur in existing 6/8 scores.
+export const getMeterPreset = ({ steps, subdivision, meter }) =>
+  METER_PRESETS.find(p => p.steps === steps && p.subdivision === subdivision &&
+    (meter ? p.meter === meter : !p.explicit));
+
+export const getCountInBeats = section =>
+  section?.subdivision === 3 && getMeterPreset(section)?.meter !== '12/8' ? 6 : 4;
 
 // A 12/8 cycle has four pulses even when each pulse spans six cells.
 // Explicit track grouping still takes precedence for editing and snapping.

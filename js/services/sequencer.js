@@ -21,6 +21,7 @@
  */
 
 import { state, playback, commit } from '../store.js';
+import { getCountInBeats } from '../utils/gridUtils.js';
 import { audioEngine } from './audioEngine.js';
 import { eventBus } from './eventBus.js';
 import { trackMixer } from './trackMixer.js';
@@ -60,19 +61,7 @@ const playCountInClick = (time, isAccent = false) => {
 };
 
 /**
- * Get the number of count-in beats for a section's subdivision.
- * @param {object} [section] - Section that will start playing
- * @returns {number} 4 for 4/4 time, 6 for 6/8 or 12/8 time
- */
-const getCountInBeats = (section) => {
-    const subdivision = section?.subdivision || 4;
-    // 3 = triplet feel (6/8, 12/8) → 6 beats (two groups of 3)
-    // 4 = straight feel (4/4) → 4 beats
-    return subdivision === 3 ? 6 : 4;
-};
-
-/**
- * Get the duration of one count-in beat (one quarter note)
+ * Get the duration of one count-in beat
  * @param {number} bpm - Current BPM
  * @param {number} subdivision - Steps per beat
  * @returns {number} Beat duration in seconds
@@ -503,7 +492,7 @@ export const togglePlay = () => {
             // Don't set state.currentStep yet - scheduler will update it when the first note plays
             // This prevents the highlight from appearing before the music starts
 
-            // Schedule count-in if enabled. The feel (4/4 vs 6/8) must match
+            // Schedule count-in if enabled. The count must match
             // the section that is about to play, not section 1 — the UI chip
             // already displays the active section's beat count.
             if (state.countInEnabled) {
@@ -522,7 +511,7 @@ export const togglePlay = () => {
                 // Schedule all count-in clicks
                 let clickTime = startTime;
                 for (let i = 0; i < countInBeats; i++) {
-                    const isAccent = (subdivision === 3) ? (i % 3 === 0) : (i === 0);
+                    const isAccent = (countInBeats === 6) ? (i % 3 === 0) : (i === 0);
                     playCountInClick(clickTime, isAccent);
 
                     // Schedule visual update for count-in beat

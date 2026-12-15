@@ -91,7 +91,7 @@ a defect: its value silently freezes until the next unrelated render.
 
 ### Fast grids and audio timing
 
-At 78 BPM with 12 cells per beat, each cell lasts about 64 ms. The
+At 156 BPM with six cells per beat, each cell lasts about 64 ms. The
 scheduler checks every 25 ms and advances the transport up to 100 ms ahead.
 For shorter cells it also queues decoded samples on Web Audio's clock up
 to 900 ms ahead, with a limit of 64 steps per pass. Emulated Batá strokes
@@ -151,6 +151,12 @@ Eni So for ≥2 cycles and asserts:
 - zero full `#root` rebuilds occur during steady playback;
 - count-in chips tick via targeted updates when count-in is enabled.
 
+
+Both Columbia dance studies schedule one cycle every four beats. The
+desktop tests measure the scheduled catá flam times across the first
+measure boundary at 78 BPM. The 12/8 presets count in four beats with
+an accent on the first beat. The existing 6/8 grids with three cells per
+beat still count in six beats with accents on the first and fourth.
 
 The Columbia para bailar 2 regressions in `tests/e2e/desktop.spec.js` and
 `tests/e2e/mobile-landscape.spec.js` cover a 600 ms jump in the audio clock,

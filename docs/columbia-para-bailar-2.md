@@ -9,10 +9,11 @@ its start time in the video.
 
 ## Following the dancer's pulse
 
-At **78 BPM**, count two clicks per measure, on cells **1 and 13**.
+At **78 BPM**, count four beats per measure on cells **1, 7, 13 and 19**.
 One measure contains one catá cycle and one clave cycle. The 25 measures
-last 38.46 seconds. The optional four-click count-in gives two measures
-to prepare.
+last **1 minute 16.92 seconds**. The optional four-click count-in lasts
+one measure. To play along at approximately the speed of the video,
+set the tempo to **156 BPM**.
 
 Each odd-numbered cell lines up with a step of the usual 12-step cycle.
 The even cells give the quinto room for fast responses. Listen to

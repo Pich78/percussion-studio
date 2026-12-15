@@ -146,12 +146,15 @@ test('Columbia para bailar 2 updates both orientations without replacing the pla
     expect(await page.evaluate(() => window.playingGrid.isConnected)).toBe(true);
 });
 
-test('Columbia recordings show four groups of six cells on mobile', async ({ page }) => {
-    await page.goto('/mobile.html?rhythm=Rumba/Columbia/soy_rumbata');
-    const measure = page.locator('.measure-container').first();
-    await expect(measure.locator('[data-step-marker="23"]')).toBeInViewport({ ratio: 1 });
-    const strong = measure.locator('[data-role="tubs-cell"][data-track-index="0"][class*="bg-indigo-500/20"]');
-    await expect(strong).toHaveCount(4);
-    expect(await strong.evaluateAll(cells => cells.map(c => Number(c.dataset.stepIndex) + 1)))
-        .toEqual([1, 7, 13, 19]);
-});
+for (const [rhythm, steps] of [['soy_rumbata', 24], ['columbia_para_bailar', 12], ['columbia_para_bailar_2', 24]]) {
+    test(`Columbia recordings and studies show four beats on mobile in ${rhythm}`, async ({ page }) => {
+        await page.goto(`/mobile.html?rhythm=Rumba/Columbia/${rhythm}`);
+        const measure = page.locator('.measure-container').first();
+        await expect(measure.locator(`[data-step-marker="${steps - 1}"]`)).toBeInViewport({ ratio: 1 });
+        const strong = measure.locator('[data-role="tubs-cell"][data-track-index="0"][class*="bg-indigo-500/20"]');
+        await expect(strong).toHaveCount(4);
+        expect(await strong.evaluateAll(cells => cells.map(c => Number(c.dataset.stepIndex) + 1)))
+            .toEqual(steps === 12 ? [1, 4, 7, 10] : [1, 7, 13, 19]);
+        await expect(page.locator('[data-role="countin-value"][data-countin-idle="4"]')).toHaveCount(2);
+    });
+}
