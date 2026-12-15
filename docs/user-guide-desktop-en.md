@@ -109,7 +109,7 @@ Under **Rumba → Columbia**, both dance studies run at **78 BPM**. Each measure
 
 Set a section to **∞** to practise one phrase or mute Quinto to dance to the backing. Grids wider than 16 cells shrink to fit the available space down to a minimum cell size.
 
-Open **Rumba → Columbia** and choose **Taita Columbin**, **Columbia A Shalogun** or **Soy Rumbata**. Section names include times from the recording. In Taíta and Soy Rumbatá, the diamond marks a catá flam on steps 1 and 10. In Shalogún, solo the guataca in the mixer to hear the quieter accents. In Soy Rumbatá, solo Conga alta to hear the open strokes on steps 9 and 10. Start at section 14 to practise the acceleration from 4:25.
+Open **Rumba → Columbia** and choose **Taita Columbin**, **Columbia A Shalogun** or **Soy Rumbata**. Section names include times from the recording. Each 12/8 measure has 24 cells, with pulses on **1, 7, 13, 19**. The optional four-click count-in lasts one measure. Solo the quinto to compare opens (`O`) and slaps (`S`) between the original 12 steps. In Taíta and Soy Rumbatá the catá flams fall on cells 1 and 19. In Shalogún, solo the guataca in the mixer to hear the quieter accents. In Soy Rumbatá, solo Conga alta to hear the open strokes on cells 17 and 19. Start at section 14 to practise the acceleration from 4:25.
 
 ### Batà Explorer
 

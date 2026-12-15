@@ -4,6 +4,7 @@
   Extracted from tubsGrid.js for modularity.
 */
 
+import { getTrackGroupCount } from '../../utils/gridUtils.js';
 import { INSTRUMENT_COLORS } from '../../constants.js';
 import { TubsCell } from '../tubsCell.js';
 import { StrokeType } from '../../types.js';
@@ -30,7 +31,7 @@ const renderTrackCells = ({
   selectedStroke,
   isPlaying
 }) => {
-  const divisor = track.trackSteps || section.subdivision || 4;
+  const divisor = getTrackGroupCount(track, section);
   const totalSteps = section.steps;
 
   if (divisor && divisor <= totalSteps) {
@@ -110,6 +111,7 @@ export const TrackRow = ({
   isPlaying = false
 }) => {
   const instDef = instrumentDefinitions[track.instrument];
+  const groups = getTrackGroupCount(track, section);
   let isStrokeValid = true;
 
   if (instDef && selectedStroke !== StrokeType.None) {
@@ -145,7 +147,7 @@ export const TrackRow = ({
                 ${!isPlaying && !readOnly ? `
                 <button data-action="cycle-track-steps" data-track-index="${trackIdx}" data-measure-index="${measureIdx}"
                   class="text-[10px] font-mono text-indigo-400 hover:text-indigo-300 hover:bg-indigo-500/20 px-1 py-0.5 rounded"
-                  title="Subdivision: ${track.trackSteps || section.subdivision || 4}">÷${track.trackSteps || section.subdivision || 4}</button>
+                  title="Subdivision: ${groups}">÷${groups}</button>
                 <button data-action="toggle-track-snap" data-track-index="${trackIdx}" data-measure-index="${measureIdx}"
                   class="text-[11px] px-1 py-0.5 rounded ${track.snapToGrid ? 'text-amber-400 bg-amber-500/20' : 'text-gray-600 hover:text-gray-400 hover:bg-gray-700/50'}"
                   title="Snap: ${track.snapToGrid ? 'ON' : 'OFF'}">⊞</button>

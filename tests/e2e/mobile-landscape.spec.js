@@ -145,3 +145,13 @@ test('Columbia para bailar 2 updates both orientations without replacing the pla
     await expect(page.locator('#dual-mode-rep-count-portrait').locator('xpath=../..')).toContainText('Respuesta');
     expect(await page.evaluate(() => window.playingGrid.isConnected)).toBe(true);
 });
+
+test('Columbia recordings show four groups of six cells on mobile', async ({ page }) => {
+    await page.goto('/mobile.html?rhythm=Rumba/Columbia/soy_rumbata');
+    const measure = page.locator('.measure-container').first();
+    await expect(measure.locator('[data-step-marker="23"]')).toBeInViewport({ ratio: 1 });
+    const strong = measure.locator('[data-role="tubs-cell"][data-track-index="0"][class*="bg-indigo-500/20"]');
+    await expect(strong).toHaveCount(4);
+    expect(await strong.evaluateAll(cells => cells.map(c => Number(c.dataset.stepIndex) + 1)))
+        .toEqual([1, 7, 13, 19]);
+});

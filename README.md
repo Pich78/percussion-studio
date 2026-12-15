@@ -16,7 +16,7 @@ Percussion Studio is a browser-based application for creating, editing, and play
 - 📱 **Optimized Mobile View** for playback and practice
 - 🎼 **Multiple instruments** (Batá drums, congas, and more)
 - 🪘 **Batá Rhythm Support** with dedicated organization
-- Rumba Columbia studies with tempo maps for [Taíta Columbín](docs/taita-columbin.md), [Columbia a Shalogún](docs/columbia-a-shalogun.md) and [Soy Rumbatá](docs/soy-rumbata.md)
+- 24-cell Rumba Columbia studies with quinto opens, slaps and tempo maps for [Taíta Columbín](docs/taita-columbin.md), [Columbia a Shalogún](docs/columbia-a-shalogun.md) and [Soy Rumbatá](docs/soy-rumbata.md)
 - [Columbia para bailar](docs/columbia-para-bailar.md) with eight repeating quinto phrases and [Columbia para bailar 2](docs/columbia-para-bailar-2.md) with the tutorial ensemble plus shekere and guataca, both at 78 BPM
 - 🔊 **Sound pack system** for different audio samples
 - 📊 **Multi-measure sections** with repeats and tempo control
@@ -168,7 +168,7 @@ python generate_manifest.py
 
 - **Binary (4/4)**: Use 16 steps, subdivision of 4
 - **Ternary (6/8)**: Use 12 steps, subdivision of 3
-- **Compound (12/8)**: Use 24 steps, subdivision of 3
+- **Compound (12/8)** with four pulses uses 24 steps and a subdivision of 6.
 
 ### Dynamics
 

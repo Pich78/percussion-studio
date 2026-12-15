@@ -4,6 +4,7 @@
   These selectors derive computed values without mutating state.
 */
 
+import { getTrackGroupCount } from '../utils/gridUtils.js';
 import { STROKE_PALETTE } from '../constants.js';
 
 /**
@@ -232,7 +233,7 @@ export const getPaletteFromInstruments = (state) => {
  */
 export const snapStepIndex = (rawStepIdx, track, section) => {
     if (!track.snapToGrid) return rawStepIdx;
-    const divisor = track.trackSteps || section.subdivision || 4;
+    const divisor = getTrackGroupCount(track, section);
     const groupSize = section.steps / divisor;
     let snapped = Math.floor(rawStepIdx / groupSize) * groupSize;
     if (snapped >= section.steps) snapped = section.steps - groupSize;

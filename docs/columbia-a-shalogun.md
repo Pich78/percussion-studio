@@ -10,7 +10,7 @@ Playback starts on the first strike, about half a second into the source.
 
 | Section | Source time | What to listen for |
 |---|---|---|
-| 01 | 0:00 | Seven short strikes on 1, 3, 5, 6, 8, 10 and 12 |
+| 01 | 0:00 | Seven short strikes on 1, 5, 9, 11, 15, 19 and 23 |
 | 02 | About 0:03 | A faint ringing layer joins the wood, followed by the drum entries |
 | 13–19 | 3:30–4:23 | The pulse accelerates from 124 to 181 BPM |
 | 23 | 5:26 | The guataca accents come forward slightly |
@@ -18,18 +18,23 @@ Playback starts on the first strike, about half a second into the source.
 
 Use the mixer to solo the catá and compare its seven single strokes with
 [Taíta Columbín](taita-columbin.md). In Shalogún the opening figure is
-`||T-L|-TL|-T-|L-T||`. The suggested sticking puts the two adjacent
-strokes on 5 and 6 on opposite hands. The only diamond in this part is the
+`||T---L-|--T-L-|--T---|L---T-||`. The suggested sticking puts the two adjacent
+strokes on 9 and 11 on opposite hands. The only diamond in this part is the
 final accent. Solo the guataca to hear the short and ringing attacks, then
 toggle mute to hear how much they add underneath the catá.
 
 ## Interpretation and samples
 
-This is a quantized study transcription. The short high attacks provide
-the timing reference. The grid rounds the performance to twelve steps per
-measure and approximates tempo with a fixed BPM in each section. I used
-attack strength, resonance and stereo position to separate drum parts.
-Singing and drum overtones can obscure quinto responses and softer taps.
+Count four pulses on **1, 7, 13, 19** in each 24-cell 12/8 measure.
+In measure 22, compare the short quinto attack on cell 17 at **0:48.12**
+with the ringing tone on 21 at **0:48.50**. In measure 119, around **3:58**,
+the quinto moves from an open on 15 to a slap on 16. The conga answers on 22.
+
+The opening wood figure anchors the timing. I checked the attack and decay
+around 375–400 Hz and the stereo position of the high transients. Many sharp
+sounds coincide with strong low drum attacks, so the quinto part is more
+conservative here. I scored 724 opens (`O`) and 45 slaps (`S`). The timing
+and assignments under the voices are estimates from the mixed recording.
 
 The division between catá, guataca and chekeré is an interpretation of the
 mixed recording. A quieter high layer doubles the opening rhythm. The

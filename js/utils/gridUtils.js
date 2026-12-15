@@ -15,11 +15,17 @@ export const METER_PRESETS = Object.freeze([
   { steps: 12, subdivision: 3, meter: '6/8' },
   { steps: 24, subdivision: 3, meter: '6/8' },
   { steps: 12, subdivision: 6, meter: '6/8' },
-  { steps: 24, subdivision: 12, meter: '6/8' }
+  { steps: 24, subdivision: 12, meter: '6/8' },
+  { steps: 24, subdivision: 6, meter: '12/8', groups: 4 }
 ]);
 
 export const getMeterPreset = ({ steps, subdivision }) =>
   METER_PRESETS.find(p => p.steps === steps && p.subdivision === subdivision);
+
+// A 12/8 cycle has four pulses even when each pulse spans six cells.
+// Explicit track grouping still takes precedence for editing and snapping.
+export const getTrackGroupCount = (track, section) =>
+  track.trackSteps || getMeterPreset(section)?.groups || section.subdivision || 4;
 
 // Horizontal overhead around the cells (sticky label column, container
 // padding, label margin, sub-pixel buffer) — see the former

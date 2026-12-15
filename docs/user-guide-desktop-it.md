@@ -109,7 +109,7 @@ In **Rumba → Columbia** entrambi gli studi di ballo sono a **78 BPM**. Ogni ba
 
 Imposta una sezione su **∞** per ripetere una frase o silenzia il quinto per ballare sul solo accompagnamento. Nelle griglie con più di 16 celle, le celle si restringono fino a una dimensione minima per adattarsi allo spazio disponibile.
 
-Apri **Rumba → Columbia** e scegli **Taita Columbin**, **Columbia A Shalogun** o **Soy Rumbata**. I tempi nei nomi delle sezioni si riferiscono alla registrazione. In Taíta e Soy Rumbatá il rombo indica un flam del catá sui passi 1 e 10. In Shalogún puoi isolare la guataca nel mixer per sentire gli accenti più deboli. In Soy Rumbatá isola la Conga alta per sentire i colpi aperti sui passi 9 e 10. Parti dalla sezione 14 per esercitarti sull’accelerazione che inizia a 4:25.
+Apri **Rumba → Columbia** e scegli **Taita Columbin**, **Columbia A Shalogun** o **Soy Rumbata**. I tempi nei nomi delle sezioni si riferiscono alla registrazione. Ogni battuta in 12/8 ha 24 celle, con pulsazioni su **1, 7, 13, 19**. Il conteggio iniziale facoltativo di quattro battiti dura una battuta. Isola il quinto per confrontare i colpi aperti (`O`) e gli slap (`S`) tra i 12 passi originali. In Taíta e Soy Rumbatá i flam del catá cadono sulle celle 1 e 19. In Shalogún puoi isolare la guataca nel mixer per sentire gli accenti più deboli. In Soy Rumbatá isola la Conga alta per sentire i colpi aperti sulle celle 17 e 19. Parti dalla sezione 14 per esercitarti sull’accelerazione che inizia a 4:25.
 
 ### Batà Explorer
 

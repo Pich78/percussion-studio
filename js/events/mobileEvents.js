@@ -15,7 +15,7 @@ import { setupPointerDrags, consumeSliderClickGuard, isSliderDragging, scheduleV
 import { updateVolumeSliderVisuals, updateBpmSliderVisuals } from '../ui/sliderVisuals.js';
 import { setupMobileViewportHandling } from '../ui/mobileViewport.js';
 import { setRepetitions, REP_DISPLAY_VALUES, ACCEL_VALUES } from '../ui/mobile/dual-mode/wheelPicker.js';
-import { getValidInstrumentSteps } from '../utils/gridUtils.js';
+import { getTrackGroupCount, getValidInstrumentSteps } from '../utils/gridUtils.js';
 
 // Import modular handlers
 import * as playbackHandlers from './handlers/playbackEvents.js';
@@ -367,7 +367,7 @@ const createMobileActionRouter = () => ({
         const measureIdx = parseInt(target.dataset.measureIndex || 0);
         const track = section.measures[measureIdx].tracks[trackIdx];
 
-        const currentSteps = track.trackSteps || section.subdivision || 4;
+        const currentSteps = getTrackGroupCount(track, section);
         const validOptions = getValidInstrumentSteps(section.steps);
         const currentIndex = validOptions.indexOf(currentSteps);
         const nextIndex = (currentIndex + 1) % validOptions.length;

@@ -13,6 +13,7 @@
  * DO NOT modify trackRow.js; all Dual Mode-specific changes live here.
  */
 
+import { getTrackGroupCount } from '../../../utils/gridUtils.js';
 import { INSTRUMENT_COLORS } from '../../../constants.js';
 import { TubsCell } from '../../../components/tubsCell.js';
 import { StrokeType } from '../../../types.js';
@@ -33,7 +34,7 @@ const renderTrackCells = ({
     selectedStroke,
     isPlaying
 }) => {
-    const divisor = track.trackSteps || section.subdivision || 4;
+    const divisor = getTrackGroupCount(track, section);
     const totalSteps = section.steps;
 
     if (divisor && divisor <= totalSteps) {
@@ -118,7 +119,7 @@ export const DualModeTrackRow = ({
     const displayName = instDef ? instDef.name : track.instrument;
     const nameColor = instDef?.color || '#d1d5db';
     const isMuted = isInstrumentMuted(state, track.instrument) || getMixVolume(state, track.instrument) === 0;
-    const subdivision = track.trackSteps || section.subdivision || 4;
+    const subdivision = getTrackGroupCount(track, section);
 
     // ── Dual Mode-specific sticky label: name (tap = mute) + ÷N info ────
     const labelHtml = `

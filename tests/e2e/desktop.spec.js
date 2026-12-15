@@ -505,45 +505,54 @@ test('Columbia para bailar 2 queues all seven voices across the opening redraw a
     expect(result.cancelled).toBe(true);
 });
 
-test('Soy Rumbatá separates the high open pairs from the tumbadora and quinto', async ({ page }) => {
-    await page.goto('/desktop.html?rhythm=Rumba/Columbia/soy_rumbata');
-    await expect(page.locator('#grid-container')).toBeVisible();
-
-    const parts = await page.evaluate(async () => {
-        const { state } = await import('/js/store.js');
-        const measures = state.toque.sections.flatMap(section => section.measures);
-        const part = (measure, symbol) => measure.tracks.find(track => track.instrument === symbol)
-            ?.strokes.join('').replaceAll(' ', '-');
-        return {
-            entry: part(measures[1], 'ALT'),
-            low: part(measures[2], 'TUM'),
-            double: part(measures[152], 'ALT'),
-            lead: [...new Set(measures.map(m => part(m, 'QTO')).join('').replaceAll('-', ''))].sort(),
-        };
+for (const [rhythm, bars, seconds, example, lead] of [
+    ['taita_columbin', 360, 612.898, 69, '--------------OOS-OO-SO-'],
+    ['soy_rumbata', 202, 381.393, 26, '------O-O-O--O----S-S-S-'],
+    ['columbia_a_shalogun', 247, 407.583, 119, 'OO---OO---O---OS--O--O--'],
+]) {
+    test(`Columbia recordings preserve four pulses and finer quinto phrases in ${rhythm}`, async ({ page }) => {
+        await page.goto(`/desktop.html?rhythm=Rumba/Columbia/${rhythm}`);
+        await expect(page.locator('#grid-container')).toBeVisible();
+        const score = await page.evaluate(async ({ rhythm, example }) => {
+            const { state } = await import('/js/store.js');
+            const { sections } = state.toque;
+            const measures = sections.flatMap(s => s.measures);
+            const part = (m, symbol) => measures[m - 1].tracks.find(t => t.instrument === symbol)
+                ?.strokes.join('').replaceAll(' ', '-');
+            const cata = measures.slice(2, rhythm === 'taita_columbin' ? -1 : -2).map((_, i) => part(i + 3, 'CAT'));
+            const lead = measures.flatMap(m => m.tracks.find(t => t.instrument === 'QTO').strokes);
+            return {
+                bars: measures.length,
+                meters: [...new Set(sections.map(s => s.steps + '-' + s.subdivision))],
+                seconds: sections.reduce((total, s) => total + s.measures.length * s.repetitions *
+                    s.steps * 60 / (s.subdivision * s.bpm), 0),
+                lead: part(example, 'QTO'),
+                between: [...new Set(lead.filter((stroke, i) => i % 2 && stroke !== ' '))].sort(),
+                cata: [...new Set(cata)],
+                highPair: part(2, 'ALT'), low: part(3, 'TUM'), double: part(153, 'ALT'),
+            };
+        }, { rhythm, example });
+        expect(score.meters).toEqual(['24-6']);
+        expect(score.bars).toBe(bars);
+        expect(score.seconds).toBeCloseTo(seconds, 2);
+        expect(score.lead).toBe(lead);
+        expect(score.between).toEqual(['O', 'S']);
+        expect(score.cata).toEqual([rhythm === 'columbia_a_shalogun'
+            ? 'T---L---T-L---T---L---T-' : 'F---T-L---T-L-T---F-----']);
+        if (rhythm === 'soy_rumbata') {
+            expect(score.highPair).toBe('----------------O-O-----');
+            expect(score.low).toBe('O-------B---B-----------');
+            expect(score.double).toBe('----O-O---------O-O-----');
+        }
+        await expect(page.locator('[title="Meter"]').first()).toHaveText('12/8 (24)');
+        await expect(page.locator('[data-action="update-meter"]').first()).toHaveValue('24-6');
+        await expect(page.locator('.measure-container').first().locator(
+            '[data-track-index="0"][data-role="tubs-cell"][class*="bg-indigo-500/20"]'
+        )).toHaveCount(4);
+        await expect(page.locator('#grid-container img[src*="/cata_flam.svg"]').first())
+            .toHaveCount(rhythm === 'columbia_a_shalogun' ? 0 : 1);
     });
-    expect(parts).toEqual({
-        entry: '--------OO--',
-        low: 'O---B-B-----',
-        double: '--OO----OO--',
-        lead: ['O', 'S'],
-    });
-});
-
-test('Taíta repeats the catá figure with one flam cell each on steps 1 and 10', async ({ page }) => {
-    await page.goto('/desktop.html?rhythm=Rumba/Columbia/taita_columbin');
-    await expect(page.locator('#grid-container')).toBeVisible();
-
-    const figures = await page.evaluate(async () => {
-        const { state } = await import('/js/store.js');
-        const measures = state.toque.sections.flatMap(section => section.measures);
-        const patterns = measures.slice(2, -1).map(measure =>
-            measure.tracks.find(track => track.instrument === 'CAT').strokes.join('').replaceAll(' ', '-')
-        );
-        return [...new Set(patterns)];
-    });
-    expect(figures).toEqual(['F-TL-TLT-F--']);
-    await expect(page.locator('#grid-container img[src*="/cata_flam.svg"]').first()).toBeVisible();
-});
+}
 
 test('Columbia para bailar 2 keeps the third measure on time through a blocked UI', async ({ page }) => {
     await page.goto('/desktop.html?rhythm=Rumba/Columbia/columbia_para_bailar_2');

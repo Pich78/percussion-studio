@@ -9,7 +9,7 @@ import { eventBus } from '../../services/eventBus.js';
 import { isSliderDragging, scheduleVolumeRepaint } from '../../ui/pointerDrag.js';
 import { actions } from '../../actions.js';
 import { StrokeType } from '../../types.js';
-import { getValidInstrumentSteps } from '../../utils/gridUtils.js';
+import { getTrackGroupCount, getValidInstrumentSteps } from '../../utils/gridUtils.js';
 import { updateGlobalCursor } from '../../utils/strokeCursors.js';
 import * as pieMenuState from './pieMenuState.js';
 
@@ -50,7 +50,7 @@ export const handleCycleTrackSteps = (target) => {
     const measureIdx = parseInt(target.dataset.measureIndex || 0);
     const track = section.measures[measureIdx].tracks[trackIdx];
 
-    const currentSteps = track.trackSteps || section.subdivision || 4;
+    const currentSteps = getTrackGroupCount(track, section);
     const validOptions = getValidInstrumentSteps(section.steps);
     const currentIndex = validOptions.indexOf(currentSteps);
     const nextIndex = (currentIndex + 1) % validOptions.length;

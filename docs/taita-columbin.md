@@ -8,14 +8,14 @@ percussion samples. There is no vocal track or excerpt of the recording.
 
 ## How to study the arrangement
 
-Each measure has four pulses split into three steps each. Start with the
-guataca on steps **1, 3, 5, 6, 8, 10, 12**. Listen for the two shorter
-strokes immediately before steps 6 and 1. Bring in the catá from measure 2,
+Each 12/8 measure has 24 cells. Count four pulses on **1, 7, 13, 19**.
+Start with the guataca on **1, 5, 9, 11, 15, 19, 23**. The shorter
+strokes fall on 9 and 23. Bring in the catá from measure 2,
 then the low drums. Mute the quinto to practise your own responses.
 
-The catá repeats `||F-T|L-T|LT-|F--||`. The diamonds on **1 and 10**
+The catá repeats `||F---T-|L---T-|L-T---|F-----||`. The diamonds on **1 and 19**
 each play a single recording of two closely spaced attacks. The triangles
-are single strokes. The catá enters on step 3 of measure 2, then plays the
+are single strokes. The catá enters on cell 5 of measure 2, then plays the
 full figure until the closing accent. The sticking between flams is a
 suggestion. Changing tempo keeps the short gap inside the recorded flam
 constant.
@@ -36,12 +36,16 @@ across section changes. Stop and restart to follow the tempo map again.
 
 ## Reading the transcription
 
-This is an approximate, quantized transcription from the stereo mix.
-The repeated metal attacks anchor the grid. The drum parts use peaks in
-the low and middle registers, attack strength and stereo position. The
-opening and closing figures were adjusted by hand. Step positions round
-off the live timing and rolls. Singing and overlapping
-drums make some pitches, especially the improvised quinto, ambiguous.
+Solo the quinto in measure 69, around **2:28.4**. The answer starts on
+cell 15 with two opens and a slap. It continues on cells 19, 20, 22 and 23.
+The 24-cell grid separates seven attacks where the first pass had five.
+In measure 136, listen to the conga figure on 8, 10 and 12 around **4:40**.
+
+I aligned the pulses to the recurring metal attacks in the stereo recording.
+The quinto's ringing tones cluster around 400–425 Hz. I used the shorter,
+broader attacks and stereo position to mark likely slaps. The score contains
+1,246 quinto opens (`O`) and 308 slaps (`S`). Rolls and hits under singing
+remain approximate. Each catá flam still occupies one cell.
 
 Guataca is the working identification for the metal part. The ghosted clave reinforces the five common
 accents, and chekeré represents the broad, noisy accents. These supporting

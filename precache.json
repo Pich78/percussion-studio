@@ -1,5 +1,5 @@
 {
-  "version": "cddeba87300f6d91d4d7a18aa042b1c146a3282f84df432511bed9a5efeef2f1",
+  "version": "29a95bf08d9122190e53f9ddddd79211e9acc5b592f3ae9c6bc6696369baa836",
   "assets": [
     {
       "path": "data/assets/icons/bass.svg",
@@ -393,8 +393,8 @@
     },
     {
       "path": "data/rhythms/Rumba/Columbia/columbia_a_shalogun.yaml",
-      "hash": "8e4176ff3548d353f2dbed6436bfab720196e48be7b25c343dbc42aa2a9bae7f",
-      "size": 116853
+      "hash": "0b00f244fb95fc2c241b240a2883853950aebad587a1c9314e9332312eae2fa9",
+      "size": 149821
     },
     {
       "path": "data/rhythms/Rumba/Columbia/columbia_para_bailar.yaml",
@@ -408,13 +408,13 @@
     },
     {
       "path": "data/rhythms/Rumba/Columbia/soy_rumbata.yaml",
-      "hash": "a8ec5cf60c7e2d774a8f749766a02413266f7a8f2fc24194461809c02534f17a",
-      "size": 88967
+      "hash": "a76aaa63352b249a1ffc91bb4fc1d841b26ccef4373e50760e85e50cb1599fa8",
+      "size": 113518
     },
     {
       "path": "data/rhythms/Rumba/Columbia/taita_columbin.yaml",
-      "hash": "75e1e27040bf1e5ae8245ab3eeb9f4c95a592a8515f6a01a543cd3c09ad962f5",
-      "size": 174458
+      "hash": "29d74a070c38d7b36c916172c8547f281babd5319782641971a9a95a598b505e",
+      "size": 224181
     },
     {
       "path": "data/rhythms/tests/24_steps.yaml",
@@ -798,23 +798,23 @@
     },
     {
       "path": "docs/user-guide-desktop-en.md",
-      "hash": "97a1050254cf679676fac017a96ce4014fce77b463349ab89b23d31232fcf093",
-      "size": 17323
+      "hash": "f52b43172c875f46b97303421e8ac1ab929797e072ffbf47d0db0a08fda3a1d4",
+      "size": 17516
     },
     {
       "path": "docs/user-guide-desktop-it.md",
-      "hash": "35603a9efdc5f6cc3fcf30f4478a2e324a4527409f2c9b1b831a0da1391e92d8",
-      "size": 19129
+      "hash": "a1ac7668bfbdafc08027238f6b17a32f99178ebadf38319b6cd56abb2e1736a0",
+      "size": 19361
     },
     {
       "path": "docs/user-guide-mobile-en.md",
-      "hash": "0cc7d5f4aee3da573569b637abb6cc6e3c701f2a38ea5907ddccfc2638256507",
-      "size": 14170
+      "hash": "77594d34d1f504bb293d6fe5e1a9779a31c2e7d314295cbd36eee779a33c5be7",
+      "size": 14363
     },
     {
       "path": "docs/user-guide-mobile-it.md",
-      "hash": "7a028718dbc06672ac3e62113c4eb55dfe4749c96c994933f18ea088e7bc8127",
-      "size": 15735
+      "hash": "8296747c7f880ef2f336447f34efb23f35ea5879b09e43ed51e7fb859165fea8",
+      "size": 15967
     },
     {
       "path": "favicon.svg",
@@ -913,8 +913,8 @@
     },
     {
       "path": "js/components/grid/trackRow.js",
-      "hash": "e20937a6b14e3c3097809acf799954848895333ffed127264811ed61dc0d39cc",
-      "size": 6983
+      "hash": "8ac97e935099c1f378b419a4dc67ee5abbb3358cf0330c8500fdf11fcea6189f",
+      "size": 7013
     },
     {
       "path": "js/components/mobileMenuPanel.js",
@@ -983,8 +983,8 @@
     },
     {
       "path": "js/events/handlers/gridEvents.js",
-      "hash": "adc18f374ca1cace6551824a0fc84177321d3828100ce056ff7f4cdd36994856",
-      "size": 12423
+      "hash": "20b16b421aee9fc8a8038d847deb3b07c5029512f8aa4b1aa3044fd835900e20",
+      "size": 12433
     },
     {
       "path": "js/events/handlers/menuEvents.js",
@@ -1013,8 +1013,8 @@
     },
     {
       "path": "js/events/mobileEvents.js",
-      "hash": "1ca83b8223d4389824204f4de3ae517786cea34935343569c06fb9d009fd5896",
-      "size": 23955
+      "hash": "3e45f79599820a5e24b0bb0e21cccf26f7f1b8dded60fe3ac9c11973913e9797",
+      "size": 23965
     },
     {
       "path": "js/icons/DevicePhoneMobileIcon.js",
@@ -1183,8 +1183,8 @@
     },
     {
       "path": "js/store/stateSelectors.js",
-      "hash": "c74905e16e0eef3bb759c8632609e1f03b62cf56fcede0b53ff36f0a6d99586b",
-      "size": 9660
+      "hash": "f2b26ea39fc3867e8b4b2f0f473cbdf23345ac5f2f780ab422bbae867e0b99b5",
+      "size": 9710
     },
     {
       "path": "js/types.js",
@@ -1213,8 +1213,8 @@
     },
     {
       "path": "js/ui/mobile/dual-mode/dualModeTrackRow.js",
-      "hash": "3d0c85fc23565d7fc9c48a9d26f27983f67a8c914ad0417b80c034c73cec14ae",
-      "size": 6979
+      "hash": "f62456be01c0c9af4bbeb64f8befbc8d0a5047348c48d29507717ad2f58a6e6e",
+      "size": 7025
     },
     {
       "path": "js/ui/mobile/dual-mode/landscape.js",
@@ -1283,8 +1283,8 @@
     },
     {
       "path": "js/utils/gridUtils.js",
-      "hash": "415d943961ee7bb7b2e04c017e1b4992b266fa633667bcc3f1ac87414ceee125",
-      "size": 6760
+      "hash": "a093fcecb22bb5ed3b2aa9490ea45fce80e9c7bf3b3d6a48bc21a02fcc96f404",
+      "size": 7103
     },
     {
       "path": "js/utils/patternParser.js",
