@@ -8,7 +8,7 @@ global_bpm: 78
 sound_kit:
   clv: { instrument: "CLV", pack: "cp.guaguanco" }
   che: { instrument: "CHE", pack: "columbin" }  # Added practice part
-  cat: { instrument: "CAT", pack: "shalogun" }
+  cat: { instrument: "CAT", pack: "rumbata" }
   gua: { instrument: "GUA", pack: "columbin" }  # Added practice part
   tum: { instrument: "TUM", pack: "columbin" }
   con: { instrument: "CON", pack: "columbin" }

@@ -1,5 +1,5 @@
 {
-  "version": "29a95bf08d9122190e53f9ddddd79211e9acc5b592f3ae9c6bc6696369baa836",
+  "version": "653a096693e02164e33885c727396801f193d053f0f1d198adddd5cfdf921b01",
   "assets": [
     {
       "path": "data/assets/icons/bass.svg",
@@ -403,8 +403,8 @@
     },
     {
       "path": "data/rhythms/Rumba/Columbia/columbia_para_bailar_2.yaml",
-      "hash": "b641bcf4733474d4ec50d63abaa55e81829580f549dea903a6dfd1205c614638",
-      "size": 9412
+      "hash": "1f5b30842b54af109e93b2c9410de71e7e2348cae0ee00c2b7e47ef5554889fa",
+      "size": 9411
     },
     {
       "path": "data/rhythms/Rumba/Columbia/soy_rumbata.yaml",

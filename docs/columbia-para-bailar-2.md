@@ -46,7 +46,9 @@ every measure.
 Mute Chekere and Guataca to hear the five tutorial parts.
 
 The hit times are quantized to the grid. The quiet conga contacts and
-the open/slap choices in the fastest quinto runs are estimates. The
-sound kit uses the Shalogún quinto and catá, the Columbín hand drums,
-shekere and guataca, and the cp.guaguanco clave. The video supplies the rhythm
-only.
+the open/slap choices in the fastest quinto runs are estimates.
+
+The catá uses the same left, right and flam samples as [Soy Rumbatá](soy-rumbata.md).
+The quinto uses the Shalogún pack. The conga, tumbadora, shekere and guataca
+use the Columbín pack, and the clave uses `cp.guaguanco`. The video supplies
+the rhythm only.
