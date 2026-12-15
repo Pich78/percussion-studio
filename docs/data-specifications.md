@@ -172,8 +172,8 @@ Dynamics strings follow the same separator and resolution rules as pattern strin
 
 | Character | Level    | Volume Multiplier | Visual Effect                              |
 |-----------|----------|-------------------:|--------------------------------------------|
-| `g`       | Ghost    |               0.3× | Half size (50%), faded (40% opacity)       |
-| `s`       | Soft     |               0.6× | Reduced size (75%), slightly faded (70%)   |
+| `g`       | Ghost    |               0.3× | Half size (50%), full opacity              |
+| `s`       | Soft     |               0.6× | Reduced size (75%), full opacity           |
 | `-`       | Normal   |               1.0× | Default size and brightness                |
 | `l`       | Loud     |               1.3× | Enlarged (120%), orange glow               |
 | `a`       | Accent   |               1.6× | Largest (140%), red glow                   |

@@ -80,7 +80,7 @@ const renderLandscapeTopBar = (activeSection) => {
         >${icon}</button>`;
 
     return `
-    <header id="dual-mode-landscape-header"
+    <header data-section-region="header" id="dual-mode-landscape-header"
         class="h-10 bg-gray-950 border-b border-gray-800 flex items-center px-3 gap-2 z-40 flex-shrink-0">
         <!-- Hamburger -->
         <button data-action="toggle-menu"
@@ -166,7 +166,7 @@ const renderLandscapeBottomBar = (activeSection) => {
 
     return {
         barHtml: `
-    <div class="h-13 border-t border-gray-800 bg-gray-950 flex items-center px-3 gap-2 flex-shrink-0 relative z-50"
+    <div data-section-region="landscape-controls" class="h-13 border-t border-gray-800 bg-gray-950 flex items-center px-3 gap-2 flex-shrink-0 relative z-50"
          style="height: 52px;">
 
         <!-- Chip row (left-aligned) -->
@@ -210,7 +210,7 @@ const renderLandscapeBottomBar = (activeSection) => {
     </div>`,
 
         overlayHtml: activePopover ? `
-        <div data-role="orientation-popover">
+        <div data-section-region="landscape-popover" data-role="orientation-popover">
             ${activePopoverHtml}
             <div data-action="dual-mode-close-popover"
                  class="fixed inset-x-0 top-0 z-[60]" style="bottom: 52px; background: rgba(0,0,0,0.4); backdrop-filter: blur(2px);">

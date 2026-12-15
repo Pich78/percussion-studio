@@ -105,9 +105,9 @@ Both `state.toque.globalBpm` and all `section.bpm` values are replaced by the ne
 
 ## Visual Updates During Playback
 
-All views share the same `updateBpmUi()` function from `js/ui/playheadUtils.js`, called on `step === 0` (repetition boundaries) from each view's `onStep` handler:
+All views share the same `updateBpmUi()` function from `js/ui/playheadUtils.js`, called on measure boundaries from each view's `onTransport` handler.
 
-| View | File | Calls `updateBpmUi()` on step 0? |
+| View | File | Calls `updateBpmUi()` on measure entry? |
 |------|------|-----------------------------------|
 | Desktop Editor | `js/views/desktopEditorView.js:28` | Yes |
 | Mobile Grid | `js/views/mobileGridView.js:28` | Yes |
@@ -136,7 +136,7 @@ dual-mode-live-bpm-landscape, dual-mode-live-bpm-portrait
 
 ### Frequency
 
-`updateBpmUi()` fires on every `step === 0` event, which corresponds to each repetition boundary of the active section. At 120 BPM with a 16-step section, this is approximately every 2 seconds. This is sufficient because acceleration is applied only at repetition boundaries.
+`updateBpmUi()` runs on the first frame drawn for each measure. When the browser skips a highlight for step zero, the renderer carries the boundary flag to the latest step in that frame.
 
 ---
 
@@ -150,7 +150,7 @@ dual-mode-live-bpm-landscape, dual-mode-live-bpm-portrait
 | Multiple accelerations compound | Each repetition multiplies the running BPM. E.g., +5% for 3 reps starting at 120: 120 → 126 → 132.3. |
 | Stop pressed after acceleration | BPM resets to baseline (last user-set value). Acceleration is discarded. |
 | User steps BPM with ±1 from accelerated value | Read from `playback.currentPlayheadBpm`, so 132.3 → 131 (not 119). |
-| Desktop slider movement during acceleration | Updated via `updateBpmUi()` on step 0 events via `desktopEditorView.onStep`. |
+| Desktop slider movement during acceleration | Updated via `updateBpmUi()` on measure entry via `desktopEditorView.onTransport`. |
 
 ---
 
@@ -174,7 +174,7 @@ Sequencer reads playback.currentPlayheadBpm → step duration (getStepDuration)
   ↓
 applyStepResult() → playback.currentPlayheadBpm = nextBpm
   ↓
-onStep({ step: 0, ... }) → updateBpmUi()
+onTransport({ boundary: true, ... }) → updateBpmUi()
   ↓
 All DOM elements updated from playback.currentPlayheadBpm
 ```
@@ -189,9 +189,9 @@ All DOM elements updated from playback.currentPlayheadBpm
 | `js/services/sequencer.js` | Computes next BPM (acceleration + section transitions), resets on stop |
 | `js/actions/sectionActions.js` | Sets BPM on section selection (gated by flag) |
 | `js/ui/playheadUtils.js` | `updateBpmUi()` — updates all DOM elements from the live BPM |
-| `js/views/desktopEditorView.js` | Calls `updateBpmUi()` on step 0 |
-| `js/views/mobileGridView.js` | Calls `updateBpmUi()` on step 0 |
-| `js/views/mobileDualModeView.js` | Calls `updateBpmUi()` on step 0 |
+| `js/views/desktopEditorView.js` | Calls `updateBpmUi()` on measure entry |
+| `js/views/mobileGridView.js` | Calls `updateBpmUi()` on measure entry |
+| `js/views/mobileDualModeView.js` | Calls `updateBpmUi()` on measure entry |
 | `js/events/mobileEvents.js` | All BPM user input handlers set flag + update both values |
 | `js/events/desktopEvents.js` | All BPM user input handlers set flag + update both values |
 | `js/events/handlers/playbackEvents.js` | Shared BPM input/change handlers |

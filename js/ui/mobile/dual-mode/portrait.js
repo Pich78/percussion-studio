@@ -52,7 +52,7 @@ const renderPortraitHeader = () => `
     </header>`;
 
 const renderPortraitInfoRow = (activeSection) => `
-    <div class="flex items-center justify-between px-4 py-3 flex-shrink-0">
+    <div data-section-region="portrait-info" class="flex items-center justify-between px-4 py-3 flex-shrink-0">
         <div class="flex items-center gap-3">
             <span class="text-xl font-bold text-white leading-tight">${activeSection.name}</span>
             <span class="text-base font-mono font-bold ${state.isPlaying ? 'text-green-400' : 'text-gray-400'}">Rep <span id="dual-mode-rep-count-portrait">${repLabel(activeSection)}</span>${renderAccelerationBadge(activeSection)}</span>
@@ -73,7 +73,7 @@ const renderPortraitBpmRow = () => {
     const isCountingIn = playback.isCountingIn;
 
     return `
-    <div class="flex items-center gap-3 mx-4 flex-shrink-0">
+    <div data-section-region="portrait-bpm" class="flex items-center gap-3 mx-4 flex-shrink-0">
         <!-- Tempo bar -->
         <div class="flex-1 bg-gray-900 border border-gray-800 rounded-2xl p-3">
             <div class="flex items-center gap-2">
@@ -184,7 +184,7 @@ const renderPortraitMixer = (activeSection) => {
     }).join('');
 
     return `
-    <div class="mx-4 flex flex-col gap-3 flex-shrink-0">
+    <div data-section-region="portrait-mixer" class="mx-4 flex flex-col gap-3 flex-shrink-0">
         ${rows}
     </div>`;
 };
@@ -195,7 +195,7 @@ const renderPortraitSectionBar = (activeSection) => {
     const sectionIdx = sections.findIndex(s => s.id === state.activeSectionId);
 
     return `
-    <div class="mx-4 flex-shrink-0 relative">
+    <div data-section-region="portrait-section" class="mx-4 flex-shrink-0 relative">
         <button
             data-action="dual-mode-toggle-popover"
             data-popover-id="prac-section"

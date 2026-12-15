@@ -11,7 +11,8 @@
 
 import { state, playback } from '../store.js';
 import { getActiveSection } from '../store/stateSelectors.js';
-import { TubsGrid, autoScrollGrid } from '../components/tubsGrid.js';
+import { TubsGrid } from '../components/tubsGrid.js';
+import { updatePlaybackSection } from './playbackSection.js';
 import { MobileLayout } from './mobile/standard/layout.js';
 import { DesktopLayout } from './desktop/layout.js';
 import { eventBus } from '../services/eventBus.js';
@@ -45,12 +46,18 @@ const root = document.getElementById('root');
 // synchronously BEFORE the view draws the playhead — so a rebuild can never
 // wipe a freshly drawn highlight. Same-section repetition wraps never rebuild.
 let lastRenderedSectionId = null;
+let pendingFrame = null;
+let latestStep = null;
+let measureChanged = false;
 
 const syncRenderedSectionId = () => {
   lastRenderedSectionId = state.activeSectionId || null;
 };
 
 eventBus.on('render', () => {
+  if (pendingFrame !== null) cancelAnimationFrame(pendingFrame);
+  pendingFrame = latestStep = null;
+  measureChanged = false;
   renderApp();
   // Any full render (user action, stop, rhythm load, boot) repaints from the
   // current state — re-sync the cache so the next transport event compares
@@ -62,32 +69,49 @@ eventBus.on('grid-refresh', () => refreshGrid());
 
 eventBus.on('scroll-to-measure', ({ measure }) => scrollToMeasure(measure));
 
+const paintStep = (payload) => {
+  const view = _viewProvider?.getActiveView();
+  if (lastRenderedSectionId === null) syncRenderedSectionId();
+  if (payload.sectionId !== lastRenderedSectionId) {
+    // A user navigation may have overtaken an already queued step.
+    if (payload.sectionId !== state.activeSectionId) return;
+    if (!updatePlaybackSection(root, view)) renderApp();
+    syncRenderedSectionId();
+    measureChanged = true;
+  }
+
+  const boundary = measureChanged || payload.step === 0;
+  measureChanged = false;
+  if (view?.onTransport) {
+    view.onTransport({ ...payload, boundary });
+  } else {
+    updateVisualStep(payload.step, payload.measure);
+    if (boundary) scrollToMeasure(payload.measure);
+  }
+};
+
 eventBus.on('transport', (payload) => {
   if (payload.phase === 'countin') {
-    // Count-in visuals are purely targeted updates — no structural change.
     updateCountInUi(payload);
     return;
   }
-
-  // phase === 'playing' — reconcile structure first, then draw visuals.
-  if (lastRenderedSectionId === null) {
-    // Cache not initialized yet: DOM is fresh from boot/load render.
-    syncRenderedSectionId();
-  } else if (payload.sectionId !== lastRenderedSectionId) {
-    renderApp();
-    syncRenderedSectionId();
+  // Untimed updates (e.g. a manual position preview) are synchronous.
+  if (payload.time == null) {
+    paintStep(payload);
+    return;
   }
 
-  const view = _viewProvider?.getActiveView();
-  if (view && view.onTransport) {
-    view.onTransport(payload);
-  } else {
-    // Fallback before view provider is wired
-    updateVisualStep(payload.step, payload.measure);
-    scrollToMeasure(payload.measure);
-    const repEl = document.getElementById('header-rep-count');
-    if (repEl && repEl.textContent !== String(payload.rep)) repEl.textContent = payload.rep;
-  }
+  // Keep the ordered stream intact for listeners, but spend at most one
+  // paint per frame. Carry boundary work forward even when step 0 is stale.
+  measureChanged ||= payload.step === 0;
+  latestStep = payload;
+  if (pendingFrame !== null) return;
+  pendingFrame = requestAnimationFrame(() => {
+    pendingFrame = null;
+    const step = latestStep;
+    latestStep = null;
+    if (state.isPlaying) paintStep(step);
+  });
 });
 
 // ─── Rendering ──────────────────────────────────────────────────────────────

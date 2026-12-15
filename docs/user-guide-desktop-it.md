@@ -105,7 +105,7 @@ Clicca l'icona **☰** in alto a sinistra per accedere a:
 In **Rumba → Columbia** entrambi gli studi di ballo sono a **78 BPM**. Ogni battuta contiene un ciclo di catá e dura due battiti di metronomo. Il conteggio iniziale facoltativo di quattro battiti corrisponde a due battute.
 
 - **Columbia Para Bailar** usa **12 celle**. Ognuna delle otto frasi del quinto dura due battute e si ripete quattro volte. Ascolta le coppie di colpi aperti della conga sui passi 3–4 e 9–10 e le risposte della tumbadora sui passi 5–6 e 11–12. I puntini su entrambi i tamburi indicano tocchi leggeri delle dita.
-- **Columbia Para Bailar 2** usa **24 celle** per i colpi più rapidi del quinto nel tutorial. Il metronomo cade su 1 e 13. Silenzia la guataca per ascoltare le cinque parti del video. I nomi delle sezioni indicano i tempi nel video. Durante la riproduzione, i colpi rapidi vengono programmati in anticipo per mantenere gli strumenti sincronizzati al cambio di sezione.
+- **Columbia Para Bailar 2** usa **24 celle** per i colpi più rapidi del quinto nel tutorial. Il metronomo cade su 1 e 13. Il chekeré suona sulla cella 1 con un colpo leggero di anticipo sulla 23. Silenzia chekeré e guataca per ascoltare le cinque parti del video. I nomi delle sezioni indicano i tempi nel video. Il lettore programma in anticipo i colpi rapidi anche tra battute e sezioni. Se lo schermo resta indietro, la testina passa direttamente allo step corrente per mantenere il ritmo della musica.
 
 Imposta una sezione su **∞** per ripetere una frase o silenzia il quinto per ballare sul solo accompagnamento. Nelle griglie con più di 16 celle, le celle si restringono fino a una dimensione minima per adattarsi allo spazio disponibile.
 
@@ -234,8 +234,8 @@ Le dinamiche controllano il **volume e l'intensità visiva** dei singoli step. I
 
 | Livello | Effetto | Suggerimento Visivo |
 |---------|---------|---------------------|
-| **Ghost** | Molto silenzioso (30%) | Icona piccola e sbiadita |
-| **Soft** | Silenzioso (60%) | Leggermente più piccola e sbiadita |
+| **Ghost** | Molto silenzioso (30%) | Icona al 50% delle dimensioni, a colori pieni |
+| **Soft** | Silenzioso (60%) | Icona al 75% delle dimensioni, a colori pieni |
 | **Normal** | Default (100%) | Icona standard |
 | **Loud** | Forte (130%) | Icona più grande con alone arancione |
 | **Accent** | Molto forte (160%) | Icona più grande con alone rosso |

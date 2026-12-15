@@ -63,7 +63,8 @@ Mute and Solo are mutually exclusive - a track cannot be both Muted and Soloed a
 
 The grid dims a muted track and strikes through its name. Selecting a stroke
 that an instrument does not support leaves the track at full brightness.
-Individual stroke icons still reflect their dynamics.
+Ghost and soft strokes use smaller symbols at full opacity. Only muting
+or lowering a track to zero volume dims the grid row.
 
 - M button: Highlighted when track is Muted
 - S button: Highlighted when track is Soloed

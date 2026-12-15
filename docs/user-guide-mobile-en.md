@@ -82,7 +82,7 @@ The grid is **read-only** — editing is a desktop feature. Each measure has ste
 
 During playback the **current step is highlighted** and the grid **auto-scrolls** to keep the playhead visible.
 
-All active tracks keep their usual colors. Smaller, fainter symbols indicate soft or ghost notes. A muted track has a dimmed row and a crossed-out name.
+All active tracks keep their usual colors. Smaller symbols indicate soft or ghost notes. A muted track has a dimmed row and a crossed-out name.
 
 ---
 
@@ -186,7 +186,7 @@ Tap the **rhythm name** in the header (landscape top bar or portrait header) to 
 Under **Rumba → Columbia**, both dance studies run at **78 BPM**. Each measure holds one catá cycle over two clicks. The optional four-click count-in gives you two measures.
 
 - **Columbia Para Bailar** uses **12 cells**. Each of eight two-measure quinto phrases repeats four times. Listen for the conga’s open pairs on 3–4 and 9–10 and the tumbadora’s answers on 5–6 and 11–12. Small dots on both drums mark light finger taps.
-- **Columbia Para Bailar 2** uses **24 cells** for the tutorial’s quicker quinto strokes. The clicks fall on 1 and 13. Mute Guataca to hear the five tutorial parts. The section names show the video times. Playback queues the fast strokes ahead of the grid redraw so the instruments stay together when the section changes.
+- **Columbia Para Bailar 2** uses **24 cells** for the tutorial’s quicker quinto strokes. The clicks fall on 1 and 13. Chekere plays on cell 1 with a soft pickup on 23. Mute Chekere and Guataca to hear the five tutorial parts. The section names show the video times. The player queues fast strokes across measure and section changes. If the screen falls behind, the playhead jumps to the latest step so the music can keep its tempo.
 
 Set a section to **∞** to practise one phrase or mute Quinto to dance to the backing. Grids wider than 16 cells shrink to fit the available space down to a minimum cell size.
 
@@ -213,7 +213,7 @@ Dual Mode is the default and recommended view.
 - **Filled cells** show active strokes with icons/letters.
 - **Empty cells** are rests (silence).
 - **Separators** divide steps into groups based on the subdivision (groups of 4 for 4/4, groups of 3 for 6/8).
-- **Dynamics** are visual: ghost/soft strokes are smaller and faded; loud/accent strokes are larger with a glow.
+- **Dynamics** affect the size of the symbols. Ghost and soft strokes are smaller and keep their full color. Loud strokes and accents are larger with a glow.
 - **Step numbers** above the grid mark positions (1, 2, 3...).
 - During playback the **current step** is highlighted and the grid **auto-scrolls** to follow it.
 

@@ -105,7 +105,7 @@ Click the **☰** icon in the top-left to access:
 Under **Rumba → Columbia**, both dance studies run at **78 BPM**. Each measure holds one catá cycle over two clicks. The optional four-click count-in gives you two measures.
 
 - **Columbia Para Bailar** uses **12 cells**. Each of eight two-measure quinto phrases repeats four times. Listen for the conga’s open pairs on 3–4 and 9–10 and the tumbadora’s answers on 5–6 and 11–12. Small dots on both drums mark light finger taps.
-- **Columbia Para Bailar 2** uses **24 cells** for the tutorial’s quicker quinto strokes. The clicks fall on 1 and 13. Mute Guataca to hear the five tutorial parts. The section names show the video times. Playback queues the fast strokes ahead of the grid redraw so the instruments stay together when the section changes.
+- **Columbia Para Bailar 2** uses **24 cells** for the tutorial’s quicker quinto strokes. The clicks fall on 1 and 13. Chekere plays on cell 1 with a soft pickup on 23. Mute Chekere and Guataca to hear the five tutorial parts. The section names show the video times. The player queues fast strokes across measure and section changes. If the screen falls behind, the playhead jumps to the latest step so the music can keep its tempo.
 
 Set a section to **∞** to practise one phrase or mute Quinto to dance to the backing. Grids wider than 16 cells shrink to fit the available space down to a minimum cell size.
 
@@ -234,8 +234,8 @@ Dynamics control the **volume and visual intensity** of individual steps. The se
 
 | Level | Effect | Visual Hint |
 |-------|--------|-------------|
-| **Ghost** | Very quiet (30%) | Small, faded icon |
-| **Soft** | Quiet (60%) | Slightly smaller, slightly faded |
+| **Ghost** | Very quiet (30%) | Half-size icon in full color |
+| **Soft** | Quiet (60%) | Three-quarter-size icon in full color |
 | **Normal** | Default (100%) | Standard icon |
 | **Loud** | Loud (130%) | Larger icon with orange glow |
 | **Accent** | Strong (160%) | Largest icon with red glow |

@@ -231,7 +231,7 @@ export const Timeline = ({
       ${renderHeader()}
       ${renderMetadataSection()}
       <!-- Sections List -->
-      <div 
+      <div data-section-region="timeline"
         id="timeline-list"
         class="p-2 overflow-y-auto flex-1 space-y-1 custom-scrollbar"
       >

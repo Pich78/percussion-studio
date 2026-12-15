@@ -169,15 +169,14 @@ The `selectNextSection()` function handles section transitions:
 A section transition (including a single-section rhythm wrapping back to
 itself, as with "Eni So" at `repetitions: 1`) is **not** accompanied by a
 scheduler-issued render. The sequencer only emits ordered `transport` events;
-the renderer reconciles the structural change from the incoming section's first
-`sectionId` — rebuilding synchronously *before* that step's playhead is drawn.
+the renderer updates changed controls and score rows before drawing the
+incoming section's playhead in the next available frame.
 Consequences:
 
-- The outgoing section's last-step highlight always lives out its full
-  duration (this was not true historically: a same-instant render used to wipe
-  it — see `docs/requirements/playback-events.md`, §5).
+- The last visible highlight stays mounted until the incoming section is
+  ready to draw. The renderer can skip expired highlights under load.
 - Same-section repetition wraps never trigger a full rebuild; repetition
-  counters and live BPM reconcile via targeted updates on `step === 0`.
+  counters and live BPM reconcile on the first available frame of the measure.
 - Random repetitions (`randomRepetitions`) re-resolve their effective budget
   per wrap in state; the desktop 🎲 badge refreshes via a targeted update on
   the incoming repetition's first step.

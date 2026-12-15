@@ -20,13 +20,13 @@ export const mobileGridView = {
     setupEvents: setupMobileEvents,
 
     /** Handle transport stream updates (phase 'playing') */
-    onTransport({ phase, step, measure, rep }) {
+    onTransport({ phase, step, measure, rep, boundary }) {
         if (phase !== 'playing') return;
         updateVisualStep(step, measure);
-        scrollToMeasure(measure);
         const repEl = document.getElementById('header-rep-count');
         if (repEl && repEl.textContent !== String(rep)) repEl.textContent = rep;
-        if (step === 0) {
+        if (boundary) {
+            scrollToMeasure(measure);
             updateBpmUi();
             updateVolumeUi();
         }

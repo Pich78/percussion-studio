@@ -10,7 +10,7 @@
 import { DualModeLayout } from '../ui/mobile/dual-mode/layout.js';
 import { updateVisualStep, scrollToMeasure, updateBpmUi, updateVolumeUi } from '../ui/playheadUtils.js';
 import { setupMobileEvents } from '../events/mobileEvents.js';
-import { state, playback } from '../store.js';
+import { state } from '../store.js';
 
 export const mobileDualModeView = {
     id: 'mobile-dual-mode',
@@ -83,17 +83,17 @@ export const mobileDualModeView = {
     },
 
     /** Handle transport stream updates (phase 'playing') */
-    onTransport: ({ phase, step, measure, rep }) => {
+    onTransport: ({ phase, step, measure, rep, boundary }) => {
         if (phase !== 'playing') return;
         updateVisualStep(step, measure);
-        scrollToMeasure(measure);
 
-        if (step === 0) {
+        if (boundary) {
+            scrollToMeasure(measure);
             const repEl = document.getElementById('dual-mode-rep-count');
             const repElPortrait = document.getElementById('dual-mode-rep-count-portrait');
 
             const reps = state.toque?.sections?.find(s => s.id === state.activeSectionId)?.repetitions || 1;
-            const currentRep = playback.repetitionCounter || 1;
+            const currentRep = rep || 1;
             const repText = `${currentRep}/${reps}`;
 
             if (repEl) repEl.textContent = repText;

@@ -20,7 +20,7 @@ been pre-scheduled on the Web Audio timeline).
 >   playback clock speaks only in ordered `transport` facts.
 
 Because structural reconciliation happens *inside* the single ordered stream,
-"rebuild then draw playhead" is atomic by construction. There is nothing to
+"update section then draw playhead" is atomic by construction. There is nothing to
 race and no ordering invariant to maintain by hand.
 
 ## 2. Event schema
@@ -45,6 +45,7 @@ reach views.
 | Field                   | Type          | Meaning                                        |
 |-------------------------|---------------|------------------------------------------------|
 | `phase`                 | string        | `'playing'`                                    |
+| `time`                  | number        | Scheduled Web Audio time in seconds            |
 | `step`                  | number        | Step index within the measure (0-based)        |
 | `measure`               | number        | Measure index within the section (0-based)     |
 | `rep`                   | number        | Repetition counter (1-based)                   |
@@ -53,25 +54,21 @@ reach views.
 
 ## 3. Reconciliation rule
 
-The renderer keeps a `lastRenderedSectionId` cache:
+The renderer keeps the latest timed step for the next animation frame. A
+busy browser can skip outdated highlights while listeners still receive the
+ordered transport stream. When a batch includes step zero, the renderer sets
+`boundary` on the step it forwards to `onTransport`. This preserves the
+repetition, BPM, mixer and vertical scroll updates for that measure.
+Untimed previews and count-in chips update immediately. A user render
+clears any pending frame and synchronizes `lastRenderedSectionId`.
 
-- Every `render` event re-syncs the cache after repainting (user actions,
-  stop, rhythm load, boot all emit `render`).
-- On each `playing` transport fact: if `payload.sectionId` differs from the
-  cache, `renderApp()` runs **synchronously first**, then the payload is
-  forwarded to the active view's `onTransport()` so the playhead draws on the
-  fresh DOM. Otherwise the payload is forwarded directly.
-
-Implications:
-
-- **Genuine section transitions** rebuild at the first step of the *incoming*
-  section. The outgoing section's last-step highlight lives out its full
-  duration.
-- **Same-section repetition wraps** (e.g. "Eni So", one section with
-  `repetitions: 1`) never rebuild — they are visually identical to any
-  intermediate repetition boundary, which have always been render-free.
-- Views receive payloads only for phase `playing`; their contract is
-  documented in `js/views/viewManager.js` (`onTransport`).
+At a section change, `js/ui/playbackSection.js` compares the incoming layout
+in an inert template with the mounted page. It updates the marked
+`data-section-region` controls and the changed measure rows before the
+view draws the playhead. The grid viewport and equal rows stay mounted.
+New section-dependent controls outside the grid need a unique region name.
+A missing grid falls back to a full render. Same-section wraps skip this
+comparison entirely.
 
 ## 4. The binding rule
 
@@ -94,19 +91,23 @@ a defect: its value silently freezes until the next unrelated render.
 
 ### Fast grids and audio timing
 
-At 78 BPM with 12 cells per beat, each cell lasts about 64 ms. A section
-redraw can take longer than the normal 100 ms scheduling window. On Play
-the sequencer schedules audio before rendering. For cells shorter than
-100 ms it also queues decoded samples up to 450 ms ahead within the
-current measure. It never predicts a repeat, a measure transition or the
-next section. Emulated Batá strokes stay on the normal schedule.
+At 78 BPM with 12 cells per beat, each cell lasts about 64 ms. The
+scheduler checks every 25 ms and advances the transport up to 100 ms ahead.
+For shorter cells it also queues decoded samples on Web Audio's clock up
+to 900 ms ahead, with a limit of 64 steps per pass. Emulated Batá strokes
+stay on the regular schedule because they lack a single cancellable source.
 
-On each scheduler pass, matching sources are reused. The engine cancels
-unclaimed buffered sources after a tempo, score or mixer change. Pause and
-Stop clear the extra buffer. This leaves the transport position and the
-timing of visual updates on their usual schedule.
+The audio preview follows the transport's measure, repeat, tempo and section
+rules on a separate cursor. It isolates play-once flags and stops at the
+first unresolved random repeat decision. The transport chooses the random
+budget once on section entry. Each queued note is identified by its absolute
+time and track. The next pass reuses matching sources and cancels unclaimed
+ones after edits, tempo changes, mute or solo. Pause and Stop clear the
+preview and invalidate pending step timers.
 
-Between measure boundaries the playhead moves in place. The ruler tracks
+Between measure boundaries the playhead moves in place. Read scroll and
+cell dimensions before translating the bar to the current cell so the
+browser can batch the visual updates in one layout. The ruler tracks
 the highlighted cell with `data-current`. Ordinary steps must not rewrite
 class lists or replace DOM children, including unchanged repetition text.
 Both operations trigger a document-wide scan by the bundled Tailwind
@@ -149,3 +150,9 @@ Eni So for ≥2 cycles and asserts:
   Measure 2 / step 12 (`measure 1, step 11`);
 - zero full `#root` rebuilds occur during steady playback;
 - count-in chips tick via targeted updates when count-in is enabled.
+
+
+The Columbia para bailar 2 regressions in `tests/e2e/desktop.spec.js` and
+`tests/e2e/mobile-landscape.spec.js` cover a 600 ms jump in the audio clock,
+section and row retention, skipped frames, mixer and tempo changes, and
+the two mobile orientations.

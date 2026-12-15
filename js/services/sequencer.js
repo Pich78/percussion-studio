@@ -84,10 +84,10 @@ const getCountInBeatDuration = (bpm, subdivision) => {
     return stepDuration * subdivision;
 };
 
-// A grid redraw can outlast the normal 100 ms scheduling window. For
-// fast subdivisions, give Web Audio extra lead time within one measure.
-// The transport and section-selection logic still run at the usual horizon.
-const AUDIO_LOOKAHEAD = 0.45;
+// Keep decoded samples on Web Audio's clock through a slow layout, without
+// moving the transport (or committing a section choice) that far ahead.
+const AUDIO_LOOKAHEAD = 0.9;
+let transportGeneration = 0;
 let bufferedSteps = new Map();
 
 const cancelBufferedNotes = () => {
@@ -103,7 +103,7 @@ const cancelBufferedNotes = () => {
  * Unclaimed sources are cancelled after each pass (edits, mute, solo, BPM).
  */
 const scheduleStep = (measure, step, time, nextBuffer = null) => {
-    const pending = bufferedSteps.get(step);
+    const pending = bufferedSteps.get(time);
     const queued = nextBuffer && new Map();
 
     measure?.tracks.forEach((track, index) => {
@@ -113,7 +113,7 @@ const scheduleStep = (measure, step, time, nextBuffer = null) => {
         if (!stroke || stroke === ' ') return;
         const dynamic = track.dynamics?.[step] ?? '-';
         const note = pending?.get(track);
-        if (note && note.time === time && note.stroke === stroke &&
+        if (note && note.stroke === stroke &&
             note.instrument === instrument && note.dynamic === dynamic) {
             pending.delete(track);
             queued?.set(track, note);
@@ -122,10 +122,10 @@ const scheduleStep = (measure, step, time, nextBuffer = null) => {
         // Batá emulation has no single cancellable source.
         if (queued && !audioEngine.buffers[instrument]?.[stroke]) return;
         const source = audioEngine.playStroke(instrument, stroke, time, dynamic);
-        if (queued && source) queued.set(track, { source, time, instrument, stroke, dynamic });
+        if (queued && source) queued.set(track, { source, instrument, stroke, dynamic });
     });
 
-    if (queued?.size) nextBuffer.set(step, queued);
+    if (queued?.size) nextBuffer.set(time, queued);
 };
 
 /**
@@ -154,7 +154,7 @@ const SectionPlayState = Object.freeze({
  * @param {object} section - Section object
  * @returns {object} { type: string, repetitions: number }
  */
-const getSectionPlayState = (section) => {
+const getSectionPlayState = (section, resolveRandom = true) => {
     const playMode = section.playMode || 'loop';
     const reps = section.repetitions || 1;
     
@@ -178,7 +178,7 @@ const getSectionPlayState = (section) => {
     
     // Loop mode (default): use repetitions value
     if (section.randomRepetitions && reps > 1) {
-        return { type: SectionPlayState.LOOP, repetitions: Math.floor(Math.random() * reps) + 1, id: section.id };
+        return { type: SectionPlayState.LOOP, repetitions: resolveRandom ? Math.floor(Math.random() * reps) + 1 : null, id: section.id };
     }
     return { type: SectionPlayState.LOOP, repetitions: reps, id: section.id };
 };
@@ -198,7 +198,7 @@ const selectNextSection = (currentIndex, sections) => {
     // First pass: try to find next playable section
     while (attempts < length) {
         const checkSection = sections[searchIndex];
-        const playState = getSectionPlayState(checkSection);
+        const playState = getSectionPlayState(checkSection, false);
         
         if (playState.type !== SectionPlayState.SKIP && 
             playState.type !== SectionPlayState.PLAYED) {
@@ -225,7 +225,7 @@ const selectNextSection = (currentIndex, sections) => {
     attempts = 0;
     while (attempts < length) {
         const checkSection = sections[searchIndex];
-        const playState = getSectionPlayState(checkSection);
+        const playState = getSectionPlayState(checkSection, false);
         
         if (playState.type !== SectionPlayState.SKIP) {
             return { 
@@ -248,15 +248,15 @@ const selectNextSection = (currentIndex, sections) => {
 };
 
 /**
- * PURE FUNCTION: Compute the next step, handling measure/section transitions.
- * Does NOT mutate any state — returns a result object.
+ * Compute the next step. Only the supplied score's play-once flags may
+ * change. Preview uses private section records and never rolls random reps.
  * 
  * @param {object} toque - The current toque (rhythm) data
  * @param {object} pb - Snapshot of current playback state
  * @returns {object} Next state: { nextStep, nextMeasure, nextSectionId, nextBpm, 
  *                    nextRepetition, nextEffectiveRepetitions, sectionChanged, activeSec, tempoAccelerated }
  */
-const computeNextStep = (toque, pb) => {
+const computeNextStep = (toque, pb, preview = false) => {
     let sectionIndex = toque.sections.findIndex(s => s.id === pb.activeSectionId);
     if (sectionIndex === -1) sectionIndex = 0;
     let activeSec = toque.sections[sectionIndex];
@@ -272,7 +272,7 @@ const computeNextStep = (toque, pb) => {
 
     // Resolve effective repetitions if not yet set (first entry into section)
     if (nextEffectiveRepetitions == null) {
-        const playState = getSectionPlayState(activeSec);
+        const playState = getSectionPlayState(activeSec, !preview);
         nextEffectiveRepetitions = playState.repetitions;
     }
 
@@ -281,6 +281,8 @@ const computeNextStep = (toque, pb) => {
         nextMeasure += 1;
 
         if (nextMeasure >= activeSec.measures.length) {
+            // The first pass of a random section is certain, the wrap is not.
+            if (preview && nextEffectiveRepetitions == null) return null;
             // End of all measures - check repetitions against effective count
             // Adlib (-1) means infinite, always repeat
             if (nextEffectiveRepetitions === -1 || nextRepetition < nextEffectiveRepetitions) {
@@ -296,13 +298,13 @@ const computeNextStep = (toque, pb) => {
                 }
             } else {
                 // Next Section - check if current section was "play once"
-                const currentPlayState = getSectionPlayState(activeSec);
+                const currentPlayState = getSectionPlayState(activeSec, false);
                 if (currentPlayState.type === SectionPlayState.PLAY_ONCE) {
                     activeSec._playedOnce = true;
                 }
                 
                 // Use selectNextSection to find next playable section
-                const { nextIndex, nextSection, needsReset } = selectNextSection(sectionIndex, toque.sections);
+                const { nextSection } = selectNextSection(sectionIndex, toque.sections);
 
                 nextSectionId = nextSection.id;
                 nextRepetition = 1;
@@ -312,7 +314,7 @@ const computeNextStep = (toque, pb) => {
                 sectionChanged = true;
 
                 // Get play state for new section
-                const nextPlayState = getSectionPlayState(nextSection);
+                const nextPlayState = getSectionPlayState(nextSection, !preview);
                 nextEffectiveRepetitions = nextPlayState.repetitions;
 
                 if (!pb.userHasOverriddenBpm && nextSection.bpm !== undefined) {
@@ -331,25 +333,47 @@ const computeNextStep = (toque, pb) => {
     };
 };
 
-/**
- * Apply the computed step result to the mutable playback state.
- * Separated from computation to keep advanceStep pure.
- * @param {object} result - Output of computeNextStep()
- */
-const applyStepResult = (result) => {
-    playback.currentStep = result.nextStep;
-    playback.currentMeasureIndex = result.nextMeasure;
-    playback.currentPlayheadBpm = result.nextBpm;
-    playback.repetitionCounter = result.nextRepetition;
-    playback.effectiveRepetitions = result.nextEffectiveRepetitions;
-    commit('setCurrentStep', { step: result.nextStep });
+const advanceCursor = (cursor, result) => {
+    cursor.currentStep = result.nextStep;
+    cursor.currentMeasureIndex = result.nextMeasure;
+    cursor.currentPlayheadBpm = result.nextBpm;
+    cursor.repetitionCounter = result.nextRepetition;
+    cursor.effectiveRepetitions = result.nextEffectiveRepetitions;
+    cursor.activeSectionId = result.nextSectionId;
+};
 
-    if (result.sectionChanged) {
-        commit('setActiveSectionId', { id: result.nextSectionId });
-        playback.activeSectionId = result.nextSectionId;
-        playback.currentMeasureIndex = 0;
-        playback.effectiveRepetitions = null;
+const applyStepResult = (result) => {
+    advanceCursor(playback, result);
+    commit('setCurrentStep', { step: result.nextStep });
+    if (result.sectionChanged) commit('setActiveSectionId', { id: result.nextSectionId });
+};
+
+// Walk the same score and tempo rules as the transport. Time identifies a
+// buffered step even if a short loop visits the same track and cell twice.
+const bufferUpcomingAudio = (toque, section, now) => {
+    const nextBuffer = new Map();
+    const cursor = { ...playback };
+    let score = toque;
+    let time = cursor.nextNoteTime;
+    // Bound the work even for very short loops with compounding acceleration.
+    for (let i = 0; i < 64 && time < now + AUDIO_LOOKAHEAD; i++) {
+        const measure = section.measures[cursor.currentMeasureIndex];
+        scheduleStep(measure, cursor.currentStep, time, nextBuffer);
+        time += getStepDuration(cursor.currentPlayheadBpm, section.subdivision || 4);
+        if (time >= now + AUDIO_LOOKAHEAD) break;
+
+        if (score === toque && cursor.currentStep + 1 >= section.steps &&
+            cursor.currentMeasureIndex + 1 >= section.measures.length) {
+            // Share the tracks (used as note keys), isolate _playedOnce.
+            score = { sections: toque.sections.map(s => ({ ...s })) };
+        }
+        const result = computeNextStep(score, cursor, true);
+        if (!result) break;
+        advanceCursor(cursor, result);
+        section = result.activeSec;
     }
+    cancelBufferedNotes();
+    bufferedSteps = nextBuffer;
 };
 
 /**
@@ -374,32 +398,22 @@ const scheduler = () => {
         const stepDuration = getStepDuration(playback.currentPlayheadBpm, activeSec.subdivision || 4);
         scheduleStep(measure, playback.currentStep, playback.nextNoteTime);
 
-        // Queue visual update (will fire at approximately the right time)
-        // We use setTimeout here because visual updates don't need sample accuracy.
-        // The payload is a complete "transport fact": everything the UI needs to
-        // reconcile structure (sectionId) and update visuals (step/measure/rep).
-        // The scheduler NEVER emits 'render' — structural reconciliation on
-        // section transitions is owned by the renderer (see the 'transport'
-        // subscriber in js/ui/renderer.js and docs/requirements/playback-events.md).
-        const stepToShow = playback.currentStep;
-        const measureToShow = playback.currentMeasureIndex;
-        const repToShow = playback.repetitionCounter;
-        const sectionIdToShow = activeSec.id;
-        const effectiveRepsToShow = playback.effectiveRepetitions;
-        const timeUntilNote = (playback.nextNoteTime - currentTime) * 1000;
-
+        // Publish ordered facts. The renderer decides which frames to paint.
+        const generation = transportGeneration;
+        const fact = {
+            phase: 'playing',
+            time: playback.nextNoteTime,
+            step: playback.currentStep,
+            measure: playback.currentMeasureIndex,
+            rep: playback.repetitionCounter,
+            sectionId: activeSec.id,
+            effectiveRepetitions: playback.effectiveRepetitions
+        };
         setTimeout(() => {
-            if (state.isPlaying) {
-                eventBus.emit('transport', {
-                    phase: 'playing',
-                    step: stepToShow,
-                    measure: measureToShow,
-                    rep: repToShow,
-                    sectionId: sectionIdToShow,
-                    effectiveRepetitions: effectiveRepsToShow
-                });
+            if (state.isPlaying && generation === transportGeneration) {
+                eventBus.emit('transport', fact);
             }
-        }, Math.max(0, timeUntilNote));
+        }, Math.max(0, (fact.time - currentTime) * 1000));
 
         // Advance to next step (pure computation + apply)
         const result = computeNextStep(currentToque, playback);
@@ -410,18 +424,9 @@ const scheduler = () => {
         playback.nextNoteTime += stepDuration;
     }
 
-    // Do not predict repeats, transitions or random play modes.
     const duration = getStepDuration(playback.currentPlayheadBpm, activeSec.subdivision || 4);
     if (duration < SCHEDULE_AHEAD_TIME) {
-        const nextBuffer = new Map();
-        const measure = activeSec.measures[playback.currentMeasureIndex];
-        let time = playback.nextNoteTime;
-        for (let step = playback.currentStep; step < activeSec.steps && time < currentTime + AUDIO_LOOKAHEAD; step++) {
-            scheduleStep(measure, step, time, nextBuffer);
-            time += duration;
-        }
-        cancelBufferedNotes();
-        bufferedSteps = nextBuffer;
+        bufferUpcomingAudio(currentToque, activeSec, currentTime);
     } else if (bufferedSteps.size) {
         cancelBufferedNotes();
     }
@@ -433,6 +438,7 @@ const scheduler = () => {
  * Stop playback and reset state
  */
 export const stopPlayback = () => {
+    transportGeneration++;
     cancelBufferedNotes();
     clearTimeout(playback.timeoutId);
     playback.timeoutId = null;
@@ -470,6 +476,7 @@ export const stopPlayback = () => {
 export const togglePlay = () => {
     if (state.isPlaying) {
         // Pause
+        transportGeneration++;
         cancelBufferedNotes();
         commit('setPlaying', { isPlaying: false });
         playback.isCountingIn = false;

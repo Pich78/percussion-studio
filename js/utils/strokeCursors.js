@@ -96,10 +96,9 @@ export const getCursorForStroke = (strokeType, dynamicType = '-') => {
     if (!svgText) return 'pointer';
 
     let scale = 1;
-    let opacity = 1;
 
-    if (dynamicType === 'g') { scale = 0.5; opacity = 0.4; }
-    else if (dynamicType === 's') { scale = 0.75; opacity = 0.7; }
+    if (dynamicType === 'g') { scale = 0.5; }
+    else if (dynamicType === 's') { scale = 0.75; }
     else if (dynamicType === 'l') { scale = 1.25; }
     else if (dynamicType === 'a') { scale = 1.4; }
 
@@ -138,8 +137,6 @@ export const getCursorForStroke = (strokeType, dynamicType = '-') => {
             `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">` +
             innerContent +
             `</svg></g></svg>`;
-    } else if (opacity < 1) {
-        modifiedSvg = svgText.replace(/<svg/, `<svg width="${size}" height="${size}" opacity="${opacity}"`);
     } else {
         modifiedSvg = svgText.replace(/<svg/, `<svg width="${size}" height="${size}"`);
     }

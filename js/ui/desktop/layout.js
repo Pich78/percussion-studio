@@ -1,3 +1,8 @@
+/**
+ * js/ui/desktop/layout.js
+ * Compose the desktop editor layout.
+ */
+
 import { state, playback } from '../../store.js';
 import { getActiveSection, getPaletteFromInstruments } from '../../store/stateSelectors.js';
 import { Timeline } from '../../components/timeline.js';
@@ -20,7 +25,7 @@ const renderHeader = () => {
   const activeSection = getActiveSection(state) || state.toque.sections[0];
 
   return `
-    <header class="h-16 px-4 border-b border-gray-800 flex justify-between items-center bg-gray-950 flex-shrink-0 z-40 gap-4">
+    <header data-section-region="header" class="h-16 px-4 border-b border-gray-800 flex justify-between items-center bg-gray-950 flex-shrink-0 z-40 gap-4">
       <div class="flex items-center gap-4 flex-1 min-w-0">
         <div class="relative">
           <button data-action="toggle-menu" class="text-gray-400 hover:text-white p-2 rounded-md hover:bg-gray-800 transition-colors ${state.uiState.isMenuOpen ? 'bg-gray-800 text-white' : ''}">

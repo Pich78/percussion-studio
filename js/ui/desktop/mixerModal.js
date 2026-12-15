@@ -62,7 +62,7 @@ export const renderMixerModal = (activeSection) => {
   }).join('');
 
   return `
-    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+    <div data-section-region="mixer" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
          data-action="close-mixer-bg">
       <div class="bg-gray-900 border border-gray-700 rounded-xl shadow-2xl w-96 max-w-full flex flex-col gap-4 p-5 max-h-[80vh] overflow-y-auto custom-scrollbar">
         <div class="flex justify-between items-center pb-2 border-b border-gray-800">

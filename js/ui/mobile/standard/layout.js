@@ -1,3 +1,8 @@
+/**
+ * js/ui/mobile/standard/layout.js
+ * Compose the classic mobile grid layout.
+ */
+
 import { state, playback } from '../../../store.js';
 import { getActiveSection } from '../../../store/stateSelectors.js';
 import { Timeline } from '../../../components/timeline.js';
@@ -22,7 +27,7 @@ const renderHeader = (activeSection) => {
   const hasMutipleSections = totalSections > 1;
 
   return `
-      <header class="h-14 px-2 border-b border-gray-800 flex justify-between items-center bg-gray-950 flex-shrink-0 z-40 gap-2">
+      <header data-section-region="header" class="h-14 px-2 border-b border-gray-800 flex justify-between items-center bg-gray-950 flex-shrink-0 z-40 gap-2">
         <!-- Left: Menu -->
         <div class="flex items-center flex-shrink-0">
             <button data-action="toggle-menu" class="text-gray-400 hover:text-white p-1.5 rounded-md hover:bg-gray-800 transition-colors ${state.uiState.isMenuOpen ? 'bg-gray-800 text-white' : ''}">

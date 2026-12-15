@@ -279,7 +279,7 @@ for (const [rhythm, kit] of [
     ['columbia_a_shalogun', ['CAT', 'CHE', 'CON', 'GUA', 'QTO', 'TUM']],
     ['soy_rumbata', ['ALT', 'CAT', 'CHE', 'CON', 'GUA', 'QTO', 'TUM']],
     ['columbia_para_bailar', ['CAT', 'CHE', 'CON', 'GUA', 'QTO', 'TUM']],
-    ['columbia_para_bailar_2', ['CAT', 'CLV', 'CON', 'GUA', 'QTO', 'TUM']],
+    ['columbia_para_bailar_2', ['CAT', 'CHE', 'CLV', 'CON', 'GUA', 'QTO', 'TUM']],
 ]) {
     test(`${rhythm} resolves every scored stroke to a decoded one-shot`, async ({ page }) => {
         await page.goto(`/desktop.html?rhythm=Rumba/Columbia/${rhythm}`);
@@ -365,6 +365,10 @@ test('Columbia para bailar 2 preserves the tutorial quinto between the guataca s
             meters: [...new Set(sections.map(s => [s.steps, s.subdivision].join('-')))],
             seconds: sections.reduce((sum, s) => sum + s.measures.length * s.repetitions *
                 s.steps * 60 / (s.subdivision * globalBpm), 0),
+            order: [...new Set(measures.map(m => m.tracks.map(t => t.instrument).join(' ')))],
+            shekere: unique('CHE'),
+            shekereDynamics: [...new Set(measures.map(m =>
+                m.tracks.find(t => t.instrument === 'CHE').dynamics.join('')))],
             guataca: unique('GUA'), clave: unique('CLV'), cata: unique('CAT'),
             strokes: quinto.filter(c => c !== ' ').length,
             betweenSteps: quinto.filter((c, i) => i % 2 && c !== ' ').length,
@@ -374,6 +378,9 @@ test('Columbia para bailar 2 preserves the tutorial quinto between the guataca s
     expect(score.measures).toBe(25);
     expect(score.meters).toEqual(['24-12']);
     expect(score.seconds).toBeCloseTo(38.46);
+    expect(score.order).toEqual(['CLV CHE CAT GUA TUM CON QTO']);
+    expect(score.shekere).toEqual(['A' + '-'.repeat(21) + 'A-']);
+    expect(score.shekereDynamics).toEqual(['-'.repeat(22) + 's-']);
     expect(score.clave).toEqual(['C---C-----C---C---C-----']);
     expect(score.cata).toEqual(['F---T-L---T-L-T---F-----']);
     expect(score.guataca).toEqual(['G---G---K-G---G---G---K-']);
@@ -384,22 +391,30 @@ test('Columbia para bailar 2 preserves the tutorial quinto between the guataca s
     await expect(page.locator('[data-step-marker="23"]').first()).toBeInViewport({ ratio: 1 });
 });
 
-test('Columbia para bailar 2 keeps all six tracks bright when the selected stroke is incompatible', async ({ page }) => {
+test('Columbia para bailar 2 keeps all seven tracks bright when the selected stroke is incompatible', async ({ page }) => {
     await page.goto('/desktop.html?rhythm=Rumba/Columbia/columbia_para_bailar_2');
     await expect(page.locator('#grid-container')).toBeVisible();
 
     const cells = page.locator('[data-role="tubs-cell"][data-measure-index="0"][data-step-index="0"]');
-    const cata = cells.nth(3);
+    const cata = cells.nth(2);
     await expect(cata).toHaveClass(/stroke-invalid/);
     await expect(cata).toHaveAttribute('title', 'Stroke not allowed for this instrument');
     expect(await cells.evaluateAll(items => items.map(cell => getComputedStyle(cell).opacity)))
-        .toEqual(Array(6).fill('1'));
+        .toEqual(Array(7).fill('1'));
 
-    const mute = page.locator('[data-action="toggle-mute"][data-track-index="3"]').first();
+    const rows = page.locator('.measure-container').first().locator('.group');
+    const brightness = await rows.evaluateAll(items => items.map(row => {
+        const icons = row.querySelectorAll('.cell-symbol-img');
+        return getComputedStyle(row).opacity === '1' && icons.length > 0 &&
+            Array.from(icons).every(icon => getComputedStyle(icon).opacity === '1');
+    }));
+    expect(brightness).toEqual(Array(7).fill(true));
+
+    const mute = page.locator('[data-action="toggle-mute"][data-track-index="2"]').first();
     await mute.click();
     await expect(mute).toHaveClass(/line-through/);
     const row = page.locator('.measure-container .group').filter({
-        has: page.locator('[data-action="toggle-mute"][data-track-index="3"]'),
+        has: page.locator('[data-action="toggle-mute"][data-track-index="2"]'),
     }).first();
     await expect(row).toHaveCSS('opacity', '0.5');
 });
@@ -429,16 +444,20 @@ test('Columbia para bailar 2 advances the playhead without triggering a full sty
             subtree: true, childList: true, attributes: true, attributeFilter: ['class'],
         });
         step(1);
-        step(2);
+        step(22); // Shekere pickup
         const mutations = observer.takeRecords().length;
         observer.disconnect();
-        return { advanced: left() > before, mutations };
+        const pickup = document.querySelector(
+            '[data-role="tubs-cell"][data-track-index="1"][data-step-index="22"]'
+        );
+        return { advanced: left() > before, offset: left() - pickup.getBoundingClientRect().left, mutations };
     });
     expect(result.advanced).toBe(true);
+    expect(Math.abs(result.offset)).toBeLessThan(1);
     expect(result.mutations).toBe(0);
 });
 
-test('Columbia para bailar 2 queues all six voices across the opening redraw and cancels future hits', async ({ page }) => {
+test('Columbia para bailar 2 queues all seven voices across the opening redraw and cancels future hits', async ({ page }) => {
     await page.goto('/desktop.html?rhythm=Rumba/Columbia/columbia_para_bailar');
     await expect(page.locator('#grid-container')).toBeVisible();
     await page.evaluate(async () => {
@@ -481,7 +500,7 @@ test('Columbia para bailar 2 queues all six voices across the opening redraw and
             Object.assign(proto, { start, stop });
         }
     });
-    expect(result.voices).toEqual(['CAT', 'CLV', 'CON', 'GUA', 'QTO', 'TUM']);
+    expect(result.voices).toEqual(['CAT', 'CHE', 'CLV', 'CON', 'GUA', 'QTO', 'TUM']);
     expect(result.delay).toBeCloseTo(4 * 60 / (78 * 12), 4);
     expect(result.cancelled).toBe(true);
 });
@@ -524,4 +543,137 @@ test('Taíta repeats the catá figure with one flam cell each on steps 1 and 10'
     });
     expect(figures).toEqual(['F-TL-TLT-F--']);
     await expect(page.locator('#grid-container img[src*="/cata_flam.svg"]').first()).toBeVisible();
+});
+
+test('Columbia para bailar 2 keeps the third measure on time through a blocked UI', async ({ page }) => {
+    await page.goto('/desktop.html?rhythm=Rumba/Columbia/columbia_para_bailar_2');
+    await expect(page.locator('#grid-container')).toBeVisible();
+    await page.evaluate(async () => {
+        window.study = {
+            ...await import('/js/store.js'),
+            ...await import('/js/services/audioEngine.js'),
+            ...await import('/js/services/sequencer.js'),
+        };
+    });
+    await page.evaluate(() => {
+        const { playback, state, audioEngine, togglePlay, stopPlayback } = window.study;
+        // Resume four cells before Respuesta. Jump the audio clock 600 ms
+        // between scheduler passes to simulate a busy browser deterministically.
+        playback.currentMeasureIndex = 1;
+        playback.currentStep = 20;
+        const notes = [];
+        let now = 0;
+        audioEngine.getCurrentTime = () => now;
+        audioEngine.playStroke = (instrument, stroke, time) => {
+            const note = { instrument, time, scheduled: now };
+            notes.push(note);
+            return { stop() { note.cancelled = true; } };
+        };
+        togglePlay();
+        const grid = document.getElementById('tubs-scroll-container');
+        const row = grid.querySelector('.track-name-mute');
+        const before = state.activeSectionId;
+        now = 0.6;
+        window.checkPlayback = () => {
+            const numerator = 78 * 12;
+            const played = notes.filter(n => n.time < now && !n.cancelled);
+            const expected = state.toque.sections.slice(0, 2).flatMap((section, index) =>
+                section.measures[index ? 0 : 1].tracks.flatMap(track =>
+                    track.strokes.flatMap((stroke, step) => {
+                        const offset = index ? 4 + step : step - 20;
+                        return offset >= 0 && 0.05 + offset * 60 / numerator < now && stroke !== ' '
+                            ? [track.instrument + ':' + offset] : [];
+                    })
+                )
+            );
+            const result = {
+                initialSection: before === state.toque.sections[0].id,
+                late: played.filter(n => n.time < n.scheduled),
+                actual: played.map(n => n.instrument + ':' + Math.round((n.time - 0.05) * numerator / 60)).sort(),
+                expected: expected.sort(),
+                retained: grid.isConnected && row.isConnected,
+            };
+            stopPlayback();
+            return result;
+        };
+    });
+    await expect(page.locator('.measure-container')).toHaveCount(3);
+    await expect(page.locator('header')).toContainText('Respuesta');
+    await expect(page.locator('.playhead-indicator')).toBeVisible();
+    const result = await page.evaluate(() => window.checkPlayback());
+    expect(result.initialSection).toBe(true);
+    expect(result.late).toEqual([]);
+    expect(result.actual).toEqual(result.expected);
+    expect(result.retained).toBe(true);
+});
+
+test('Columbia para bailar 2 discards stale paints but keeps measure updates', async ({ page }) => {
+    await page.goto('/desktop.html?rhythm=Rumba/Columbia/columbia_para_bailar_2');
+    await expect(page.locator('#grid-container')).toBeVisible();
+    const paints = await page.evaluate(async () => {
+        const { state, commit } = await import('/js/store.js');
+        const { viewManager } = await import('/js/views/viewManager.js');
+        const { eventBus } = await import('/js/services/eventBus.js');
+        const view = viewManager.getActiveView();
+        const frames = [];
+        view.onTransport = ({ step, boundary }) => frames.push({ step, boundary });
+        commit('setPlaying', { isPlaying: true });
+        for (const step of [0, 1, 2, 3]) {
+            eventBus.emit('transport', {
+                phase: 'playing', step, time: step / 15.6, measure: 1,
+                rep: 1, sectionId: state.activeSectionId,
+            });
+        }
+        await new Promise(requestAnimationFrame);
+        return frames;
+    });
+    expect(paints).toEqual([{ step: 3, boundary: true }]);
+});
+
+test('Columbia para bailar 2 rechecks tempo and mute without committing future play modes', async ({ page }) => {
+    await page.goto('/desktop.html?rhythm=Rumba/Columbia/columbia_para_bailar_2');
+    await expect(page.locator('#grid-container')).toBeVisible();
+    await page.evaluate(async () => {
+        window.study = {
+            ...await import('/js/store.js'),
+            ...await import('/js/services/audioEngine.js'),
+            ...await import('/js/services/sequencer.js'),
+            ...await import('/js/actions/mixerActions.js'),
+        };
+    });
+    await page.evaluate(() => {
+        const { state, playback, audioEngine, togglePlay, setMixMuted, setPlaybackBpm } = window.study;
+        const [opening, skipped, next] = state.toque.sections;
+        opening.playMode = 'once';
+        skipped.skip = true;
+        next.randomRepetitions = true;
+        next.repetitions = 4;
+        playback.currentMeasureIndex = 1;
+        playback.currentStep = 20;
+        const notes = [];
+        audioEngine.getCurrentTime = () => 0;
+        audioEngine.playStroke = (instrument, stroke, time) => {
+            const note = { instrument, time };
+            notes.push(note);
+            return { stop() { note.cancelled = true; } };
+        };
+        togglePlay();
+        const pickup = notes.find(n => n.instrument === 'CHE' && n.time > 0.25);
+        setMixMuted('CHE', true);
+        setPlaybackBpm(100);
+        window.checkQueue = () => ({
+            cancelled: pickup?.cancelled,
+            active: notes.filter(n => !n.cancelled && n.instrument === 'CLV').map(n => n.time),
+            playedOnce: !!opening._playedOnce,
+            budget: playback.effectiveRepetitions,
+        });
+    });
+    await expect.poll(() => page.evaluate(() => window.checkQueue().cancelled)).toBe(true);
+    const queue = await page.evaluate(() => window.checkQueue());
+    expect(queue.playedOnce).toBe(false);
+    expect(queue.budget).toBe(1);
+    // Cell 21 is committed. The other three cells now run at 100 BPM.
+    expect(queue.active[0]).toBeCloseTo(0.05 + 60 / (78 * 12) + 3 * 60 / (100 * 12), 5);
+    await page.evaluate(() => window.study.togglePlay());
+    expect(await page.evaluate(() => window.checkQueue().active)).toEqual([]);
 });

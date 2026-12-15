@@ -30,14 +30,28 @@ test('Columbia para bailar 2 shows the entire 24-cell cycle in landscape', async
     await expect(page.locator('[data-step-marker="23"]').first()).toBeInViewport({ ratio: 1 });
 });
 
-test('Columbia para bailar 2 keeps all six tracks bright during landscape playback', async ({ page }) => {
+test('Columbia para bailar 2 keeps all seven tracks bright during landscape playback', async ({ page }) => {
     await page.goto('/mobile.html?rhythm=Rumba/Columbia/columbia_para_bailar_2');
     await expect(page.locator('#dual-mode-landscape-header')).toBeVisible();
     await page.locator('[data-action="toggle-play"]:visible').first().click();
     await expect(page.locator('.playhead-indicator')).toBeVisible();
-    const cells = page.locator('[data-role="tubs-cell"][data-measure-index="0"][data-step-index="0"]');
-    expect(await cells.evaluateAll(items => items.map(cell => getComputedStyle(cell).opacity)))
-        .toEqual(Array(6).fill('1'));
+    // Read the live grid in one browser task so a section change cannot detach the cells.
+    const grid = await page.evaluate(() => {
+        const measure = document.querySelector('.measure-container[data-measure-index="0"]');
+        const names = measure.querySelectorAll('.track-name-mute');
+        const cells = measure.querySelectorAll('[data-role="tubs-cell"][data-step-index="0"]');
+        return {
+            order: Array.from(names, el => el.textContent.trim()),
+            opacity: Array.from(cells, cell => getComputedStyle(cell).opacity),
+            rowOpacity: Array.from(names, el => getComputedStyle(el.closest('.group')).opacity),
+            iconOpacity: [...new Set(Array.from(measure.querySelectorAll('.cell-symbol-img'),
+                icon => getComputedStyle(icon).opacity))],
+        };
+    });
+    expect(grid.order).toEqual(['Clave', 'Chekere', 'Cata', 'Guataca', 'Tumbadora', 'Conga', 'Quinto']);
+    expect(grid.opacity).toEqual(Array(7).fill('1'));
+    expect(grid.rowOpacity).toEqual(Array(7).fill('1'));
+    expect(grid.iconOpacity).toEqual(['1']);
 });
 
 test('landscape header rhythm name opens the browser in one step', async ({ page }) => {
@@ -106,4 +120,28 @@ test('swipe on the landscape header navigates to the next section', async ({ pag
     });
 
     await expect.poll(activeSectionId).not.toBe(before);
+});
+
+test('Columbia para bailar 2 updates both orientations without replacing the playing grid', async ({ page }) => {
+    await page.goto('/mobile.html?rhythm=Rumba/Columbia/columbia_para_bailar_2');
+    await expect(page.locator('#dual-mode-landscape-header')).toBeVisible();
+    await page.evaluate(async () => {
+        window.study = {
+            ...await import('/js/store.js'),
+            ...await import('/js/services/audioEngine.js'),
+            ...await import('/js/services/sequencer.js'),
+        };
+    });
+    await page.evaluate(() => {
+        const { playback, togglePlay } = window.study;
+        playback.currentMeasureIndex = 1;
+        playback.currentStep = 20;
+        togglePlay();
+        window.playingGrid = document.getElementById('tubs-scroll-container');
+    });
+    await expect(page.locator('#dual-mode-landscape-header')).toContainText('Respuesta');
+    await expect(page.locator('.measure-container')).toHaveCount(3);
+    await expect(page.locator('.playhead-indicator')).toBeVisible();
+    await expect(page.locator('#dual-mode-rep-count-portrait').locator('xpath=../..')).toContainText('Respuesta');
+    expect(await page.evaluate(() => window.playingGrid.isConnected)).toBe(true);
 });

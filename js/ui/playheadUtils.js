@@ -51,19 +51,23 @@ export const updateVisualStep = (step, measureIndex = 0) => {
     const topOffset = firstContainerRect.top - measureRect.top;
     const totalHeight = (lastContainerRect.bottom - firstContainerRect.top);
 
+    // Finish reading scroll dimensions before moving the bar and ruler
+    // highlight, so the browser can paint both without an extra layout.
+    autoScrollGrid(step);
+
     // The bundled Tailwind runtime scans every class on any child-list or
     // class mutation. Keep the playhead mounted and only move it on each tick.
     let playhead = document.querySelector('.playhead-indicator');
     if (!playhead) {
         playhead = document.createElement('div');
-        playhead.className = 'playhead-indicator absolute pointer-events-none z-30';
+        playhead.className = 'playhead-indicator absolute left-0 pointer-events-none z-30';
         playhead.innerHTML = '<div class="w-full h-full bg-white/25 ring-2 ring-inset ring-white rounded-sm shadow-[0_0_15px_rgba(255,255,255,0.6)]"></div>';
     }
     if (playhead.parentElement !== measureContainer) {
         measureContainer.style.position = 'relative';
         measureContainer.appendChild(playhead);
     }
-    playhead.style.left = `${targetRect.left - measureRect.left}px`;
+    playhead.style.transform = `translateX(${targetRect.left - measureRect.left}px)`;
     playhead.style.top = `${topOffset}px`;
     playhead.style.width = `${targetRect.width}px`;
     playhead.style.height = `${totalHeight}px`;
@@ -71,7 +75,6 @@ export const updateVisualStep = (step, measureIndex = 0) => {
     // Move the highlight without rewriting every ruler label on the page.
     document.querySelector('[data-step-marker][data-current]')?.removeAttribute('data-current');
     measureContainer.querySelector(`[data-step-marker="${step}"]`)?.setAttribute('data-current', 'true');
-    autoScrollGrid(step);
 };
 
 /**
@@ -83,7 +86,8 @@ export const scrollToMeasure = (measureIndex) => {
     if (!scrollContainer) return;
 
     setTimeout(() => {
-        const measureElement = document.querySelector(`[data-measure-index="${measureIndex}"]`);
+        if (!scrollContainer.isConnected) return;
+        const measureElement = scrollContainer.querySelector(`.measure-container[data-measure-index="${measureIndex}"]`);
         if (!measureElement) return;
 
         // Check if measure is already visible
@@ -134,7 +138,7 @@ export const updateBpmUi = () => {
     const portraitThumb = document.getElementById('portrait-bpm-thumb');
     const portraitLabel = document.getElementById('portrait-bpm-label');
     if (portraitFill) portraitFill.style.width = pct + '%';
-    if (portraitThumb) portraitThumb.style.left = 'calc(' + pct + '% - ' + (portraitThumb.offsetWidth / 2) + 'px)';
+    if (portraitThumb) portraitThumb.style.left = `calc(${pct}% - 8px)`;
     if (portraitLabel) portraitLabel.innerHTML = bpmText + ' <span class="text-[10px]">bpm</span>';
 
     // BPM text displays
@@ -172,6 +176,7 @@ export const updateVolumeUi = () => {
     const tracks = activeSection.measures[0]?.tracks || [];
     if (tracks.length === 0) return;
 
+    const containers = document.querySelectorAll('.group\\/vol');
     tracks.forEach((track, tIdx) => {
         const vol = getMixVolume(state, track.instrument);
         const muted = isInstrumentMuted(state, track.instrument);
@@ -184,7 +189,6 @@ export const updateVolumeUi = () => {
         if (rangeInput) rangeInput.value = vol;
 
         // .group/vol slider visuals (desktop mixer, mobile mixer modal, etc.)
-        const containers = document.querySelectorAll(`.group\\/vol`);
         containers.forEach(container => {
             // Only update the container that hosts the matching track's input.
             const input = container.querySelector('input[data-action="update-volume"]');
@@ -195,14 +199,14 @@ export const updateVolumeUi = () => {
             const percentLabel = container.querySelector('span[class*="font-medium"]');
             if (fillBar) fillBar.style.width = pct + '%';
             if (handle) handle.style.left = 'calc(' + pct + '% - ' + (handle.offsetWidth / 2) + 'px)';
-            if (percentLabel) percentLabel.textContent = pct + '%';
+            if (percentLabel && percentLabel.textContent !== pct + '%') percentLabel.textContent = pct + '%';
         });
 
         // Portrait dual-mode volume slider (portrait.js) — direct id lookup
         const portraitFill = document.getElementById(`portrait-vol-fill-${tIdx}`);
         const portraitThumb = document.getElementById(`portrait-vol-thumb-${tIdx}`);
         if (portraitFill) portraitFill.style.width = pct + '%';
-        if (portraitThumb) portraitThumb.style.left = 'calc(' + pct + '% - ' + (portraitThumb.offsetWidth / 2) + 'px)';
+        if (portraitThumb) portraitThumb.style.left = `calc(${pct}% - 8px)`;
 
         // Mute button visual state (mixerModal.js etc.)
         // Exclude track-name-mute buttons (grid instrument names, desktop +
@@ -210,7 +214,7 @@ export const updateVolumeUi = () => {
         const muteBtn = document.querySelector(
             `button[data-action="toggle-mute"][data-track-index="${tIdx}"][data-measure-index="0"]:not(.track-name-mute)`
         );
-        if (muteBtn) {
+        if (muteBtn && muteBtn.title !== (muted ? 'Unmute' : 'Mute')) {
             if (muted) {
                 muteBtn.classList.add('bg-red-900/30', 'text-red-500', 'border-red-900/50');
                 muteBtn.classList.remove('bg-gray-800', 'text-gray-400', 'border-gray-700', 'hover:text-gray-200');

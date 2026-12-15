@@ -1,10 +1,16 @@
+/**
+ * js/components/controls.js
+ *
+ * Render the desktop stroke and dynamics palettes.
+ */
+
 import { STROKE_PALETTE } from '../constants.js';
 import { TrashIcon } from '../icons/trashIcon.js';
 import { DynamicType } from '../types.js';
 
 const DYNAMIC_OPTIONS = [
-  { type: DynamicType.Ghost, label: 'Ghost', iconClass: 'scale-50 opacity-40', style: '' },
-  { type: DynamicType.Soft, label: 'Soft', iconClass: 'scale-75 opacity-70', style: '' },
+  { type: DynamicType.Ghost, label: 'Ghost', iconClass: 'scale-50', style: '' },
+  { type: DynamicType.Soft, label: 'Soft', iconClass: 'scale-75', style: '' },
   { type: DynamicType.Normal, label: 'Normal', iconClass: '', style: '' },
   { type: DynamicType.Loud, label: 'Loud', iconClass: 'scale-[1.2] text-orange-400 brightness-110', style: 'box-shadow: 0 0 10px 2px rgba(251,146,60,0.8);' },
   { type: DynamicType.Accent, label: 'Accent', iconClass: 'scale-[1.4] text-red-500 brightness-125', style: 'box-shadow: 0 0 12px 3px rgba(239,68,68,0.9);' }

@@ -35,12 +35,18 @@ land on cells 17 and 19.
 | Conga | [2:55](https://www.youtube.com/watch?v=VaDR2UJ0FHM&t=175s) | Slaps around 6–7, open pair on 9–10 and changing quieter strokes |
 | Quinto | [3:35](https://www.youtube.com/watch?v=VaDR2UJ0FHM&t=215s) | Open tones and slaps, from even pulses to rapid doubles |
 
-**Guataca** is an added practice part. It uses the seven strikes from
-the first study on 1, 3, 5, 6, 8, 10 and 12, mixed softly. Mute it to
-hear the tutorial's five-part instrumentation.
+The grid and mixer show **Clave, Chekere, Cata, Guataca, Tumbadora,
+Conga, Quinto** in that order. The two added practice parts repeat in
+every measure.
+
+- **Shekere** (Chekere in the app) plays a normal stroke on cell **1**
+  and a soft pickup on cell **23** of the 24-cell grid.
+- **Guataca** plays softly on steps 1, 3, 5, 6, 8, 10 and 12.
+
+Mute Chekere and Guataca to hear the five tutorial parts.
 
 The hit times are quantized to the grid. The quiet conga contacts and
 the open/slap choices in the fastest quinto runs are estimates. The
-sound kit uses the Shalogún quinto and catá, the Columbín hand drums
-and guataca, and the cp.guaguanco clave. The video supplies the rhythm
+sound kit uses the Shalogún quinto and catá, the Columbín hand drums,
+shekere and guataca, and the cp.guaguanco clave. The video supplies the rhythm
 only.

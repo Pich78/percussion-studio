@@ -1,5 +1,5 @@
 {
-  "version": "2391712f6f69073bf90a894ae9b5e7142cfb5ce213a13e0b86736f8b697ca693",
+  "version": "cddeba87300f6d91d4d7a18aa042b1c146a3282f84df432511bed9a5efeef2f1",
   "assets": [
     {
       "path": "data/assets/icons/bass.svg",
@@ -403,8 +403,8 @@
     },
     {
       "path": "data/rhythms/Rumba/Columbia/columbia_para_bailar_2.yaml",
-      "hash": "7ae896567a938a4b3a964fe3381dec5e08b1255a64738ca3650a44b91309df81",
-      "size": 9240
+      "hash": "b641bcf4733474d4ec50d63abaa55e81829580f549dea903a6dfd1205c614638",
+      "size": 9412
     },
     {
       "path": "data/rhythms/Rumba/Columbia/soy_rumbata.yaml",
@@ -798,23 +798,23 @@
     },
     {
       "path": "docs/user-guide-desktop-en.md",
-      "hash": "780dcd0131dd617bfc1169ab98f950b6d28b9a019baa283b63e4a8973aae0934",
-      "size": 17196
+      "hash": "97a1050254cf679676fac017a96ce4014fce77b463349ab89b23d31232fcf093",
+      "size": 17323
     },
     {
       "path": "docs/user-guide-desktop-it.md",
-      "hash": "18c3fdda6201c0fccb184e39b63ec7a64ba8a42f1c0a846266597070cbc426de",
-      "size": 18958
+      "hash": "35603a9efdc5f6cc3fcf30f4478a2e324a4527409f2c9b1b831a0da1391e92d8",
+      "size": 19129
     },
     {
       "path": "docs/user-guide-mobile-en.md",
-      "hash": "678ac4d4d3caf9edbb58b643ea4cdfa6e6fb66694f9049c0a6b25d8a721cfdea",
-      "size": 14023
+      "hash": "0cc7d5f4aee3da573569b637abb6cc6e3c701f2a38ea5907ddccfc2638256507",
+      "size": 14170
     },
     {
       "path": "docs/user-guide-mobile-it.md",
-      "hash": "89a227e0495d748f34eda9de6dde5049fa1fb73d38712251d481034e6b5a2711",
-      "size": 15554
+      "hash": "7a028718dbc06672ac3e62113c4eb55dfe4749c96c994933f18ea088e7bc8127",
+      "size": 15735
     },
     {
       "path": "favicon.svg",
@@ -893,8 +893,8 @@
     },
     {
       "path": "js/components/controls.js",
-      "hash": "0847ef7cfcdf80797c68a8f79364ef0dc947e8536e23c61d32ee96c3747ef09b",
-      "size": 4114
+      "hash": "9cfc4b8dc2d5ea7d957743c1aadddae75596780519f682b5525460b565698452",
+      "size": 4185
     },
     {
       "path": "js/components/editingOptionsModal.js",
@@ -943,13 +943,13 @@
     },
     {
       "path": "js/components/timeline.js",
-      "hash": "42dcb2528b275025800f74f3723b98d8c4b89f00df753ce6ce21352bb2cd4717",
-      "size": 10181
+      "hash": "e04a2e6546f56af90f07291f52400d005be5d5ff6f3daa4abe385fb0c8c62a78",
+      "size": 10211
     },
     {
       "path": "js/components/tubsCell.js",
-      "hash": "ed722fa210e4efc63436bfbfb3b4e94123b7ec155c774d5036b7a761c7bb51b4",
-      "size": 6651
+      "hash": "21fc6026cb95a873fe4d2d21b82727bce4bdf5a6ffe49f659f768c84496d0708",
+      "size": 5794
     },
     {
       "path": "js/components/tubsGrid.js",
@@ -1163,8 +1163,8 @@
     },
     {
       "path": "js/services/sequencer.js",
-      "hash": "2c2bcaf1fd2d2060327057904e119ddcc433ab0ab889feba9ae88de5f1fb501c",
-      "size": 22336
+      "hash": "5c63b4418de5e5839584c70aa30baf7c66c8a2b3e22d62b54407e6194d91e7f2",
+      "size": 22526
     },
     {
       "path": "js/services/trackMixer.js",
@@ -1193,13 +1193,13 @@
     },
     {
       "path": "js/ui/desktop/layout.js",
-      "hash": "80068961a639779c20f684b2773ef2eecee1143259e208b9751b49fc14e32bd3",
-      "size": 18944
+      "hash": "460804b8f20e232fa5e07fa3f2845da56ae9703cb0b950cd40c19804ff85baaa",
+      "size": 19047
     },
     {
       "path": "js/ui/desktop/mixerModal.js",
-      "hash": "df31b73c065d339f6ed2e08702996e236047d3e9e53d6573af81a3bc1b8c46be",
-      "size": 5200
+      "hash": "385290a2b22e0e31b067d2422391b85e94348b00b938fecbd1b26617165608fd",
+      "size": 5228
     },
     {
       "path": "js/ui/mobile/dual-mode/bpmModal.js",
@@ -1218,8 +1218,8 @@
     },
     {
       "path": "js/ui/mobile/dual-mode/landscape.js",
-      "hash": "0e4f5d94c8bfa48466c69257b55f835d4dcbba80f9fef3e5cc63f67cb50aa25e",
-      "size": 12277
+      "hash": "c261db8af48453a1abadfe267aff2fe2c04d97b3b30bc35688a8442b229fc155",
+      "size": 12387
     },
     {
       "path": "js/ui/mobile/dual-mode/layout.js",
@@ -1233,8 +1233,8 @@
     },
     {
       "path": "js/ui/mobile/dual-mode/portrait.js",
-      "hash": "3aa9cd8154ae76515896aa422e751be22be8d4ef22ed222df7c3abf1749392b1",
-      "size": 15590
+      "hash": "d30d76194a012ff971bfe16730d34ae45e7e66d8df4b1284920c65b5219cdd37",
+      "size": 15737
     },
     {
       "path": "js/ui/mobile/dual-mode/sectionModal.js",
@@ -1248,8 +1248,8 @@
     },
     {
       "path": "js/ui/mobile/standard/layout.js",
-      "hash": "036f09306c0c2688d131661b4350ddcd9f61f81391cb310d9497f109433cea0d",
-      "size": 16050
+      "hash": "5fe82669a2d0d1272a834128875b1751b6a5dd61efdd640db30933e23d3d37e4",
+      "size": 16166
     },
     {
       "path": "js/ui/mobileViewport.js",
@@ -1257,9 +1257,14 @@
       "size": 2914
     },
     {
+      "path": "js/ui/playbackSection.js",
+      "hash": "6cd7838d8275b1003ff49d66af59b0d03f1719bbdf85e4ac96c816b5baf63c24",
+      "size": 1965
+    },
+    {
       "path": "js/ui/playheadUtils.js",
-      "hash": "d893aee6624fdfa7165dca710cf8f71b19cfd8cf1af0cae6ee0ba0085549e8c0",
-      "size": 12413
+      "hash": "1581078d7f5ae950fc49f7e2f49e9977ab1ea3bd9ea129c823b4742c1bd8fda9",
+      "size": 12659
     },
     {
       "path": "js/ui/pointerDrag.js",
@@ -1268,8 +1273,8 @@
     },
     {
       "path": "js/ui/renderer.js",
-      "hash": "eb019c0d24d24d6f00b40bfa5809cd44b7b87d2a7f2254a365fa2ac48e163a61",
-      "size": 7795
+      "hash": "6d1ab783bc8ba5b6287077b4fbcf190a3ae2a0f4e4017a2693edcb64087634fa",
+      "size": 8511
     },
     {
       "path": "js/ui/sliderVisuals.js",
@@ -1298,8 +1303,8 @@
     },
     {
       "path": "js/utils/strokeCursors.js",
-      "hash": "0622cfce5116007287507491b2dddc43b1291e99a2878f2aa060d6d06f5d9b00",
-      "size": 7847
+      "hash": "b9112a1665cda1c248b3e057259f82bfc3a4f25501019fc4d78ea9801e316fe6",
+      "size": 7657
     },
     {
       "path": "js/vendor/README.md",
@@ -1318,18 +1323,18 @@
     },
     {
       "path": "js/views/desktopEditorView.js",
-      "hash": "4768f6af460a7929b4a44f903a37e9c970997e1278a919f71f054ea760ef93cd",
-      "size": 2285
+      "hash": "118e28be58eccb81eac61099cbd1ae30dff4f1a6f83409a0946de51676bd2439",
+      "size": 2297
     },
     {
       "path": "js/views/mobileDualModeView.js",
-      "hash": "19a335ef7c895af497c1a6eb9110cf57e4f5b6f51b7afe05c4f2bfa1d76126cc",
-      "size": 4129
+      "hash": "4a58be1717e8bb128efbffd94fd943f966946c7e855b3252b76a6ebda5c10229",
+      "size": 4108
     },
     {
       "path": "js/views/mobileGridView.js",
-      "hash": "cda852230b3b28faa02a05007715021dd193db9291eaafd41e48fbd2acb34b1a",
-      "size": 1123
+      "hash": "96b8e80cd32ab92e1f7db05ccea94bf139fc706f69246a2fcd099e2909b21505",
+      "size": 1135
     },
     {
       "path": "js/views/viewManager.js",

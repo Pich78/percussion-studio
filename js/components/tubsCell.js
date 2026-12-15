@@ -37,15 +37,8 @@ export const TubsCell = ({
   isSnapOn = false, // If true, disable individual cell hover
   selectedStroke = StrokeType.Open // Currently selected stroke for cursor display
 }) => {
-  // Is the playhead exactly on this step?
-  const isPlayheadInCell = currentGlobalStep === stepIndex;
-
   // Rhythmic background color (visual grouping)
   const rhythmicBg = getCellBackgroundClass(stepIndex, gridSteps, divisor);
-
-  // Guide number for empty cells
-  const guideNumber = getGuideNumber(stepIndex, gridSteps, divisor);
-  const guideNumberSize = getGuideNumberSize(gridSteps);
 
   const isRest = stroke === StrokeType.None;
 
@@ -79,14 +72,12 @@ export const TubsCell = ({
   // If Snap is ON, individual cells should NOT light up (the group handles it)
   const hoverClass = isValid && !isPlaying && !isSnapOn ? "hover:bg-cyan-500/30 hover:ring-1 hover:ring-cyan-400/50" : "";
 
-
-
-  // Render playhead indicator - Now handled at grid level as unified bar
-  // Both during playback (updateVisualStep) and when paused (renderStaticPlayhead in tubsGrid)
-  const renderPlayhead = () => {
-    // Always return empty - unified bar is rendered at grid level
-    return '';
-  };
+  // Leave rests empty during playback. Hidden guide numbers and empty
+  // symbol containers otherwise multiply layout work across the whole grid.
+  const guide = isRest && !isPlaying ? `
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none opacity-30">
+        <span class="${getGuideNumberSize(gridSteps)} font-bold text-slate-400">${getGuideNumber(stepIndex, gridSteps, divisor)}</span>
+      </div>` : '';
 
   // Data attributes for event delegation
   return `
@@ -101,34 +92,17 @@ export const TubsCell = ({
       data-dynamic="${dynamic}"
       title="${!isValid ? "Stroke not allowed for this instrument" : ""}"
     >
-      
-      <!-- Playhead Indicator -->
-      ${renderPlayhead()}
-
-      <!-- Guide Number: Visible when empty AND not playing, hidden when symbol present or playing -->
-      <div class="
-        absolute inset-0 flex items-center justify-center pointer-events-none select-none transition-all duration-200
-        ${isRest && !isPlaying ? 'opacity-30' : 'opacity-0 scale-50'}
-      ">
-        <span class="${guideNumberSize} font-bold text-slate-400">${guideNumber}</span>
-      </div>
-
-      <!-- Symbol Wrapper: Anchored to start, minimum cell size.
-           .cell-symbol is a container: the icon size follows the wrapper's
-           own inline size via @container rules (see mobile.html/desktop.html),
-           replacing the former JS iconSizePx thresholds. -->
-      <div 
+      ${isRest ? guide : `
+      <div
         class="cell-symbol absolute top-0 left-0 h-full flex items-center justify-center pointer-events-none"
         style="width: var(--cell-size, 40px);"
       >
         ${(() => {
-      if (isRest) return '';
-
-      // Map dynamics to visual hints
+      // Reserve dimming for muted tracks. Quiet notes use smaller symbols.
       let dynClasses = '';
       let dynStyle = '';
-      if (dynamic === 'g') dynClasses = 'scale-50 opacity-40';
-      else if (dynamic === 's') dynClasses = 'scale-75 opacity-70';
+      if (dynamic === 'g') dynClasses = 'scale-50';
+      else if (dynamic === 's') dynClasses = 'scale-75';
       else if (dynamic === 'l') {
         dynClasses = 'scale-[1.2] brightness-110';
         dynStyle = 'filter: drop-shadow(0 0 6px rgba(251,146,60,1)) drop-shadow(0 0 10px rgba(251,146,60,0.8));';
@@ -152,7 +126,7 @@ export const TubsCell = ({
       console.error(`Missing SVG for stroke "${stroke}" in instrument "${instrumentDef?.symbol || 'unknown'}"`);
       return `<span class="font-bold text-white rounded px-1">${stroke}</span>`;
     })()}
-      </div>
+      </div>`}
     </button>
   `;
 };

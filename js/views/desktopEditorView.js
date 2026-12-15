@@ -44,13 +44,13 @@ export const desktopEditorView = {
     setupEvents: setupDesktopEvents,
 
     /** Handle transport stream updates (phase 'playing') */
-    onTransport({ phase, step, measure, rep, effectiveRepetitions }) {
+    onTransport({ phase, step, measure, rep, boundary, effectiveRepetitions }) {
         if (phase !== 'playing') return;
         updateVisualStep(step, measure);
-        scrollToMeasure(measure);
         const repEl = document.getElementById('header-rep-count');
         if (repEl && repEl.textContent !== String(rep)) repEl.textContent = rep;
-        if (step === 0) {
+        if (boundary) {
+            scrollToMeasure(measure);
             updateRandomRepsBadge(effectiveRepetitions);
             updateBpmUi();
             updateVolumeUi();
